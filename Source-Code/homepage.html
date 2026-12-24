@@ -327,6 +327,15 @@
     .cert-body h4 { font-size: 12px; margin: 14px 0 6px; color: var(--primary); }
     .cert-body ul, .cert-body ol { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.6; }
     .cert-body .card-link { display: inline-block; margin-top: 12px; font-size: 12px; }
+    .proc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+    .proc-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+    .proc-card h3 { font-size: 16px; margin-bottom: 4px; color: var(--primary); }
+    .proc-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+    .proc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .proc-meta span { font-size: 11px; font-weight: 700; background: var(--primary-soft); color: var(--primary-dark); padding: 5px 10px; border-radius: 999px; }
+    .proc-card h4 { font-size: 12px; margin: 14px 0 6px; color: var(--primary); }
+    .proc-card ul, .proc-card ol { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.65; }
+    .proc-card .card-link { display: inline-block; margin-top: 14px; font-size: 12px; }
     .benefit-panel { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
     .benefit-panel h3 { font-size: 15px; margin-bottom: 12px; color: var(--primary); }
     .benefit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -479,9 +488,10 @@
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
       .category-grid, .updates, .level-grid, .checker-layout, .edu-grid { grid-template-columns: repeat(2, 1fr); }
       .cert-grid { grid-template-columns: 1fr; }
+      .proc-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -518,6 +528,7 @@
         <a href="#healthcare">Health</a>
         <a href="#senior">Seniors</a>
         <a href="#certificates-guide">Certificates</a>
+        <a href="#cert-procedures">Income &amp; Community</a>
         <a href="#aadhaar-pan">Aadhaar &amp; PAN</a>
         <a href="#ration">Ration Card</a>
         <a href="#updates">Updates</a>
@@ -648,6 +659,13 @@
       <div class="container">
         <div class="section-head"><h2>Important Certificates — How to Apply</h2></div>
         <div class="cert-grid" id="certificateGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="cert-procedures">
+      <div class="container">
+        <div class="section-head"><h2>Income &amp; Community Certificate Procedures</h2></div>
+        <div class="proc-grid" id="procGrid"></div>
       </div>
     </section>
 
@@ -1053,6 +1071,61 @@
         </details>`).join('');
     }
 
+    const CERT_PROCEDURES = [
+      {
+        title: 'Income Certificate — Detailed Procedure',
+        portal: 'TN e-Sevai / e-District · Revenue Department',
+        meta: ['Who: Any resident needing income proof', 'Fee: Nominal, as per state notification', 'Timeline: Usually 7–15 working days'],
+        eligibility: ['Residents applying for scholarships, fee concessions, ration card inclusion, or welfare/subsidy schemes.', 'Family annual income is assessed from salary, land, business, and other sources; BPL/low-income families may also submit a BPL card or income declaration.'],
+        docs: ['Aadhaar card of applicant and head of family', 'Ration card / voter ID / utility bill as address proof', 'Income proof: salary slips, Form 16, land records (patta/adangal), business licence, or self-declaration', 'Passport-size photograph', 'Existing income certificate (for renewal)'],
+        steps: [
+          'Apply online at esevai.tn.gov.in (select e-District → Income Certificate) or visit your nearest e-Sevai centre/VAO with the documents.',
+          'Register with your Aadhaar/mobile OTP, choose the taluk/village, and fill in applicant, family, and annual income details.',
+          'Upload scanned copies of identity, address, and income proofs; pay the prescribed service fee online or at the counter.',
+          'Save the acknowledgement/URN to track the application at every stage (VAO → Revenue Inspector → Tahsildar).',
+          'The VAO/Revenue Inspector verifies family income and address, and may call for a field enquiry or original documents.',
+          'After Tahsildar approval, download the digitally signed income certificate using the acknowledgement number or collect it at the e-Sevai centre.'
+        ],
+        tips: ['Enter income consistently across all proofs to avoid verification delays.', 'Digitally signed e-certificates are valid for most scholarships and welfare schemes.'],
+        applyUrl: 'https://esevai.tn.gov.in/'
+      },
+      {
+        title: 'Community Certificate — Detailed Procedure',
+        portal: 'TN e-Sevai / e-District · Revenue Department',
+        meta: ['Who: Residents needing SC/ST/OBC/MBC/BC proof', 'Fee: Nominal, as per state notification', 'Timeline: Usually 7–15 working days (longer if field enquiry)'],
+        eligibility: ['Residents of Tamil Nadu applying for community/tribe verification for reservations, scholarships, jobs, or scheme benefits.', 'Applicants generally provide community continuity records (parent/school/community certificates), especially for SC/ST verification.'],
+        docs: ['Aadhaar card of applicant and parents', 'Ration card / address proof', 'Father’s or mother’s community certificate (if available)', 'School study/transfer certificate showing community (for students)', 'Passport-size photograph', 'Any older community or caste record for continuity'],
+        steps: [
+          'Apply online at esevai.tn.gov.in (e-District → Community Certificate) or at an e-Sevai centre/VAO.',
+          'Create/verify your account with Aadhaar OTP, select your taluk/village, and enter community category and family details.',
+          'Upload Aadhaar, address proof, and supporting community records; pay the applicable fee.',
+          'Note the acknowledgement/URN and follow verification through VAO → Revenue Inspector → Tahsildar.',
+          'The revenue officer verifies community records and, where required, conducts a local enquiry before approval.',
+          'Once approved by the Tahsildar, download the digitally signed community certificate or collect the printed copy from the e-Sevai centre.'
+        ],
+        tips: ['Keep original records ready if a field verification is scheduled.', 'Use the exact community spelling recorded in your parents’ or school documents.'],
+        applyUrl: 'https://esevai.tn.gov.in/'
+      }
+    ];
+
+    function renderCertProcedures() {
+      document.getElementById('procGrid').innerHTML = CERT_PROCEDURES.map((p) => `
+        <article class="proc-card">
+          <h3>${p.title}</h3>
+          <div class="proc-sub">${p.portal}</div>
+          <div class="proc-meta">${p.meta.map((m) => `<span>${m}</span>`).join('')}</div>
+          <h4>Who can apply</h4>
+          <ul>${p.eligibility.map((e) => `<li>${e}</li>`).join('')}</ul>
+          <h4>Documents required</h4>
+          <ul>${p.docs.map((d) => `<li>${d}</li>`).join('')}</ul>
+          <h4>Step-by-step procedure</h4>
+          <ol>${p.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+          <h4>Tips</h4>
+          <ul>${p.tips.map((t) => `<li>${t}</li>`).join('')}</ul>
+          <a class="card-link" href="${p.applyUrl}" target="_blank" rel="noopener noreferrer" data-external="true">Open Official Portal &#8599;</a>
+        </article>`).join('');
+    }
+
     function renderIdentity() {
       const list = services.filter((s) => s.categoryId === 'citizen');
       document.getElementById('identityGrid').innerHTML = list.map((s) => {
@@ -1095,6 +1168,7 @@
       renderHealthcare();
       renderSenior();
       renderCertificates();
+      renderCertProcedures();
       renderIdentity();
       renderRation();
       renderUpdates();
