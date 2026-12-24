@@ -448,7 +448,11 @@
       { id: 'housing', title: 'Housing', subtitle: 'Home & shelter', icon: '&#127969;', color: '#2563eb' },
       { id: 'women', title: 'Women & Child', subtitle: 'Welfare & support', icon: '&#128106;', color: '#9333ea' },
       { id: 'education', title: 'Education', subtitle: 'Students & skills', icon: '&#127891;', color: '#d97706' },
-      { id: 'employment', title: 'Employment', subtitle: 'Jobs & livelihood', icon: '&#128188;', color: '#0f766e' }
+      { id: 'employment', title: 'Employment', subtitle: 'Jobs & livelihood', icon: '&#128188;', color: '#0f766e' },
+      { id: 'senior', title: 'Senior Citizens', subtitle: 'Pension & care', icon: '&#129491;', color: '#4f46e5' },
+      { id: 'citizen', title: 'Citizen Services', subtitle: 'Certificates & e-Gov', icon: '&#128203;', color: '#0284c7' },
+      { id: 'business', title: 'Business & MSME', subtitle: 'Loans & enterprise', icon: '&#127970;', color: '#b45309' },
+      { id: 'social', title: 'Social Welfare', subtitle: 'SC/ST & minority', icon: '&#129309;', color: '#be185d' }
     ];
 
     const services = [
@@ -460,7 +464,15 @@
       { title: 'Makkalai Thedi Maruthuvam', agency: 'Govt. of Tamil Nadu – Health & Family Welfare Dept.', description: 'Doorstep screening and treatment for non-communicable diseases and essential healthcare services.', hours: 'Field visits: Mon–Sat, 8:00 AM–4:00 PM', location: 'Nearest Primary Health Centre / village health camp', contact: '104 (Health Helpline)', categoryId: 'health', level: 'Tamil Nadu', popular: true },
       { title: 'Pudhumai Penn Scheme', agency: 'Govt. of Tamil Nadu – Higher Education Dept.', description: 'Monthly assistance of ₹1,000 to girl students from government schools pursuing higher education.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Apply through college / pudhumaipenn.tn.gov.in', contact: '14417 (Education Helpline)', categoryId: 'education', level: 'Tamil Nadu', popular: true },
       { title: "Chief Minister's Breakfast Scheme", agency: 'Govt. of Tamil Nadu – Social Welfare Dept.', description: 'Nutritious breakfast for students of government primary schools to improve attendance and learning.', hours: 'School days, morning', location: 'Government primary schools across Tamil Nadu', contact: 'Local school / District Education Office', categoryId: 'education', level: 'Tamil Nadu', popular: false },
-      { title: 'Naan Mudhalvan Scheme', agency: 'Govt. of Tamil Nadu – Skill Development', description: 'Skill training, career guidance, and competitive exam coaching for youth and college students.', hours: 'Online: 24x7 | Training as per schedule', location: 'naanmudhalvan.tn.gov.in / partner colleges', contact: '1800-599-0063', categoryId: 'employment', level: 'Tamil Nadu', popular: false }
+      { title: 'Naan Mudhalvan Scheme', agency: 'Govt. of Tamil Nadu – Skill Development', description: 'Skill training, career guidance, and competitive exam coaching for youth and college students.', hours: 'Online: 24x7 | Training as per schedule', location: 'naanmudhalvan.tn.gov.in / partner colleges', contact: '1800-599-0063', categoryId: 'employment', level: 'Tamil Nadu', popular: false },
+      { title: 'Indira Gandhi National Old Age Pension Scheme', agency: 'Ministry of Rural Development', description: 'Monthly pension for senior citizens aged 60 and above from BPL/low-income households under NSAP.', hours: 'Office: Mon–Fri, 9:30 AM–5:30 PM', location: 'Gram Panchayat / Block Development Office', contact: '1800-180-1551', categoryId: 'senior', level: 'Central', popular: true },
+      { title: 'Tamil Nadu Old Age Pension', agency: 'Govt. of Tamil Nadu – Social Welfare Dept.', description: 'Monthly pension and welfare assistance for eligible senior citizens aged 60+ in Tamil Nadu.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'VAO / Taluk office / e-Sevai centre', contact: '181 (Senior Citizen Helpline)', categoryId: 'senior', level: 'Tamil Nadu', popular: true },
+      { title: 'DigiLocker', agency: 'Ministry of Electronics & IT', description: 'Access authentic digital copies of Aadhaar, driving licence, vehicle records, and other official documents with e-sign.', hours: 'Online: 24x7', location: 'digilocker.gov.in / DigiLocker app', contact: 'Support via digilocker.gov.in helpdesk', categoryId: 'citizen', level: 'Central', popular: true },
+      { title: 'TN e-Sevai / e-District Services', agency: 'Govt. of Tamil Nadu – e-Governance', description: 'Online and assisted issuance of income, community, residence, and nativity certificates plus utility payments.', hours: 'Online: 24x7 | Centres: Mon–Fri, 10:00 AM–5:45 PM', location: 'esevai.tn.gov.in or nearest e-Sevai centre', contact: '1800-425-0333 (TN Call Centre)', categoryId: 'citizen', level: 'Tamil Nadu', popular: true },
+      { title: 'Pradhan Mantri MUDRA Yojana (PMMY)', agency: 'Ministry of Finance', description: 'Collateral-free loans up to ₹20 lakh for non-corporate micro and small enterprises under Shishu, Kishore, and Tarun.', hours: 'Bank: Mon–Fri, 10:00 AM–4:00 PM | Online: 24x7', location: 'Scheduled bank branch / Jan Samarth portal', contact: 'Contact your lending bank branch', categoryId: 'business', level: 'Central', popular: true },
+      { title: 'Kalaignar Kaivinai Thittam', agency: 'Govt. of Tamil Nadu – Rural Development Dept.', description: 'Revolving fund, loan assistance, and livelihood training for women self-help groups to support self-employment.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Village / Block SHG office / e-Sevai centre', contact: '181 (Women Helpline)', categoryId: 'business', level: 'Tamil Nadu', popular: false },
+      { title: 'Pre-Matric Scholarship for SC/ST Students', agency: 'Ministry of Social Justice & Empowerment', description: 'Financial assistance for Scheduled Caste and Scheduled Tribe students studying in Classes IX and X.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', categoryId: 'social', level: 'Central', popular: false },
+      { title: 'Maulana Azad National Scholarship', agency: 'Ministry of Minority Affairs', description: 'Merit-cum-means scholarship for minority community girl students pursuing post-matriculation studies.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', categoryId: 'social', level: 'Central', popular: false }
     ];
 
     const announcements = [
@@ -473,7 +485,11 @@
       { label: 'Farmers', categoryId: 'agriculture', icon: '&#127793;' },
       { label: 'Health', categoryId: 'health', icon: '&#9877;' },
       { label: 'Education', categoryId: 'education', icon: '&#127891;' },
-      { label: 'Women', categoryId: 'women', icon: '&#128106;' }
+      { label: 'Women', categoryId: 'women', icon: '&#128106;' },
+      { label: 'Seniors', categoryId: 'senior', icon: '&#129491;' },
+      { label: 'Certificates', categoryId: 'citizen', icon: '&#128203;' },
+      { label: 'Business', categoryId: 'business', icon: '&#127970;' },
+      { label: 'Social', categoryId: 'social', icon: '&#129309;' }
     ];
 
     const state = { query: '', categoryId: null, level: 'All' };
