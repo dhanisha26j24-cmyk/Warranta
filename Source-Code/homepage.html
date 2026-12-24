@@ -434,8 +434,13 @@
     .doc-list, .step-list { margin: 6px 0 0; padding-left: 18px; }
     .doc-list li { margin: 3px 0; font-weight: 500; }
     .step-list li { margin: 6px 0; font-weight: 500; line-height: 1.6; }
-    .card-meta { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 6px; }
-    .sheet .btn { width: 100%; margin-top: 22px; }
+    .card-meta { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 6px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .card-link { font-size: 11px; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .card-link:hover { text-decoration: underline; }
+    .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-soft); color: var(--primary); }
+    .sheet .btn { width: 100%; margin-top: 12px; }
+    .sheet .btn-outline { margin-top: 18px; }
     @media (max-width: 760px) {
       .nav { display: none; }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
@@ -640,6 +645,7 @@
       <div class="detail"><span>&#128205;</span><div><div class="label">How to apply</div><div class="value" id="sheetLocation"></div></div></div>
       <div class="detail"><span>&#128222;</span><div><div class="label">Helpline</div><div class="value" id="sheetContact"></div></div></div>
       <div class="detail"><span>&#128203;</span><div><div class="label">How to apply (step by step)</div><div class="value"><ol class="step-list" id="sheetSteps"></ol></div></div></div>
+      <a class="btn btn-outline" id="sheetApply" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Official Portal &#8599;</a>
       <button class="btn" id="sheetDone" type="button">Got it</button>
     </div>
   </div>
@@ -728,6 +734,46 @@
       'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits': ['Visit your VAO, Taluk office, or e-Sevai centre with age and identity proof.', 'Fill the senior citizen ID card / welfare registration form.', 'Attach Aadhaar, age proof, ration card, and passport-size photo.', 'Submit for official verification and approval.', 'Collect the senior citizen ID card and use it to avail notified concessions and welfare benefits.']
     };
 
+    const OFFICIAL_LINKS = {
+      'PM-KISAN Samman Nidhi': 'https://pmkisan.gov.in/',
+      'Ayushman Bharat (PM-JAY)': 'https://pmjay.gov.in/',
+      'Pradhan Mantri Awas Yojana (PMAY)': 'https://pmaymis.gov.in/',
+      'Pradhan Mantri Ujjwala Yojana (PMUY)': 'https://pmuy.gov.in/',
+      'Kalaignar Magalir Urimai Thittam': 'https://kmut.tn.gov.in/',
+      'Makkalai Thedi Maruthuvam': 'https://nhm.tn.gov.in/makkal-thedi-maruthuvam',
+      'Pudhumai Penn Scheme': 'https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn',
+      "Chief Minister's Breakfast Scheme": 'https://tnsocialwelfare.tn.gov.in/en/specilisationsnutritious-meal-programme/chief-ministers-breakfast-scheme',
+      'Naan Mudhalvan Scheme': 'https://www.naanmudhalvan.tn.gov.in/',
+      'Indira Gandhi National Old Age Pension Scheme': 'https://myscheme.gov.in/schemes/nsap-ignoaps',
+      'Tamil Nadu Old Age Pension': 'https://oap.tn.gov.in/',
+      'DigiLocker': 'https://digilocker.gov.in/',
+      'TN e-Sevai / e-District Services': 'https://esevai.tn.gov.in/',
+      'Pradhan Mantri MUDRA Yojana (PMMY)': 'https://www.jansamarth.in/',
+      'Kalaignar Kaivinai Thittam': 'https://msmeonline.tn.gov.in/kkt/index.php',
+      'Pre-Matric Scholarship for SC/ST Students': 'https://scholarships.gov.in/',
+      'Maulana Azad National Scholarship': 'https://scholarships.gov.in/',
+      'National Scholarship Portal (NSP) Scholarships': 'https://scholarships.gov.in/',
+      'PM Vidyalaxmi (Education Loan Scheme)': 'https://pmvidyalaxmi.co.in/',
+      'Post-Matric Scholarship for SC/ST/OBC/Minority': 'https://scholarships.gov.in/',
+      'Tamil Nadu State Government Scholarships': 'https://www.tn.gov.in/scheme',
+      'National Career Service (NCS) & Employment Exchange': 'https://www.ncs.gov.in/',
+      'Rozgar Mela & Government Recruitment Drives': 'https://rozgarmela.pmkvy.in/',
+      'Tamil Nadu Employment Exchange & TNPSC Jobs': 'https://tnpsc.gov.in/',
+      'Pradhan Mantri Kaushal Vikas Yojana (PMKVY)': 'https://www.skillindiadigital.gov.in/',
+      'Ayushman Bharat – Health & Wellness Centres': 'https://ab-hwc.nhp.gov.in/',
+      'Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)': 'https://pmsma.mohfw.gov.in/',
+      'Janani Suraksha Yojana (JSY)': 'https://nhm.gov.in/',
+      'Tamil Nadu Chief Minister Comprehensive Health Insurance': 'https://cmchistn.com/',
+      'Pradhan Mantri Vaya Vandana Yojana (PMVVY)': 'https://licindia.in/',
+      'National Programme for Health Care of the Elderly (NPHCE)': 'https://nhm.gov.in/',
+      'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits': 'https://esevai.tn.gov.in/'
+    };
+
+    const applyLink = (s) => {
+      const url = OFFICIAL_LINKS[s.title];
+      return url ? `<a class="card-link" href="${url}" target="_blank" rel="noopener noreferrer" data-external="true">Official portal &#8599;</a>` : '';
+    };
+
     const announcements = [
       { date: '24 Mar 2026', title: 'PM-KISAN e-KYC update reminder', body: 'Beneficiaries are advised to complete e-KYC to continue receiving PM-KISAN installments on time.' },
       { date: '20 Mar 2026', title: 'Magalir Urimai Thittam grievance camp', body: 'Special grievance redressal camps are being held at taluk offices across Tamil Nadu.' },
@@ -789,7 +835,7 @@
       container.innerHTML = list.map((s) => {
         const cat = catById(s.categoryId);
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="card" data-title="${escapeAttr(s.title)}"><span class="card-icon" style="background:${cat.color}1f;color:${cat.color}">${cat.icon}</span><span class="card-body"><span class="card-top"><strong>${s.title}</strong>${badge}</span><div class="agency">${s.agency}</div><div class="desc">${s.description}</div><div class="card-meta">&#128196; ${s.docs.length} required document${s.docs.length === 1 ? '' : 's'}</div></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`;
+        return `<button type="button" class="card" data-title="${escapeAttr(s.title)}"><span class="card-icon" style="background:${cat.color}1f;color:${cat.color}">${cat.icon}</span><span class="card-body"><span class="card-top"><strong>${s.title}</strong>${badge}</span><div class="agency">${s.agency}</div><div class="desc">${s.description}</div><div class="card-meta"><span>&#128196; ${s.docs.length} required document${s.docs.length === 1 ? '' : 's'}</span>${applyLink(s)}</div></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`;
       }).join('');
     }
 
@@ -813,7 +859,7 @@
         const tag = s.title.toLowerCase().includes('loan') ? 'Education Loan'
           : s.title.toLowerCase().includes('scholarship') ? 'Scholarship' : 'Education Support';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small></button>`;
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
       }).join('');
     }
 
@@ -825,7 +871,7 @@
           : title.includes('kaushal') ? 'Skill Training'
           : title.includes('career') || title.includes('exchange') ? 'Job Portal' : 'Employment Support';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small></button>`;
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
       }).join('');
     }
 
@@ -837,7 +883,7 @@
           : title.includes('matritva') || title.includes('janani') ? 'Maternal Care'
           : title.includes('wellness') ? 'Primary Care' : 'Community Health';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small></button>`;
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
       }).join('');
     }
 
@@ -849,7 +895,7 @@
           : title.includes('health care') ? 'Geriatric Care'
           : title.includes('identity card') ? 'Welfare ID' : 'Old Age Pension';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small></button>`;
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
       }).join('');
     }
 
@@ -889,6 +935,10 @@
       document.getElementById('sheetHours').textContent = s.hours;
       document.getElementById('sheetLocation').textContent = s.location;
       document.getElementById('sheetContact').textContent = s.contact;
+      const applyBtn = document.getElementById('sheetApply');
+      const url = OFFICIAL_LINKS[s.title];
+      applyBtn.href = url || '#';
+      applyBtn.style.display = url ? 'inline-flex' : 'none';
       document.getElementById('overlay').classList.add('open');
     }
 
@@ -904,6 +954,7 @@
     });
 
     document.addEventListener('click', (e) => {
+      if (e.target.closest('a[data-external]')) return;
       const sectionFilter = e.target.closest('[data-edu-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter]');
       if (sectionFilter) {
         state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter;
