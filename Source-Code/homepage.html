@@ -411,8 +411,9 @@
     .detail { display: flex; gap: 12px; margin-top: 16px; }
     .detail .label { font-size: 12px; color: var(--muted); }
     .detail .value { font-size: 13px; font-weight: 600; margin-top: 2px; }
-    .doc-list { margin: 6px 0 0; padding-left: 18px; }
+    .doc-list, .step-list { margin: 6px 0 0; padding-left: 18px; }
     .doc-list li { margin: 3px 0; font-weight: 500; }
+    .step-list li { margin: 6px 0; font-weight: 500; line-height: 1.6; }
     .card-meta { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 6px; }
     .sheet .btn { width: 100%; margin-top: 22px; }
     @media (max-width: 760px) {
@@ -574,6 +575,7 @@
       <div class="detail"><span>&#128337;</span><div><div class="label">Availability</div><div class="value" id="sheetHours"></div></div></div>
       <div class="detail"><span>&#128205;</span><div><div class="label">How to apply</div><div class="value" id="sheetLocation"></div></div></div>
       <div class="detail"><span>&#128222;</span><div><div class="label">Helpline</div><div class="value" id="sheetContact"></div></div></div>
+      <div class="detail"><span>&#128203;</span><div><div class="label">How to apply (step by step)</div><div class="value"><ol class="step-list" id="sheetSteps"></ol></div></div></div>
       <button class="btn" id="sheetDone" type="button">Got it</button>
     </div>
   </div>
@@ -611,6 +613,26 @@
       { title: 'Pre-Matric Scholarship for SC/ST Students', agency: 'Ministry of Social Justice & Empowerment', description: 'Financial assistance for Scheduled Caste and Scheduled Tribe students studying in Classes IX and X.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Caste certificate (SC / ST)', 'Previous marksheet / school certificate', 'Income certificate', 'Bank passbook'], categoryId: 'social', level: 'Central', popular: false },
       { title: 'Maulana Azad National Scholarship', agency: 'Ministry of Minority Affairs', description: 'Merit-cum-means scholarship for minority community girl students pursuing post-matriculation studies.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Community / minority certificate', 'Previous marksheet', 'Income certificate', 'Bank passbook'], categoryId: 'social', level: 'Central', popular: false }
     ];
+
+    const APPLICATION_STEPS = {
+      'PM-KISAN Samman Nidhi': ['Visit pmkisan.gov.in or your nearest CSC centre.', 'Click "New Farmer Registration" and enter Aadhaar and mobile number.', 'Fill in personal, bank, and landholding details and upload required documents.', 'Submit the form and complete e-KYC (OTP or biometric at CSC).', 'Note the registration number and track status on the PM-KISAN portal.'],
+      'Ayushman Bharat (PM-JAY)': ['Check eligibility on pmjay.gov.in using mobile number or ration card.', 'If eligible, visit the nearest CSC or empanelled hospital helpdesk.', 'Carry Aadhaar/ID and family documents for verification.', 'Complete Aadhaar-based e-KYC and family verification.', 'Receive your Ayushman card and use it at empanelled hospitals.'],
+      'Pradhan Mantri Awas Yojana (PMAY)': ['Check eligibility under PMAY (Urban/Gramin) on the official portal.', 'Register or log in at pmaymis.gov.in, or apply at the local municipal/panchayat office.', 'Fill the application with personal, income, and housing details.', 'Upload/submit required documents and Aadhaar details.', 'Submit the application and track status using your assessment/application ID.'],
+      'Pradhan Mantri Ujjwala Yojana (PMUY)': ['Visit the nearest LPG distributor (Indane/Bharatgas/HP Gas) or pmuy.gov.in.', 'Collect and fill the PMUY application (KYC) form.', 'Attach Aadhaar, ration/BPL proof, and bank details.', 'Submit the form to the distributor for verification.', 'After approval, receive the LPG connection as per scheme norms.'],
+      'Kalaignar Magalir Urimai Thittam': ['Visit the designated camp, e-Sevai, or Taluk office when applications are open.', 'Obtain and fill the Magalir Urimai Thittam application form.', 'Attach Aadhaar, ration card, bank passbook, and required proofs.', 'Submit the form and complete biometric/verification as required.', 'Check status; approved beneficiaries receive ₹1,000 monthly in their bank account.'],
+      'Makkalai Thedi Maruthuvam': ['Check the field visit schedule with your local PHC/health worker.', 'Be available at home or visit the nearby camp on the scheduled day.', 'Provide basic details and any existing medical records.', 'Undergo screening (BP, sugar, etc.) by the health team.', 'Receive medicines/follow-up advice or referral if needed.'],
+      'Pudhumai Penn Scheme': ['Confirm you studied in a TN government school (Class 6–12) and joined higher education.', 'Apply through your college or on pudhumaipenn.tn.gov.in as notified.', 'Fill in student details and upload required certificates.', 'College/institution verifies and forwards the application.', 'After approval, ₹1,000/month is credited to the student’s bank account.'],
+      "Chief Minister's Breakfast Scheme": ['Ensure the child is enrolled in a government primary school (Class I–V).', 'School identifies eligible students as per scheme coverage.', 'Student attends school on working days.', 'Breakfast is served at school as per the menu/schedule.', 'For issues, contact the school headmaster or District Education Office.'],
+      'Naan Mudhalvan Scheme': ['Visit naanmudhalvan.tn.gov.in or contact your college Naan Mudhalvan coordinator.', 'Register or log in with your student details and mobile number.', 'Choose a course/training track (skills, placement, or competitive exams).', 'Enrol and attend training sessions online/offline as scheduled.', 'Complete assessments and download the certificate/benefit provided.'],
+      'Indira Gandhi National Old Age Pension Scheme': ['Check eligibility (aged 60+, BPL/low-income household) at your Gram Panchayat or municipal office.', 'Fill the NSAP/IGNOAPS pension application form.', 'Attach Aadhaar, age proof, BPL/income proof, and bank passbook.', 'Submit to the Block/Panchayat office for verification and approval.', 'Pension is credited monthly to the bank account once sanctioned.'],
+      'Tamil Nadu Old Age Pension': ['Visit your VAO/Taluk office or e-Sevai centre when applications are open.', 'Fill the old-age pension/welfare application form.', 'Attach Aadhaar, age proof, ration card, income proof, and bank details.', 'Submit for official verification and approval.', 'Approved pension amount is credited monthly to your bank account.'],
+      'DigiLocker': ['Visit digilocker.gov.in or install the DigiLocker app.', 'Sign up using your Aadhaar number and linked mobile number.', 'Set a security PIN and complete Aadhaar OTP verification.', 'Pull issued documents from registries or upload self-certified copies.', 'Use your digital documents for e-sign, KYC, or verification wherever accepted.'],
+      'TN e-Sevai / e-District Services': ['Visit esevai.tn.gov.in or your nearest e-Sevai centre.', 'Select the certificate or service you need.', 'Fill the application form with applicant and address details.', 'Upload Aadhaar and supporting proofs; pay the prescribed fee if any.', 'Track status and download the digitally signed certificate once approved.'],
+      'Pradhan Mantri MUDRA Yojana (PMMY)': ['Check the loan category (Shishu, Kishore, or Tarun) based on the amount needed.', 'Prepare KYC documents, bank details, and a business plan/quotation.', 'Apply at your bank branch or via the Jan Samarth portal.', 'Submit the MUDRA loan application with required documents.', 'Complete bank verification and credit assessment for sanction and disbursement.'],
+      'Kalaignar Kaivinai Thittam': ['Join or form a women Self-Help Group (SHG) registered with your block/district.', 'Submit SHG details and member documents to the Block Development Office.', 'Undergo livelihood/skill training and group verification as required.', 'Apply for revolving fund or loan assistance linked to the SHG.', 'Receive the benefit and repay as per the SHG schedule.'],
+      'Pre-Matric Scholarship for SC/ST Students': ['Visit scholarships.gov.in and check the Pre-Matric (Class IX–X) scheme details.', 'Complete one-time registration (OTR) on the National Scholarship Portal.', 'Log in, select the scheme, and fill student, school, and category details.', 'Upload Aadhaar, caste, income, and marksheet documents.', 'Submit and track institute/district verification and payment status.'],
+      'Maulana Azad National Scholarship': ['Visit scholarships.gov.in and check the scholarship notice and deadlines.', 'Complete one-time registration (OTR) if not already registered.', 'Select the scheme and enter personal, minority community, and academic details.', 'Upload Aadhaar, community certificate, marksheet, income proof, and bank passbook.', 'Submit before the deadline and track verification and disbursement on the portal.']
+    };
 
     const announcements = [
       { date: '24 Mar 2026', title: 'PM-KISAN e-KYC update reminder', body: 'Beneficiaries are advised to complete e-KYC to continue receiving PM-KISAN installments on time.' },
@@ -718,6 +740,8 @@
       document.getElementById('sheetAgency').textContent = s.agency;
       document.getElementById('sheetDesc').textContent = s.description;
       document.getElementById('sheetDocs').innerHTML = s.docs.map((d) => `<li>${d}</li>`).join('');
+      const steps = APPLICATION_STEPS[s.title] || ['Check the official portal or office for the application procedure.'];
+      document.getElementById('sheetSteps').innerHTML = steps.map((step) => `<li>${step}</li>`).join('');
       document.getElementById('sheetHours').textContent = s.hours;
       document.getElementById('sheetLocation').textContent = s.location;
       document.getElementById('sheetContact').textContent = s.contact;
