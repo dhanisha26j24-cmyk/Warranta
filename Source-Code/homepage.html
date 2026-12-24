@@ -475,6 +475,7 @@
         <a href="#schemes">Schemes</a>
         <a href="#levels">By Government</a>
         <a href="#education">Education</a>
+        <a href="#jobs">Jobs</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -569,6 +570,16 @@
       </div>
     </section>
 
+    <section class="section" id="jobs">
+      <div class="container">
+        <div class="section-head">
+          <h2>Government Jobs &amp; Employment Services</h2>
+          <button type="button" class="link-btn" data-jobs-filter="employment">Show all employment schemes &#8250;</button>
+        </div>
+        <div class="edu-grid" id="jobsGrid"></div>
+      </div>
+    </section>
+
     <section class="section" id="updates">
       <div class="container">
         <div class="section-head"><h2>Latest Updates</h2></div>
@@ -646,7 +657,11 @@
       { title: 'National Scholarship Portal (NSP) Scholarships', agency: 'Government of India – National Scholarship Portal', description: 'Single portal for Central scholarships including pre-matric, post-matric, and merit-cum-means awards for students.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Previous marksheet / certificate', 'Income certificate (if applicable)', 'Caste / category certificate (if applicable)', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
       { title: 'PM Vidyalaxmi (Education Loan Scheme)', agency: 'Department of Higher Education, Government of India', description: 'Unified portal for education loans and interest support for students admitted to quality higher education institutions.', hours: 'Online: 24x7', location: 'Apply at pmvidyalaxmi.co.in', contact: 'Support via portal helpdesk', docs: ['Aadhaar / photo ID', 'Admission / offer letter', 'Fee structure', 'Income certificate (for interest support)', 'Bank details'], categoryId: 'education', level: 'Central', popular: false },
       { title: 'Post-Matric Scholarship for SC/ST/OBC/Minority', agency: 'Ministry of Social Justice & Empowerment / Ministry of Minority Affairs', description: 'Tuition, maintenance, and book assistance for eligible SC, ST, OBC, and minority students in post-matriculate study.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Caste / community certificate', 'Previous marksheet', 'Income certificate', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
-      { title: 'Tamil Nadu State Government Scholarships', agency: 'Govt. of Tamil Nadu – Higher Education / Social Welfare Dept.', description: 'State scholarships and fee concessions for BC, MBC, SC, ST, and minority students studying in schools and colleges.', hours: 'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Apply through college / e-Sevai centre / tn.gov.in', contact: '14417 (Education Helpline)', docs: ['Aadhaar card', 'Community / income certificate', 'Bonafide / study certificate', 'Previous marksheet', 'Bank passbook'], categoryId: 'education', level: 'Tamil Nadu', popular: true }
+      { title: 'Tamil Nadu State Government Scholarships', agency: 'Govt. of Tamil Nadu – Higher Education / Social Welfare Dept.', description: 'State scholarships and fee concessions for BC, MBC, SC, ST, and minority students studying in schools and colleges.', hours: 'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Apply through college / e-Sevai centre / tn.gov.in', contact: '14417 (Education Helpline)', docs: ['Aadhaar card', 'Community / income certificate', 'Bonafide / study certificate', 'Previous marksheet', 'Bank passbook'], categoryId: 'education', level: 'Tamil Nadu', popular: true },
+      { title: 'National Career Service (NCS) & Employment Exchange', agency: 'Ministry of Labour & Employment', description: 'Government job listings, Employment Exchange registration, career guidance, and skill-matching across public and private sector.', hours: 'Online: 24x7 | Office: Mon–Fri, 9:30 AM–5:30 PM', location: 'ncs.gov.in or nearest District Employment Exchange', contact: '1800-118-444', docs: ['Aadhaar / ID proof', 'Educational certificates & marksheets', 'Experience certificates (if any)', 'Passport-size photo', 'Mobile number'], categoryId: 'employment', level: 'Central', popular: true },
+      { title: 'Rozgar Mela & Government Recruitment Drives', agency: 'Ministry of Labour & Employment', description: 'Periodic recruitment fairs and appointment letters for vacancies across Central Ministries, PSUs, and government departments.', hours: 'As per notified event schedule', location: 'Nearest Rozgar Mela venue / recruitment portal', contact: 'Check official recruitment notice / 1800-118-444', docs: ['Aadhaar / ID proof', 'Educational & category certificates', 'Resume / bio-data', 'Passport-size photo'], categoryId: 'employment', level: 'Central', popular: false },
+      { title: 'Tamil Nadu Employment Exchange & TNPSC Jobs', agency: 'Govt. of Tamil Nadu – Labour & Employment / TNPSC', description: 'Registration for state government jobs, Employment Exchange numbering, and notifications for TNPSC, TNUSRB, and state PSU recruitments.', hours: 'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'District Employment Exchange / tnpsc.gov.in', contact: '1800-425-0333 (TN Call Centre)', docs: ['Aadhaar / ID proof', 'Educational certificates & marksheets', 'Community / category certificate', 'Passport-size photo', 'Mobile number'], categoryId: 'employment', level: 'Tamil Nadu', popular: true },
+      { title: 'Pradhan Mantri Kaushal Vikas Yojana (PMKVY)', agency: 'Ministry of Skill Development & Entrepreneurship', description: 'Free short-term skill training and government-recognised certification to improve employability for youth.', hours: 'Training centres: Mon–Sat, as per batch schedule', location: 'PMKVY-approved training centre / Skill India Digital portal', contact: 'Skill India helpline via portal', docs: ['Aadhaar card', 'Educational certificate (as per job role)', 'Passport-size photo', 'Mobile number'], categoryId: 'employment', level: 'Central', popular: true }
     ];
 
     const APPLICATION_STEPS = {
@@ -670,7 +685,11 @@
       'National Scholarship Portal (NSP) Scholarships': ['Visit scholarships.gov.in and check scheme-wise eligibility and deadlines.', 'Complete one-time registration (OTR) and verify your mobile/Aadhaar.', 'Log in, select the applicable scholarship, and fill the application form.', 'Upload required documents and submit before the closing date.', 'Track institute, district, and state verification and payment status on the portal.'],
       'PM Vidyalaxmi (Education Loan Scheme)': ['Visit pmvidyalaxmi.co.in and register as a student.', 'Fill the Common Education Loan Application Form (CELAF).', 'Select your preferred bank/branch and submit the loan application.', 'Upload admission, fee, identity, and income documents.', 'Bank processes and sanctions the loan as per eligibility; track status on the portal.'],
       'Post-Matric Scholarship for SC/ST/OBC/Minority': ['Visit scholarships.gov.in and choose the applicable post-matric scheme.', 'Complete one-time registration (OTR) on the National Scholarship Portal.', 'Fill in student, institution, community, and course details.', 'Upload Aadhaar, community, income, and marksheet documents.', 'Submit and track institute/district verification and scholarship disbursement.'],
-      'Tamil Nadu State Government Scholarships': ['Check the applicable state scholarship notification at your college or e-Sevai centre.', 'Log in to the state scholarship portal or obtain the application form.', 'Enter student, community, income, and institution details.', 'Upload Aadhaar, community/income certificates, study proof, and bank passbook.', 'Submit for verification; approved amount is credited directly to your bank account.']
+      'Tamil Nadu State Government Scholarships': ['Check the applicable state scholarship notification at your college or e-Sevai centre.', 'Log in to the state scholarship portal or obtain the application form.', 'Enter student, community, income, and institution details.', 'Upload Aadhaar, community/income certificates, study proof, and bank passbook.', 'Submit for verification; approved amount is credited directly to your bank account.'],
+      'National Career Service (NCS) & Employment Exchange': ['Visit ncs.gov.in and create a job-seeker profile (one-time registration).', 'Register with your local District Employment Exchange for government openings.', 'Fill in education, skills, and work experience details.', 'Upload required documents and complete profile verification.', 'Search/apply for notified government and PSU jobs and track status.'],
+      'Rozgar Mela & Government Recruitment Drives': ['Watch official notices for upcoming Rozgar Mela / recruitment drives.', 'Check vacancy eligibility and required qualifications in the notification.', 'Register online or at the venue with your profile and documents.', 'Attend the drive with originals and photocopies for verification.', 'Selected candidates receive appointment/offer letters on the spot or via portal.'],
+      'Tamil Nadu Employment Exchange & TNPSC Jobs': ['Register at your District Employment Exchange (online or in person) for an Exchange number.', 'Create a profile on the relevant recruitment portal (TNPSC/TNUSRB/department).', 'Upload educational, community, and identity documents.', 'Apply when recruitment notifications are published and pay the fee if applicable.', 'Track exam/admit card/results and complete document verification on selection.'],
+      'Pradhan Mantri Kaushal Vikas Yojana (PMKVY)': ['Find a PMKVY-approved training centre or check the Skill India Digital portal.', 'Check available job-role courses and eligibility.', 'Register with Aadhaar, education, and contact details.', 'Attend skill training and practical sessions as per the batch schedule.', 'Complete the assessment and receive your government-recognised skill certificate.']
     };
 
     const announcements = [
@@ -762,6 +781,18 @@
       }).join('');
     }
 
+    function renderJobs() {
+      const list = services.filter((s) => s.categoryId === 'employment');
+      document.getElementById('jobsGrid').innerHTML = list.map((s) => {
+        const title = s.title.toLowerCase();
+        const tag = title.includes('recruitment') ? 'Recruitment Drive'
+          : title.includes('kaushal') ? 'Skill Training'
+          : title.includes('career') || title.includes('exchange') ? 'Job Portal' : 'Employment Support';
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small></button>`;
+      }).join('');
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -775,6 +806,7 @@
       renderServices();
       renderLevels();
       renderEducation();
+      renderJobs();
       renderUpdates();
     }
 
@@ -810,9 +842,9 @@
     });
 
     document.addEventListener('click', (e) => {
-      const eduFilter = e.target.closest('[data-edu-filter]');
-      if (eduFilter) {
-        state.categoryId = eduFilter.dataset.eduFilter;
+      const sectionFilter = e.target.closest('[data-edu-filter], [data-jobs-filter]');
+      if (sectionFilter) {
+        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.jobsFilter;
         state.level = 'All';
         state.query = '';
         document.getElementById('search').value = '';
@@ -862,7 +894,11 @@
       'National Scholarship Portal (NSP) Scholarships': (p) => p.isStudent,
       'PM Vidyalaxmi (Education Loan Scheme)': (p) => p.isStudent && (p.age === null || p.age >= 17),
       'Post-Matric Scholarship for SC/ST/OBC/Minority': (p) => p.isStudent && ['SC', 'ST', 'OBC', 'Minority'].includes(p.category),
-      'Tamil Nadu State Government Scholarships': (p) => p.isStudent && p.state === 'Tamil Nadu'
+      'Tamil Nadu State Government Scholarships': (p) => p.isStudent && p.state === 'Tamil Nadu',
+      'National Career Service (NCS) & Employment Exchange': (p) => p.age === null || (p.age >= 18 && p.age <= 65),
+      'Rozgar Mela & Government Recruitment Drives': (p) => p.age === null || (p.age >= 18 && p.age <= 65),
+      'Tamil Nadu Employment Exchange & TNPSC Jobs': (p) => p.state === 'Tamil Nadu' && (p.age === null || (p.age >= 18 && p.age <= 65)),
+      'Pradhan Mantri Kaushal Vikas Yojana (PMKVY)': (p) => p.age === null || (p.age >= 15 && p.age <= 45)
     };
 
     function readProfile() {
