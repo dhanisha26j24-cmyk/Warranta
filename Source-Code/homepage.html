@@ -351,6 +351,30 @@
     .rights-channel strong { display: block; color: var(--text); margin-bottom: 3px; }
     .rights-channel span { color: var(--muted); }
     .rights-channel a { display: inline-block; margin-top: 6px; color: var(--primary); font-weight: 700; font-size: 12px; }
+    .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+    .stat-tile strong { display: block; font-size: 24px; color: var(--primary); line-height: 1.1; }
+    .stat-tile span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+    .dash-search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .dash-search-row input { flex: 1; min-width: 220px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 14px; background: var(--surface); color: var(--text); }
+    .dash-results { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; margin-bottom: 16px; }
+    .dash-results[hidden] { display: none; }
+    .dash-group + .dash-group { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .dash-group h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin: 0 0 8px; }
+    .dash-result { display: block; width: 100%; text-align: left; border: none; background: transparent; padding: 7px 8px; border-radius: 8px; font: inherit; font-size: 13px; color: var(--text); cursor: pointer; }
+    .dash-result:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .dash-result small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+    .dash-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+    .dash-card h3 { font-size: 14px; color: var(--primary); margin: 0 0 10px; }
+    .dash-card p { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0 0 10px; }
+    .dash-links { display: flex; flex-direction: column; gap: 6px; }
+    .dash-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--bg); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .dash-link:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .dash-link small { color: var(--muted); font-weight: 600; }
+    .dash-saved-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .dash-saved-row:last-child { border-bottom: none; }
+    .dash-saved-row button { border: none; background: transparent; color: var(--primary); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .card-wrap, .edu-wrap { position: relative; }
     .fav-btn {
       position: absolute;
@@ -578,9 +602,11 @@
       .aid-layout { grid-template-columns: 1fr; }
       .rights-grid { grid-template-columns: 1fr; }
       .announce-grid { grid-template-columns: 1fr; }
+      .dash-stats { grid-template-columns: repeat(2, 1fr); }
+      .dash-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout, .rights-grid, .rights-channels, .quiz-options, .announce-grid { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout, .rights-grid, .rights-channels, .quiz-options, .announce-grid, .dash-grid { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -608,6 +634,7 @@
         </span>
       </a>
       <nav class="nav" aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
         <a href="#eligibility">Eligibility</a>
         <a href="#categories">Categories</a>
         <a href="#farmer">Farmers</a>
@@ -677,6 +704,19 @@
             <div class="result-list" id="eligibilityResults"><div class="results-empty">Your matching schemes will appear here.</div></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="section-head"><h2>Your Public Services Dashboard</h2></div>
+        <div class="dash-stats" id="dashStats"></div>
+        <div class="dash-search-row">
+          <input id="dashSearch" type="search" placeholder="Search services, certificates, FAQs, announcements, guides..." aria-label="Search everything on the dashboard" />
+          <button type="button" class="btn" id="dashSearchClear">Clear</button>
+        </div>
+        <div class="dash-results" id="dashResults" hidden></div>
+        <div class="dash-grid" id="dashGrid"></div>
       </div>
     </section>
 
@@ -1148,6 +1188,7 @@
     ];
 
     const state = { query: '', categoryId: null, level: 'All', faqTopic: 'All', announceTopic: 'All' };
+    let lastEligibilityMatches = null;
     const catById = (id) => categories.find((c) => c.id === id);
     const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const FAV_KEY = 'warranta_favorites';
@@ -1178,6 +1219,87 @@
       document.getElementById('favoritesList').innerHTML = list.length
         ? list.map((s) => `<div class="card-wrap">${serviceCardHtml(s)}${favButton(s.title)}</div>`).join('')
         : '<div class="fav-empty"><strong>No saved services yet</strong>Tap the star on any scheme or service card to keep it handy here.</div>';
+    }
+
+    const DASH_SECTIONS = [
+      ['Browse All Services', 'schemes'], ['Saved Services', 'favorites'], ['Check Your Eligibility', 'eligibility'],
+      ['Scheme Categories', 'categories'], ['Central & Tamil Nadu Schemes', 'levels'],
+      ['Farmer Welfare Schemes', 'farmer'], ['Education & Scholarships', 'education'],
+      ['Student Financial Assistance', 'student-aid'], ['Government Jobs & Employment', 'jobs'],
+      ['Government Healthcare Schemes', 'healthcare'], ['Senior Citizen Welfare', 'senior'],
+      ['Important Certificates', 'certificates-guide'], ['Income & Community Procedures', 'cert-procedures'],
+      ['Aadhaar & PAN Card Services', 'aadhaar-pan'], ['Ration Card Services & Benefits', 'ration'],
+      ['Citizen Rights & Responsibilities', 'rights'], ['Frequently Asked Questions', 'faq'],
+      ['Government Awareness Quiz', 'quiz'], ['Important Government Announcements', 'announcements'],
+      ['Latest Updates', 'updates'], ['Help & Helplines', 'help']
+    ];
+    const dashLink = (label, sub, id) => `<button type="button" class="dash-link" data-dash-section="${id}"><span>${label}</span><small>${sub}</small></button>`;
+
+    function renderDashboard() {
+      const central = services.filter((s) => s.level === 'Central').length;
+      const tn = services.filter((s) => s.level === 'Tamil Nadu').length;
+      const stats = [
+        [services.length, 'Government Services'], [categories.length, 'Categories'],
+        [central, 'Central Schemes'], [tn, 'Tamil Nadu Schemes'],
+        [favorites.size, 'Saved by You'], [FAQS.length, 'FAQs'],
+        [QUIZ.length, 'Quiz Questions'], [ANNOUNCEMENTS.length, 'Announcements']
+      ];
+      document.getElementById('dashStats').innerHTML = stats.map(([v, label]) =>
+        `<div class="stat-tile"><strong>${v}</strong><span>${label}</span></div>`).join('');
+
+      const saved = services.filter((s) => favorites.has(s.title));
+      const savedPanel = saved.length
+        ? saved.slice(0, 5).map((s) => `<div class="dash-saved-row"><span>${s.title}</span><button type="button" data-fav="${escapeAttr(s.title)}" aria-label="Remove ${escapeAttr(s.title)} from favorites">&#9733; Remove</button></div>`).join('')
+          + (saved.length > 5 ? `<p style="margin-top:8px;">+ ${saved.length - 5} more in <a href="#favorites" style="color:var(--primary);font-weight:700;">Saved Services</a></p>` : '')
+        : '<p>No saved services yet. Tap the star on any service card to pin it here for quick access.</p>';
+
+      const eligPanel = lastEligibilityMatches === null
+        ? `<p>Answer a few questions to see which of the ${services.length} services may match your profile.</p>${dashLink('Check Eligibility', 'Start &#8250;', 'eligibility')}`
+        : `<p><strong>${lastEligibilityMatches.length} service${lastEligibilityMatches.length === 1 ? '' : 's'} matched your profile</strong> (indicative only).</p>`
+          + (lastEligibilityMatches.length
+            ? lastEligibilityMatches.slice(0, 3).map((s) => `<div class="dash-saved-row"><span>${s.title}</span><button type="button" data-dash-service="${escapeAttr(s.title)}">Details &#8250;</button></div>`).join('')
+            : '<p>Try adjusting your details to see more matches.</p>')
+          + `<div style="margin-top:8px;">${dashLink('Refine Eligibility', 'Update profile &#8250;', 'eligibility')}</div>`;
+
+      const noticePanel = ANNOUNCEMENTS.slice(0, 3).map((a) =>
+        `<div class="dash-saved-row"><span><strong>[${a.topic}]</strong> ${a.title}</span><a href="${a.url}" target="_blank" rel="noopener noreferrer" data-external="true" style="color:var(--primary);font-weight:700;">&#8599;</a></div>`).join('')
+        + `<div style="margin-top:8px;">${dashLink('All Announcements', 'View &#8250;', 'announcements')}</div>`;
+
+      const categoryPanel = `<div class="chips" style="margin-top:0;">${categories.map((c) =>
+        `<button type="button" class="chip" data-category="${c.id}">${c.icon} ${c.title}</button>`).join('')}</div>`;
+
+      document.getElementById('dashGrid').innerHTML = `
+        <article class="dash-card"><h3>Saved Services</h3>${savedPanel}${dashLink('Manage Saved Services', 'Open &#8250;', 'favorites')}</article>
+        <article class="dash-card"><h3>Eligibility Snapshot</h3>${eligPanel}</article>
+        <article class="dash-card"><h3>Important Announcements</h3>${noticePanel}</article>
+        <article class="dash-card"><h3>Explore by Category</h3>${categoryPanel}</article>
+        <article class="dash-card"><h3>Certificates &amp; Procedures</h3><div class="dash-links">${dashLink('Certificate Guides', `${CERTIFICATES.length} certificates`, 'certificates-guide')}${dashLink('Income & Community Procedures', 'Step-by-step', 'cert-procedures')}${dashLink('Aadhaar & PAN Services', 'Identity & tax ID', 'aadhaar-pan')}${dashLink('Ration Card & Benefits', 'PDS & ONORC', 'ration')}</div></article>
+        <article class="dash-card"><h3>Learning &amp; Rights</h3><div class="dash-links">${dashLink('Frequently Asked Questions', `${FAQS.length} answers`, 'faq')}${dashLink('Awareness Quiz', `${QUIZ.length} questions`, 'quiz')}${dashLink('Citizen Rights & Duties', 'Constitutional guide', 'rights')}${dashLink('Help & Helplines', 'Get support', 'help')}</div></article>
+        <article class="dash-card"><h3>Focus Areas</h3><div class="dash-links">${dashLink('Student Financial Assistance', 'Scholarships & loans', 'student-aid')}${dashLink('Farmer Welfare Schemes', 'Insurance, credit, subsidy', 'farmer')}${dashLink('Education & Scholarships', 'Browse schemes', 'education')}${dashLink('Government Jobs', 'Employment services', 'jobs')}</div></article>
+        <article class="dash-card"><h3>Browse &amp; Filter</h3><div class="dash-links">${dashLink('All Schemes', 'Search & filter', 'schemes')}${dashLink('By Government Level', 'Central / Tamil Nadu', 'levels')}${dashLink('Healthcare & Seniors', 'Health & pension', 'healthcare')}${dashLink('Latest Updates', 'What is new', 'updates')}</div></article>`;
+    }
+
+    function runDashboardSearch() {
+      const q = document.getElementById('dashSearch').value.trim().toLowerCase();
+      const box = document.getElementById('dashResults');
+      if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+      const has = (arr) => arr.some((v) => String(v).toLowerCase().includes(q));
+      const svc = services.filter((s) => has([s.title, s.agency, s.description, s.level, catById(s.categoryId).title, s.location, s.contact, ...s.docs, ...(APPLICATION_STEPS[s.title] || [])])).slice(0, 8);
+      const certs = CERTIFICATES.filter((c) => has([c.title, c.portal, ...c.docs, ...c.steps])).slice(0, 5);
+      const faqs = FAQS.filter((f) => has([f.topic, f.q, f.a])).slice(0, 5);
+      const notices = ANNOUNCEMENTS.filter((a) => has([a.topic, a.title, a.text])).slice(0, 5);
+      const sections = DASH_SECTIONS.filter(([label, id]) => has([label, id.replace(/-/g, ' ')])).slice(0, 6);
+      const groups = [
+        ['Services', svc.map((s) => `<button type="button" class="dash-result" data-dash-service="${escapeAttr(s.title)}">${s.title}<small>${s.agency}</small></button>`).join('')],
+        ['Certificates', certs.map((c) => `<button type="button" class="dash-result" data-dash-section="certificates-guide">${c.title}<small>${c.portal}</small></button>`).join('')],
+        ['FAQs', faqs.map((f) => `<button type="button" class="dash-result" data-dash-section="faq">${f.q}<small>${f.topic}</small></button>`).join('')],
+        ['Announcements', notices.map((a) => `<button type="button" class="dash-result" data-dash-section="announcements">${a.title}<small>${a.topic}</small></button>`).join('')],
+        ['Sections', sections.map(([label, id]) => `<button type="button" class="dash-result" data-dash-section="${id}">${label}<small>Jump to section</small></button>`).join('')]
+      ].filter(([, html]) => html);
+      box.innerHTML = groups.length
+        ? groups.map(([title, html]) => `<div class="dash-group"><h4>${title}</h4>${html}</div>`).join('')
+        : '<p style="margin:0;font-size:13px;color:var(--muted);">No matches found. Try a different keyword such as “scholarship”, “income certificate”, or “ration”.</p>';
+      box.hidden = false;
     }
 
     function renderChips() {
@@ -1611,6 +1733,7 @@
     }
 
     function renderAll() {
+      renderDashboard();
       renderChips();
       renderQuick();
       renderCategories();
@@ -1690,6 +1813,14 @@
           favBtn.textContent = saved ? '★ Saved' : '☆ Save Service';
           favBtn.classList.toggle('active', saved);
         }
+        return;
+      }
+      const dashService = e.target.closest('[data-dash-service]');
+      if (dashService) { openDetail(dashService.dataset.dashService); return; }
+      const dashSection = e.target.closest('[data-dash-section]');
+      if (dashSection) {
+        const target = document.getElementById(dashSection.dataset.dashSection);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
         return;
       }
       const quizOption = e.target.closest('[data-quiz-option]');
@@ -1843,6 +1974,8 @@
         const rule = ELIGIBILITY_RULES[s.title];
         return rule ? rule(profile) : false;
       });
+      lastEligibilityMatches = matched;
+      renderDashboard();
       document.getElementById('eligibilitySummary').textContent = matched.length
         ? matched.length + ' scheme' + (matched.length === 1 ? '' : 's') + ' match your profile (indicative only).'
         : 'No schemes matched. Try updating your details.';
@@ -1860,6 +1993,14 @@
       });
       document.getElementById('eligibilitySummary').textContent = 'Fill in your details and click Check Eligibility.';
       document.getElementById('eligibilityResults').innerHTML = '<div class="results-empty">Your matching schemes will appear here.</div>';
+      lastEligibilityMatches = null;
+      renderDashboard();
+    });
+
+    document.getElementById('dashSearch').addEventListener('input', runDashboardSearch);
+    document.getElementById('dashSearchClear').addEventListener('click', () => {
+      document.getElementById('dashSearch').value = '';
+      runDashboardSearch();
     });
 
     document.getElementById('search').addEventListener('input', (e) => {
