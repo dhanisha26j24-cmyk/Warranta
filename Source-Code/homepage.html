@@ -351,6 +351,26 @@
     .rights-channel strong { display: block; color: var(--text); margin-bottom: 3px; }
     .rights-channel span { color: var(--muted); }
     .rights-channel a { display: inline-block; margin-top: 6px; color: var(--primary); font-weight: 700; font-size: 12px; }
+    .rec-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .rec-hint { font-size: 12px; color: var(--muted); }
+    .rec-list { display: grid; gap: 12px; }
+    .rec-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+    .rec-card .fav-btn { top: 16px; right: 16px; }
+    .rec-head { display: flex; align-items: flex-start; gap: 12px; }
+    .rec-rank { width: 34px; height: 34px; border-radius: 999px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+    .rec-main { flex: 1; min-width: 0; }
+    .rec-main h3 { font-size: 15px; margin: 0 0 3px; }
+    .rec-main .agency { font-size: 12px; color: var(--muted); }
+    .rec-reasons { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .rec-reason { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; background: var(--primary-soft); color: var(--primary-dark); padding: 4px 8px; border-radius: 999px; }
+    .rec-progress { display: flex; align-items: center; gap: 10px; margin: 12px 0 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .rec-progress .quiz-bar { max-width: 220px; }
+    .rec-checklist { display: grid; gap: 6px; margin-top: 8px; }
+    .rec-step { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.5; color: var(--text); cursor: pointer; }
+    .rec-step input { margin-top: 3px; accent-color: var(--primary); }
+    .rec-step.done span { text-decoration: line-through; color: var(--muted); }
+    .rec-cta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .rec-cta .btn { padding: 8px 14px; font-size: 12px; text-decoration: none; }
     .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     .stat-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
     .stat-tile strong { display: block; font-size: 24px; color: var(--primary); line-height: 1.1; }
@@ -636,6 +656,7 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#dashboard">Dashboard</a>
         <a href="#eligibility">Eligibility</a>
+        <a href="#recommender">Recommendations</a>
         <a href="#categories">Categories</a>
         <a href="#farmer">Farmers</a>
         <a href="#schemes">Schemes</a>
@@ -704,6 +725,17 @@
             <div class="result-list" id="eligibilityResults"><div class="results-empty">Your matching schemes will appear here.</div></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="recommender">
+      <div class="container">
+        <div class="section-head"><h2>Smart Service Recommender</h2></div>
+        <div class="rec-actions">
+          <button class="btn" id="generateRecs" type="button">Refresh Recommendations</button>
+          <span class="rec-hint">Uses the eligibility details you entered above and ranks services by fit. Your step checklists are saved on this device.</span>
+        </div>
+        <div class="rec-list" id="recList"></div>
       </div>
     </section>
 
@@ -1203,6 +1235,18 @@
     function persistFavorites() {
       try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch (_) {}
     }
+    const CHECK_KEY = 'warranta_checklists';
+    function loadChecklists() {
+      try {
+        const raw = localStorage.getItem(CHECK_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === 'object' ? obj : {};
+      } catch (_) { return {}; }
+    }
+    const checklists = loadChecklists();
+    function persistChecklists() {
+      try { localStorage.setItem(CHECK_KEY, JSON.stringify(checklists)); } catch (_) {}
+    }
     function favButton(title) {
       const on = favorites.has(title);
       return `<button type="button" class="fav-btn${on ? ' active' : ''}" data-fav="${escapeAttr(title)}" aria-label="${on ? 'Remove from' : 'Add to'} favorites" title="${on ? 'Remove from favorites' : 'Save to favorites'}">${on ? '&#9733;' : '&#9734;'}</button>`;
@@ -1222,7 +1266,7 @@
     }
 
     const DASH_SECTIONS = [
-      ['Browse All Services', 'schemes'], ['Saved Services', 'favorites'], ['Check Your Eligibility', 'eligibility'],
+      ['Browse All Services', 'schemes'], ['Saved Services', 'favorites'],       ['Check Your Eligibility', 'eligibility'], ['Smart Service Recommender', 'recommender'],
       ['Scheme Categories', 'categories'], ['Central & Tamil Nadu Schemes', 'levels'],
       ['Farmer Welfare Schemes', 'farmer'], ['Education & Scholarships', 'education'],
       ['Student Financial Assistance', 'student-aid'], ['Government Jobs & Employment', 'jobs'],
@@ -1234,6 +1278,67 @@
       ['Latest Updates', 'updates'], ['Help & Helplines', 'help']
     ];
     const dashLink = (label, sub, id) => `<button type="button" class="dash-link" data-dash-section="${id}"><span>${label}</span><small>${sub}</small></button>`;
+
+    function profileReasons(p, s) {
+      const reasons = [];
+      if (favorites.has(s.title)) reasons.push('Saved by you');
+      if (p.state === 'Tamil Nadu' && s.level === 'Tamil Nadu') reasons.push('Tamil Nadu resident');
+      if ((p.occupation === 'farmer' || p.ownsLand) && s.categoryId === 'agriculture') reasons.push('Farmer / landholding');
+      if (p.isStudent && ['education', 'employment'].includes(s.categoryId)) reasons.push('Student');
+      if (p.isBpl && (s.categoryId === 'health' || s.categoryId === 'housing' || s.categoryId === 'ration')) reasons.push('BPL / low income');
+      if (p.gender === 'female' && s.title.toLowerCase().includes('girl')) reasons.push('Women / girl student');
+      if (p.age !== null && p.age >= 60 && s.categoryId === 'senior') reasons.push('Senior citizen (60+)');
+      if (p.income !== null && p.income <= 500000 && (s.categoryId === 'education' || s.categoryId === 'social')) reasons.push('Income criteria');
+      if (['SC', 'ST', 'OBC', 'Minority'].includes(p.category) && (s.categoryId === 'social' || s.title.toLowerCase().includes('scholarship'))) reasons.push('Category / community');
+      if (!reasons.length) reasons.push(s.level === 'Central' ? 'Central scheme' : 'Tamil Nadu scheme');
+      return reasons;
+    }
+
+    function recommendedServices() {
+      const p = readProfile();
+      return services.filter((s) => ELIGIBILITY_RULES[s.title] && ELIGIBILITY_RULES[s.title](p))
+        .map((s) => {
+          const reasons = profileReasons(p, s);
+          const score = reasons.length * 3 + (favorites.has(s.title) ? 6 : 0) + (s.popular ? 2 : 0);
+          return { service: s, reasons, score };
+        })
+        .sort((a, b) => b.score - a.score || a.service.title.localeCompare(b.service.title));
+    }
+
+    function renderRecommender() {
+      const recs = recommendedServices().slice(0, 6);
+      if (!recs.length) {
+        document.getElementById('recList').innerHTML = '<div class="fav-empty"><strong>No recommendations yet</strong>Fill in your details in "Check Your Eligibility" above and click Check Eligibility to get personalised recommendations with an action checklist.</div>';
+        return;
+      }
+      document.getElementById('recList').innerHTML = recs.map((r, idx) => {
+        const s = r.service;
+        const steps = APPLICATION_STEPS[s.title] || [];
+        const done = checklists[s.title] || [];
+        const completed = steps.filter((_, i) => done.includes(i)).length;
+        const pct = steps.length ? Math.round((completed / steps.length) * 100) : 0;
+        return `<article class="rec-card">
+          <div class="rec-head">
+            <span class="rec-rank">${idx + 1}</span>
+            <div class="rec-main">
+              <h3>${s.title}</h3>
+              <div class="agency">${s.agency}</div>
+              <div class="rec-reasons">${r.reasons.map((reason) => `<span class="rec-reason">${reason}</span>`).join('')}</div>
+            </div>
+            ${favButton(s.title)}
+          </div>
+          ${steps.length ? `<div class="rec-progress"><span>Action checklist: ${completed} of ${steps.length} steps done</span><div class="quiz-bar"><div class="quiz-bar-fill" style="width:${pct}%"></div></div></div>
+          <div class="rec-checklist">${steps.map((step, i) => {
+            const checked = done.includes(i);
+            return `<label class="rec-step${checked ? ' done' : ''}"><input type="checkbox" data-rec-step="${escapeAttr(s.title)}::${i}"${checked ? ' checked' : ''} /><span>${step}</span></label>`;
+          }).join('')}</div>` : ''}
+          <div class="rec-cta">
+            <button type="button" class="btn" data-dash-service="${escapeAttr(s.title)}">Open Details</button>
+            ${OFFICIAL_LINKS[s.title] ? `<a class="btn btn-outline" href="${OFFICIAL_LINKS[s.title]}" target="_blank" rel="noopener noreferrer" data-external="true">Official Portal &#8599;</a>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+    }
 
     function renderDashboard() {
       const central = services.filter((s) => s.level === 'Central').length;
@@ -1268,7 +1373,14 @@
       const categoryPanel = `<div class="chips" style="margin-top:0;">${categories.map((c) =>
         `<button type="button" class="chip" data-category="${c.id}">${c.icon} ${c.title}</button>`).join('')}</div>`;
 
+      const topRecs = recommendedServices().slice(0, 3);
+      const recPanel = topRecs.length
+        ? topRecs.map((r, i) => `<div class="dash-saved-row"><span><strong>#${i + 1}</strong> ${r.service.title}</span><button type="button" data-dash-service="${escapeAttr(r.service.title)}">Details &#8250;</button></div>`).join('')
+          + `<div style="margin-top:8px;">${dashLink('Smart Service Recommender', 'Full checklist &#8250;', 'recommender')}</div>`
+        : `<p>Complete the eligibility form to get personalised recommendations and checklists.</p>${dashLink('Smart Service Recommender', 'Get started &#8250;', 'recommender')}`;
+
       document.getElementById('dashGrid').innerHTML = `
+        <article class="dash-card"><h3>Smart Recommendations</h3>${recPanel}</article>
         <article class="dash-card"><h3>Saved Services</h3>${savedPanel}${dashLink('Manage Saved Services', 'Open &#8250;', 'favorites')}</article>
         <article class="dash-card"><h3>Eligibility Snapshot</h3>${eligPanel}</article>
         <article class="dash-card"><h3>Important Announcements</h3>${noticePanel}</article>
@@ -1739,6 +1851,7 @@
       renderCategories();
       renderServices();
       renderFavorites();
+      renderRecommender();
       renderLevels();
       renderEducation();
       renderJobs();
@@ -1813,6 +1926,17 @@
           favBtn.textContent = saved ? '★ Saved' : '☆ Save Service';
           favBtn.classList.toggle('active', saved);
         }
+        return;
+      }
+      const recStep = e.target.closest('[data-rec-step]');
+      if (recStep) {
+        const [title, idx] = recStep.dataset.recStep.split('::');
+        const arr = checklists[title] || [];
+        const n = Number(idx);
+        if (arr.includes(n)) checklists[title] = arr.filter((i) => i !== n);
+        else checklists[title] = [...arr, n];
+        persistChecklists();
+        renderRecommender();
         return;
       }
       const dashService = e.target.closest('[data-dash-service]');
@@ -1976,6 +2100,7 @@
       });
       lastEligibilityMatches = matched;
       renderDashboard();
+      renderRecommender();
       document.getElementById('eligibilitySummary').textContent = matched.length
         ? matched.length + ' scheme' + (matched.length === 1 ? '' : 's') + ' match your profile (indicative only).'
         : 'No schemes matched. Try updating your details.';
@@ -1995,6 +2120,11 @@
       document.getElementById('eligibilityResults').innerHTML = '<div class="results-empty">Your matching schemes will appear here.</div>';
       lastEligibilityMatches = null;
       renderDashboard();
+    });
+
+    document.getElementById('generateRecs').addEventListener('click', () => {
+      renderRecommender();
+      document.getElementById('recommender').scrollIntoView({ behavior: 'smooth' });
     });
 
     document.getElementById('dashSearch').addEventListener('input', runDashboardSearch);
