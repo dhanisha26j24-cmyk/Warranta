@@ -209,6 +209,43 @@
     .category strong { font-size: 14px; }
     .category span { font-size: 12px; color: var(--muted); }
     .category.active { border-width: 2px; }
+    .level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .level-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .level-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .level-head h3 { margin: 0; font-size: 16px; }
+    .level-head .level-count { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .level-list { display: grid; margin-top: 6px; max-height: 340px; overflow-y: auto; }
+    .level-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 10px 4px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+    .level-item:last-child { border-bottom: 0; }
+    .level-item:hover strong { color: var(--primary); }
+    .level-item strong { display: block; font-size: 13px; }
+    .level-item small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
     .service-list { display: grid; gap: 12px; }
     .card {
       background: var(--surface);
@@ -324,10 +361,10 @@
     @media (max-width: 760px) {
       .nav { display: none; }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
-      .category-grid, .updates { grid-template-columns: repeat(2, 1fr); }
+      .category-grid, .updates, .level-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -357,6 +394,7 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#categories">Categories</a>
         <a href="#schemes">Schemes</a>
+        <a href="#levels">By Government</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -398,6 +436,13 @@
           <button class="link-btn" id="clearFilters" type="button" hidden>Clear filters</button>
         </div>
         <div class="service-list" id="serviceList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="levels">
+      <div class="container">
+        <div class="section-head"><h2>Central &amp; Tamil Nadu Schemes</h2></div>
+        <div class="level-grid" id="levelGrid"></div>
       </div>
     </section>
 
@@ -494,6 +539,7 @@
 
     const state = { query: '', categoryId: null, level: 'All' };
     const catById = (id) => categories.find((c) => c.id === id);
+    const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
     function renderChips() {
       const levels = ['All', 'Central', 'Tamil Nadu'];
@@ -535,7 +581,21 @@
       container.innerHTML = list.map((s) => {
         const cat = catById(s.categoryId);
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="card" data-title="${s.title.replace(/"/g, '&quot;')}"><span class="card-icon" style="background:${cat.color}1f;color:${cat.color}">${cat.icon}</span><span class="card-body"><span class="card-top"><strong>${s.title}</strong>${badge}</span><div class="agency">${s.agency}</div><div class="desc">${s.description}</div></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`;
+        return `<button type="button" class="card" data-title="${escapeAttr(s.title)}"><span class="card-icon" style="background:${cat.color}1f;color:${cat.color}">${cat.icon}</span><span class="card-body"><span class="card-top"><strong>${s.title}</strong>${badge}</span><div class="agency">${s.agency}</div><div class="desc">${s.description}</div></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`;
+      }).join('');
+    }
+
+    function renderLevels() {
+      const groups = [
+        { level: 'Central', heading: 'Central Government Schemes' },
+        { level: 'Tamil Nadu', heading: 'Tamil Nadu Government Schemes' }
+      ];
+      document.getElementById('levelGrid').innerHTML = groups.map((g) => {
+        const items = services.filter((s) => s.level === g.level);
+        const rows = items.map((s) =>
+          `<button type="button" class="level-item" data-title="${escapeAttr(s.title)}"><span><strong>${s.title}</strong><small>${s.agency}</small></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`
+        ).join('');
+        return `<div class="level-panel"><div class="level-head"><h3>${g.heading}</h3><span class="level-count">${items.length} schemes</span></div><div class="level-list">${rows}</div><button type="button" class="link-btn" data-level-only="${g.level}">Show only ${g.level} &#8250;</button></div>`;
       }).join('');
     }
 
@@ -550,6 +610,7 @@
       renderQuick();
       renderCategories();
       renderServices();
+      renderLevels();
       renderUpdates();
     }
 
@@ -589,7 +650,17 @@
         document.getElementById('schemes').scrollIntoView({ behavior: 'smooth' });
         return;
       }
-      const card = e.target.closest('.card[data-title]');
+      const levelBtn = e.target.closest('[data-level-only]');
+      if (levelBtn) {
+        state.level = levelBtn.dataset.levelOnly;
+        state.categoryId = null;
+        state.query = '';
+        document.getElementById('search').value = '';
+        renderAll();
+        document.getElementById('schemes').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const card = e.target.closest('.card[data-title], .level-item[data-title]');
       if (card) openDetail(card.dataset.title);
     });
 
