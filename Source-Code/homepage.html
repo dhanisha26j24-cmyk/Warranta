@@ -300,6 +300,26 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .edu-card:hover { border-color: var(--primary); }
+    .edu-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .edu-card strong { font-size: 14px; }
+    .edu-card small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .tag { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
     .service-list { display: grid; gap: 12px; }
     .card {
       background: var(--surface);
@@ -419,10 +439,10 @@
     @media (max-width: 760px) {
       .nav { display: none; }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
-      .category-grid, .updates, .level-grid, .checker-layout { grid-template-columns: repeat(2, 1fr); }
+      .category-grid, .updates, .level-grid, .checker-layout, .edu-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -454,6 +474,7 @@
         <a href="#categories">Categories</a>
         <a href="#schemes">Schemes</a>
         <a href="#levels">By Government</a>
+        <a href="#education">Education</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -538,6 +559,16 @@
       </div>
     </section>
 
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head">
+          <h2>Education &amp; Scholarships</h2>
+          <button type="button" class="link-btn" data-edu-filter="education">Show all education schemes &#8250;</button>
+        </div>
+        <div class="edu-grid" id="educationGrid"></div>
+      </div>
+    </section>
+
     <section class="section" id="updates">
       <div class="container">
         <div class="section-head"><h2>Latest Updates</h2></div>
@@ -611,7 +642,11 @@
       { title: 'Pradhan Mantri MUDRA Yojana (PMMY)', agency: 'Ministry of Finance', description: 'Collateral-free loans up to ₹20 lakh for non-corporate micro and small enterprises under Shishu, Kishore, and Tarun.', hours: 'Bank: Mon–Fri, 10:00 AM–4:00 PM | Online: 24x7', location: 'Scheduled bank branch / Jan Samarth portal', contact: 'Contact your lending bank branch', docs: ['Aadhaar / photo ID', 'PAN or Form 60', 'Bank account details', 'Business plan / quotation (for larger loans)'], categoryId: 'business', level: 'Central', popular: true },
       { title: 'Kalaignar Kaivinai Thittam', agency: 'Govt. of Tamil Nadu – Rural Development Dept.', description: 'Revolving fund, loan assistance, and livelihood training for women self-help groups to support self-employment.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Village / Block SHG office / e-Sevai centre', contact: '181 (Women Helpline)', docs: ['Aadhaar card', 'SHG membership / registration proof', 'Ration card', 'Bank passbook'], categoryId: 'business', level: 'Tamil Nadu', popular: false },
       { title: 'Pre-Matric Scholarship for SC/ST Students', agency: 'Ministry of Social Justice & Empowerment', description: 'Financial assistance for Scheduled Caste and Scheduled Tribe students studying in Classes IX and X.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Caste certificate (SC / ST)', 'Previous marksheet / school certificate', 'Income certificate', 'Bank passbook'], categoryId: 'social', level: 'Central', popular: false },
-      { title: 'Maulana Azad National Scholarship', agency: 'Ministry of Minority Affairs', description: 'Merit-cum-means scholarship for minority community girl students pursuing post-matriculation studies.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Community / minority certificate', 'Previous marksheet', 'Income certificate', 'Bank passbook'], categoryId: 'social', level: 'Central', popular: false }
+      { title: 'Maulana Azad National Scholarship', agency: 'Ministry of Minority Affairs', description: 'Merit-cum-means scholarship for minority community girl students pursuing post-matriculation studies.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Community / minority certificate', 'Previous marksheet', 'Income certificate', 'Bank passbook'], categoryId: 'social', level: 'Central', popular: false },
+      { title: 'National Scholarship Portal (NSP) Scholarships', agency: 'Government of India – National Scholarship Portal', description: 'Single portal for Central scholarships including pre-matric, post-matric, and merit-cum-means awards for students.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Previous marksheet / certificate', 'Income certificate (if applicable)', 'Caste / category certificate (if applicable)', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
+      { title: 'PM Vidyalaxmi (Education Loan Scheme)', agency: 'Department of Higher Education, Government of India', description: 'Unified portal for education loans and interest support for students admitted to quality higher education institutions.', hours: 'Online: 24x7', location: 'Apply at pmvidyalaxmi.co.in', contact: 'Support via portal helpdesk', docs: ['Aadhaar / photo ID', 'Admission / offer letter', 'Fee structure', 'Income certificate (for interest support)', 'Bank details'], categoryId: 'education', level: 'Central', popular: false },
+      { title: 'Post-Matric Scholarship for SC/ST/OBC/Minority', agency: 'Ministry of Social Justice & Empowerment / Ministry of Minority Affairs', description: 'Tuition, maintenance, and book assistance for eligible SC, ST, OBC, and minority students in post-matriculate study.', hours: 'Online: 24x7 (as per scheme timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Caste / community certificate', 'Previous marksheet', 'Income certificate', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
+      { title: 'Tamil Nadu State Government Scholarships', agency: 'Govt. of Tamil Nadu – Higher Education / Social Welfare Dept.', description: 'State scholarships and fee concessions for BC, MBC, SC, ST, and minority students studying in schools and colleges.', hours: 'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Apply through college / e-Sevai centre / tn.gov.in', contact: '14417 (Education Helpline)', docs: ['Aadhaar card', 'Community / income certificate', 'Bonafide / study certificate', 'Previous marksheet', 'Bank passbook'], categoryId: 'education', level: 'Tamil Nadu', popular: true }
     ];
 
     const APPLICATION_STEPS = {
@@ -631,7 +666,11 @@
       'Pradhan Mantri MUDRA Yojana (PMMY)': ['Check the loan category (Shishu, Kishore, or Tarun) based on the amount needed.', 'Prepare KYC documents, bank details, and a business plan/quotation.', 'Apply at your bank branch or via the Jan Samarth portal.', 'Submit the MUDRA loan application with required documents.', 'Complete bank verification and credit assessment for sanction and disbursement.'],
       'Kalaignar Kaivinai Thittam': ['Join or form a women Self-Help Group (SHG) registered with your block/district.', 'Submit SHG details and member documents to the Block Development Office.', 'Undergo livelihood/skill training and group verification as required.', 'Apply for revolving fund or loan assistance linked to the SHG.', 'Receive the benefit and repay as per the SHG schedule.'],
       'Pre-Matric Scholarship for SC/ST Students': ['Visit scholarships.gov.in and check the Pre-Matric (Class IX–X) scheme details.', 'Complete one-time registration (OTR) on the National Scholarship Portal.', 'Log in, select the scheme, and fill student, school, and category details.', 'Upload Aadhaar, caste, income, and marksheet documents.', 'Submit and track institute/district verification and payment status.'],
-      'Maulana Azad National Scholarship': ['Visit scholarships.gov.in and check the scholarship notice and deadlines.', 'Complete one-time registration (OTR) if not already registered.', 'Select the scheme and enter personal, minority community, and academic details.', 'Upload Aadhaar, community certificate, marksheet, income proof, and bank passbook.', 'Submit before the deadline and track verification and disbursement on the portal.']
+      'Maulana Azad National Scholarship': ['Visit scholarships.gov.in and check the scholarship notice and deadlines.', 'Complete one-time registration (OTR) if not already registered.', 'Select the scheme and enter personal, minority community, and academic details.', 'Upload Aadhaar, community certificate, marksheet, income proof, and bank passbook.', 'Submit before the deadline and track verification and disbursement on the portal.'],
+      'National Scholarship Portal (NSP) Scholarships': ['Visit scholarships.gov.in and check scheme-wise eligibility and deadlines.', 'Complete one-time registration (OTR) and verify your mobile/Aadhaar.', 'Log in, select the applicable scholarship, and fill the application form.', 'Upload required documents and submit before the closing date.', 'Track institute, district, and state verification and payment status on the portal.'],
+      'PM Vidyalaxmi (Education Loan Scheme)': ['Visit pmvidyalaxmi.co.in and register as a student.', 'Fill the Common Education Loan Application Form (CELAF).', 'Select your preferred bank/branch and submit the loan application.', 'Upload admission, fee, identity, and income documents.', 'Bank processes and sanctions the loan as per eligibility; track status on the portal.'],
+      'Post-Matric Scholarship for SC/ST/OBC/Minority': ['Visit scholarships.gov.in and choose the applicable post-matric scheme.', 'Complete one-time registration (OTR) on the National Scholarship Portal.', 'Fill in student, institution, community, and course details.', 'Upload Aadhaar, community, income, and marksheet documents.', 'Submit and track institute/district verification and scholarship disbursement.'],
+      'Tamil Nadu State Government Scholarships': ['Check the applicable state scholarship notification at your college or e-Sevai centre.', 'Log in to the state scholarship portal or obtain the application form.', 'Enter student, community, income, and institution details.', 'Upload Aadhaar, community/income certificates, study proof, and bank passbook.', 'Submit for verification; approved amount is credited directly to your bank account.']
     };
 
     const announcements = [
@@ -713,6 +752,16 @@
       }).join('');
     }
 
+    function renderEducation() {
+      const list = services.filter((s) => s.categoryId === 'education' || s.title.toLowerCase().includes('scholarship'));
+      document.getElementById('educationGrid').innerHTML = list.map((s) => {
+        const tag = s.title.toLowerCase().includes('loan') ? 'Education Loan'
+          : s.title.toLowerCase().includes('scholarship') ? 'Scholarship' : 'Education Support';
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small></button>`;
+      }).join('');
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -725,6 +774,7 @@
       renderCategories();
       renderServices();
       renderLevels();
+      renderEducation();
       renderUpdates();
     }
 
@@ -760,6 +810,16 @@
     });
 
     document.addEventListener('click', (e) => {
+      const eduFilter = e.target.closest('[data-edu-filter]');
+      if (eduFilter) {
+        state.categoryId = eduFilter.dataset.eduFilter;
+        state.level = 'All';
+        state.query = '';
+        document.getElementById('search').value = '';
+        renderAll();
+        document.getElementById('schemes').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
       const catBtn = e.target.closest('[data-category]');
       if (catBtn) {
         state.categoryId = state.categoryId === catBtn.dataset.category ? null : catBtn.dataset.category;
@@ -777,7 +837,7 @@
         document.getElementById('schemes').scrollIntoView({ behavior: 'smooth' });
         return;
       }
-      const card = e.target.closest('.card[data-title], .level-item[data-title], .result-item button[data-title]');
+      const card = e.target.closest('.card[data-title], .level-item[data-title], .result-item button[data-title], .edu-card[data-title]');
       if (card) openDetail(card.dataset.title);
     });
 
@@ -798,7 +858,11 @@
       'Pradhan Mantri MUDRA Yojana (PMMY)': (p) => p.occupation === 'business' || (p.age !== null && p.age >= 18),
       'Kalaignar Kaivinai Thittam': (p) => p.gender === 'female' && p.state === 'Tamil Nadu',
       'Pre-Matric Scholarship for SC/ST Students': (p) => p.isStudent && (p.category === 'SC' || p.category === 'ST') && (p.age === null || (p.age >= 13 && p.age <= 16)),
-      'Maulana Azad National Scholarship': (p) => p.gender === 'female' && p.isStudent && p.category === 'Minority'
+      'Maulana Azad National Scholarship': (p) => p.gender === 'female' && p.isStudent && p.category === 'Minority',
+      'National Scholarship Portal (NSP) Scholarships': (p) => p.isStudent,
+      'PM Vidyalaxmi (Education Loan Scheme)': (p) => p.isStudent && (p.age === null || p.age >= 17),
+      'Post-Matric Scholarship for SC/ST/OBC/Minority': (p) => p.isStudent && ['SC', 'ST', 'OBC', 'Minority'].includes(p.category),
+      'Tamil Nadu State Government Scholarships': (p) => p.isStudent && p.state === 'Tamil Nadu'
     };
 
     function readProfile() {
