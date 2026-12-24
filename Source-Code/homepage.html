@@ -477,6 +477,7 @@
         <a href="#education">Education</a>
         <a href="#jobs">Jobs</a>
         <a href="#healthcare">Health</a>
+        <a href="#senior">Seniors</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -591,6 +592,16 @@
       </div>
     </section>
 
+    <section class="section" id="senior">
+      <div class="container">
+        <div class="section-head">
+          <h2>Senior Citizen Welfare Schemes</h2>
+          <button type="button" class="link-btn" data-senior-filter="senior">Show all senior citizen schemes &#8250;</button>
+        </div>
+        <div class="edu-grid" id="seniorGrid"></div>
+      </div>
+    </section>
+
     <section class="section" id="updates">
       <div class="container">
         <div class="section-head"><h2>Latest Updates</h2></div>
@@ -676,7 +687,10 @@
       { title: 'Ayushman Bharat – Health & Wellness Centres', agency: 'Ministry of Health & Family Welfare', description: 'Free primary healthcare, preventive screening, and wellness services at Health & Wellness Centres across India.', hours: 'Mon–Sat, 8:00 AM–4:00 PM', location: 'Nearest Health & Wellness Centre / PHC', contact: '104 / 1800-11-6555', docs: ['Aadhaar / any photo ID', 'Mobile number (for ABHA creation)', 'Existing health records (if any)'], categoryId: 'health', level: 'Central', popular: true },
       { title: 'Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)', agency: 'Ministry of Health & Family Welfare', description: 'Free comprehensive antenatal check-ups and diagnostics for pregnant women on the 9th of every month at government facilities.', hours: 'PMSMA Day: 9th of every month, 9:00 AM–2:00 PM', location: 'Government PHC / CHC / District Hospital', contact: '104 / local PHC', docs: ['Aadhaar / ID proof', 'MCP card / previous antenatal records', 'Pregnancy registration details'], categoryId: 'health', level: 'Central', popular: false },
       { title: 'Janani Suraksha Yojana (JSY)', agency: 'Ministry of Health & Family Welfare', description: 'Cash assistance for safe institutional delivery for eligible pregnant women, with higher support in low-performing states.', hours: 'Government hospital: 24x7', location: 'Nearest PHC / CHC / Government Hospital', contact: '104 / local PHC', docs: ['Aadhaar card', 'MCP card / pregnancy registration', 'Ration card / BPL proof', 'Bank account details'], categoryId: 'health', level: 'Central', popular: false },
-      { title: 'Tamil Nadu Chief Minister Comprehensive Health Insurance', agency: 'Govt. of Tamil Nadu – Health & Family Welfare Dept.', description: 'Cashless health insurance coverage for eligible families for hospitalisation and critical treatments in empanelled hospitals.', hours: 'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / empanelled hospitals, Tamil Nadu', contact: '104 (Health Helpline)', docs: ['Aadhaar card', 'Ration card (family card)', 'Income / community certificate (if applicable)', 'Bank passbook'], categoryId: 'health', level: 'Tamil Nadu', popular: true }
+      { title: 'Tamil Nadu Chief Minister Comprehensive Health Insurance', agency: 'Govt. of Tamil Nadu – Health & Family Welfare Dept.', description: 'Cashless health insurance coverage for eligible families for hospitalisation and critical treatments in empanelled hospitals.', hours: 'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / empanelled hospitals, Tamil Nadu', contact: '104 (Health Helpline)', docs: ['Aadhaar card', 'Ration card (family card)', 'Income / community certificate (if applicable)', 'Bank passbook'], categoryId: 'health', level: 'Tamil Nadu', popular: true },
+      { title: 'Pradhan Mantri Vaya Vandana Yojana (PMVVY)', agency: 'Ministry of Finance – LIC', description: 'Guaranteed monthly pension scheme for senior citizens aged 60+ with assured returns and a 10-year term through LIC.', hours: 'Mon–Fri, 10:00 AM–4:00 PM (as notified)', location: 'LIC branch / licindia.in', contact: '1800-180-4321 (LIC)', docs: ['Aadhaar / photo ID', 'Age proof (60+)', 'Bank account details', 'PAN / Form 60'], categoryId: 'senior', level: 'Central', popular: true },
+      { title: 'National Programme for Health Care of the Elderly (NPHCE)', agency: 'Ministry of Health & Family Welfare', description: 'Dedicated geriatric outpatient care, day care, rehabilitation, and awareness services for senior citizens at public hospitals.', hours: 'Mon–Sat, 8:00 AM–2:00 PM (as per facility)', location: 'District Hospital / CHC / geriatric clinic', contact: '104 / local district hospital', docs: ['Aadhaar / photo ID', 'Age proof (60+)', 'Existing medical records (if any)'], categoryId: 'senior', level: 'Central', popular: false },
+      { title: 'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits', agency: 'Govt. of Tamil Nadu – Social Welfare Dept.', description: 'Senior citizen ID card enabling concessionary benefits, healthcare support, and access to welfare schemes for residents aged 60+.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'VAO / Taluk office / e-Sevai centre, Tamil Nadu', contact: '181 (Senior Citizen Helpline)', docs: ['Aadhaar card', 'Age proof', 'Ration card / address proof', 'Passport-size photo'], categoryId: 'senior', level: 'Tamil Nadu', popular: true }
     ];
 
     const APPLICATION_STEPS = {
@@ -708,7 +722,10 @@
       'Ayushman Bharat – Health & Wellness Centres': ['Locate your nearest Health & Wellness Centre (HWC) or PHC.', 'Register at the centre and create your ABHA (Ayushman Bharat Health Account) ID.', 'Attend free preventive health check-ups and wellness sessions.', 'Receive medicines, diagnostics, and primary care free of cost.', 'Follow referral advice for specialist or secondary care if needed.'],
       'Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)': ['Register your pregnancy at the nearest PHC/Anganwadi centre.', 'Visit the designated PMSMA facility on the 9th of the month.', 'Carry your MCP card/antenatal records and ID proof.', 'Receive a free antenatal check-up, tests, medicines, and counselling.', 'Follow up as advised and avail delivery benefits under Janani Suraksha Yojana.'],
       'Janani Suraksha Yojana (JSY)': ['Register your pregnancy at a government PHC, CHC, or Anganwadi centre.', 'Obtain the JSY referral/eligibility certificate from the health worker.', 'Choose a government health facility or accredited private institution for delivery.', 'Complete institutional delivery and submit Aadhaar, MCP, and bank details.', 'Approved cash assistance is credited directly to the beneficiary bank account.'],
-      'Tamil Nadu Chief Minister Comprehensive Health Insurance': ['Check eligibility using your family ration card at an e-Sevai centre or health office.', 'Fill the health insurance enrolment form with family member details.', 'Submit required documents and complete verification.', 'Receive the family health insurance card / digital ID.', 'Avail cashless treatment at empanelled hospitals as per scheme norms.']
+      'Tamil Nadu Chief Minister Comprehensive Health Insurance': ['Check eligibility using your family ration card at an e-Sevai centre or health office.', 'Fill the health insurance enrolment form with family member details.', 'Submit required documents and complete verification.', 'Receive the family health insurance card / digital ID.', 'Avail cashless treatment at empanelled hospitals as per scheme norms.'],
+      'Pradhan Mantri Vaya Vandana Yojana (PMVVY)': ['Confirm you are aged 60 or above and check the current subscription window at LIC.', 'Obtain the PMVVY application form at an LIC branch or online.', 'Fill in personal, nominee, and bank details and attach required documents.', 'Deposit the purchase price for your chosen pension slab via cheque or online.', 'Receive the policy document and monthly pension directly in your bank account.'],
+      'National Programme for Health Care of the Elderly (NPHCE)': ['Locate the geriatric outpatient clinic or NPHCE facility at your district hospital/CHC.', 'Register with Aadhaar/photo ID and age proof at the hospital helpdesk.', 'Undergo geriatric assessment and screening by the medical team.', 'Avail free outpatient care, medicines, physiotherapy, or day-care services as offered.', 'Follow the referral and follow-up schedule advised by the hospital.'],
+      'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits': ['Visit your VAO, Taluk office, or e-Sevai centre with age and identity proof.', 'Fill the senior citizen ID card / welfare registration form.', 'Attach Aadhaar, age proof, ration card, and passport-size photo.', 'Submit for official verification and approval.', 'Collect the senior citizen ID card and use it to avail notified concessions and welfare benefits.']
     };
 
     const announcements = [
@@ -824,6 +841,18 @@
       }).join('');
     }
 
+    function renderSenior() {
+      const list = services.filter((s) => s.categoryId === 'senior');
+      document.getElementById('seniorGrid').innerHTML = list.map((s) => {
+        const title = s.title.toLowerCase();
+        const tag = title.includes('vaya vandana') ? 'Pension Plan'
+          : title.includes('health care') ? 'Geriatric Care'
+          : title.includes('identity card') ? 'Welfare ID' : 'Old Age Pension';
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small></button>`;
+      }).join('');
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -839,6 +868,7 @@
       renderEducation();
       renderJobs();
       renderHealthcare();
+      renderSenior();
       renderUpdates();
     }
 
@@ -874,9 +904,9 @@
     });
 
     document.addEventListener('click', (e) => {
-      const sectionFilter = e.target.closest('[data-edu-filter], [data-jobs-filter], [data-health-filter]');
+      const sectionFilter = e.target.closest('[data-edu-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter]');
       if (sectionFilter) {
-        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter;
+        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter;
         state.level = 'All';
         state.query = '';
         document.getElementById('search').value = '';
@@ -934,7 +964,10 @@
       'Ayushman Bharat – Health & Wellness Centres': () => true,
       'Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)': (p) => p.gender === 'female' && (p.age === null || (p.age >= 15 && p.age <= 45)),
       'Janani Suraksha Yojana (JSY)': (p) => p.gender === 'female' && (p.age === null || (p.age >= 15 && p.age <= 45)) && (p.isBpl || p.income === null || p.income <= 250000),
-      'Tamil Nadu Chief Minister Comprehensive Health Insurance': (p) => p.state === 'Tamil Nadu' && (p.isBpl || p.income === null || p.income <= 500000)
+      'Tamil Nadu Chief Minister Comprehensive Health Insurance': (p) => p.state === 'Tamil Nadu' && (p.isBpl || p.income === null || p.income <= 500000),
+      'Pradhan Mantri Vaya Vandana Yojana (PMVVY)': (p) => p.age !== null && p.age >= 60,
+      'National Programme for Health Care of the Elderly (NPHCE)': (p) => p.age !== null && p.age >= 60,
+      'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits': (p) => p.state === 'Tamil Nadu' && p.age !== null && p.age >= 60
     };
 
     function readProfile() {
