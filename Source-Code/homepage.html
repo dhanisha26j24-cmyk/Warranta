@@ -351,6 +351,24 @@
     .rights-channel strong { display: block; color: var(--text); margin-bottom: 3px; }
     .rights-channel span { color: var(--muted); }
     .rights-channel a { display: inline-block; margin-top: 6px; color: var(--primary); font-weight: 700; font-size: 12px; }
+    .quiz-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+    .quiz-progress { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+    .quiz-bar { flex: 1; height: 8px; background: var(--primary-soft); border-radius: 999px; overflow: hidden; }
+    .quiz-bar-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
+    .quiz-question { font-size: 17px; font-weight: 800; line-height: 1.45; margin-bottom: 16px; }
+    .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .quiz-option { text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 12px; padding: 13px 15px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option.correct { border-color: #15803d; background: #dcfce7; color: #14532d; }
+    .quiz-option.wrong { border-color: #b91c1c; background: #fee2e2; color: #7f1d1d; }
+    .quiz-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--primary-soft); font-size: 13px; line-height: 1.6; color: var(--text); }
+    .quiz-feedback strong { color: var(--primary-dark); }
+    .quiz-actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .quiz-result { text-align: center; padding: 12px 0; }
+    .quiz-score { font-size: 40px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .quiz-level { display: inline-block; margin: 10px 0 14px; padding: 6px 14px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 800; }
+    .quiz-result p { font-size: 13px; color: var(--muted); max-width: 540px; margin: 0 auto; line-height: 1.6; }
     .faq-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .faq-list { display: grid; gap: 10px; }
     .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
@@ -526,7 +544,7 @@
       .rights-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout, .rights-grid, .rights-channels { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout, .rights-grid, .rights-channels, .quiz-options { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -570,6 +588,7 @@
         <a href="#ration">Ration Card</a>
         <a href="#rights">Rights &amp; Duties</a>
         <a href="#faq">FAQ</a>
+        <a href="#quiz">Awareness Quiz</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -818,6 +837,13 @@
         <div class="section-head"><h2>Frequently Asked Questions</h2></div>
         <div class="faq-filters" id="faqFilters"></div>
         <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-head"><h2>Government Awareness Quiz</h2></div>
+        <div class="quiz-panel" id="quizPanel"></div>
       </div>
     </section>
 
@@ -1406,6 +1432,60 @@
         </details>`).join('');
     }
 
+    const QUIZ = [
+      { q: 'Which portal is the single window for most Central government scholarships?', options: ['National Scholarship Portal (scholarships.gov.in)', 'PM-KISAN Portal (pmkisan.gov.in)', 'TN e-Sevai (esevai.tn.gov.in)', 'Civil Registration System (crsorgi.gov.in)'], correct: 0, why: 'The National Scholarship Portal (NSP) hosts pre-matric, post-matric, AICTE Pragati/Saksham, Central Sector, and many other Central scholarship schemes.' },
+      { q: 'What is the annual income support provided to eligible families under PM-KISAN?', options: ['₹3,000 per year in two installments', '₹6,000 per year in three installments', '₹12,000 per year in four installments', '₹1,000 per month'], correct: 1, why: 'PM-KISAN Samman Nidhi provides ₹6,000 per year to eligible landholding farmer families in three equal ₹2,000 installments.' },
+      { q: 'Which authority issues Aadhaar cards in India?', options: ['Income Tax Department', 'Unique Identification Authority of India (UIDAI)', 'Ministry of Agriculture', 'Election Commission of India'], correct: 1, why: 'UIDAI is the statutory authority responsible for Aadhaar enrolment, updates, authentication, and e-Aadhaar.' },
+      { q: 'Under the RTI Act, 2005, an information request is ordinarily answered within how many days?', options: ['7 days', '15 days', '30 days', '90 days'], correct: 2, why: 'The public information officer ordinarily must reply within 30 days; for matters involving life or personal liberty, the timeline is 15 days.' },
+      { q: 'Which certificate is commonly used as proof of family annual income for scholarship applications?', options: ['Nativity Certificate', 'Community Certificate', 'Income Certificate', 'Residence Certificate'], correct: 2, why: 'Income Certificates are issued by the Revenue Department (via e-Sevai) after verification and are widely used for scholarships and fee concessions.' },
+      { q: 'What does the One Nation One Ration Card (ONORC) scheme allow?', options: ['Apply for a PAN card at any bank', 'Collect entitled subsidised rations at any e-PoS-enabled Fair Price Shop in India', 'Avail free health insurance anywhere', 'Transfer a ration card automatically to another state'], correct: 1, why: 'ONORC enables Aadhaar-authenticated portability so beneficiaries can draw their PDS entitlements at any e-PoS-enabled Fair Price Shop across India.' },
+      { q: 'Which Article of the Indian Constitution guarantees the Right to Constitutional Remedies?', options: ['Article 14', 'Article 19', 'Article 21', 'Article 32'], correct: 3, why: 'Article 32 allows citizens to approach the Supreme Court (and High Courts under Article 226) through writs to enforce Fundamental Rights.' },
+      { q: 'Which form is used to request corrections in an existing PAN card?', options: ['Form 49A', 'Form 49B', 'Form 16', 'Form 60'], correct: 1, why: 'Form 49A is for a new PAN, while Form 49B is used for correction or updation of PAN particulars.' },
+      { q: 'What is the Kisan Call Centre helpline number for farmer scheme guidance?', options: ['14599', '181', '1915', '1098'], correct: 0, why: '14599 is the Kisan Call Centre helpline; 181 is the Women Helpline, 1915 the Consumer Helpline, and 1098 Childline.' },
+      { q: 'What is required before applying for most Central scholarships on NSP?', options: ['Aadhaar–PAN linking', 'One-Time Registration (OTR)', 'A ration card transfer', 'A Kisan Credit Card'], correct: 1, why: 'One-Time Registration (OTR) on scholarships.gov.in creates your permanent scholar profile and is a prerequisite for applying to most NSP schemes.' }
+    ];
+    const quizState = { active: false, finished: false, index: 0, score: 0, selected: null };
+
+    function renderQuiz() {
+      const panel = document.getElementById('quizPanel');
+      if (!quizState.active && !quizState.finished) {
+        panel.innerHTML = `
+          <h3 style="font-size:17px;margin-bottom:8px;">Test what you know about public schemes &amp; citizen services</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 16px;max-width:620px;line-height:1.6;">${QUIZ.length} quick questions on scholarships, certificates, Aadhaar &amp; PAN, ration card, farmer welfare, and citizen rights. Get instant explanations for every answer.</p>
+          <div class="quiz-actions"><button type="button" class="btn" data-quiz="start">Start Quiz &#8250;</button></div>`;
+        return;
+      }
+      if (quizState.finished) {
+        const pct = Math.round((quizState.score / QUIZ.length) * 100);
+        const level = pct >= 80 ? 'Government Services Expert' : pct >= 50 ? 'Good Awareness — Keep Learning' : 'Explore the Guides Above &amp; Try Again';
+        panel.innerHTML = `
+          <div class="quiz-result">
+            <div class="quiz-score">${quizState.score} / ${QUIZ.length}</div>
+            <div class="quiz-level">${level} · ${pct}%</div>
+            <p>You answered ${quizState.score} of ${QUIZ.length} questions correctly. Explore the scheme guides, certificate procedures, and Citizen Rights sections on this page to learn more.</p>
+            <div class="quiz-actions" style="justify-content:center;">
+              <button type="button" class="btn" data-quiz="restart">Retake Quiz</button>
+              <a class="btn btn-outline" href="#faq" style="text-decoration:none;">Read FAQs</a>
+            </div>
+          </div>`;
+        return;
+      }
+      const q = QUIZ[quizState.index];
+      const answered = quizState.selected !== null;
+      const pct = Math.round(((quizState.index + (answered ? 1 : 0)) / QUIZ.length) * 100);
+      panel.innerHTML = `
+        <div class="quiz-progress"><span>Question ${quizState.index + 1} of ${QUIZ.length}</span><div class="quiz-bar"><div class="quiz-bar-fill" style="width:${pct}%"></div></div><span>Score: ${quizState.score}</span></div>
+        <div class="quiz-question">${q.q}</div>
+        <div class="quiz-options">${q.options.map((opt, i) => {
+          let cls = '';
+          if (answered && i === q.correct) cls = ' correct';
+          else if (answered && i === quizState.selected) cls = ' wrong';
+          return `<button type="button" class="quiz-option${cls}" data-quiz-option="${i}"${answered ? ' disabled' : ''}>${String.fromCharCode(65 + i)}. ${opt}</button>`;
+        }).join('')}</div>
+        ${answered ? `<div class="quiz-feedback"><strong>${quizState.selected === q.correct ? 'Correct!' : 'Not quite.'}</strong> ${q.why}</div>
+        <div class="quiz-actions"><button type="button" class="btn" data-quiz="next">${quizState.index === QUIZ.length - 1 ? 'See Results' : 'Next Question'} &#8250;</button></div>` : ''}`;
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -1431,6 +1511,7 @@
       renderCitizenInfo();
       renderFaqFilters();
       renderFaqs();
+      renderQuiz();
       renderUpdates();
     }
 
@@ -1471,6 +1552,36 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('a[data-external]')) return;
+      const quizOption = e.target.closest('[data-quiz-option]');
+      if (quizOption) {
+        if (quizState.selected !== null) return;
+        const choice = Number(quizOption.dataset.quizOption);
+        quizState.selected = choice;
+        if (choice === QUIZ[quizState.index].correct) quizState.score++;
+        renderQuiz();
+        return;
+      }
+      const quizAction = e.target.closest('[data-quiz]');
+      if (quizAction) {
+        const action = quizAction.dataset.quiz;
+        if (action === 'start' || action === 'restart') {
+          quizState.active = true;
+          quizState.finished = false;
+          quizState.index = 0;
+          quizState.score = 0;
+          quizState.selected = null;
+        } else if (action === 'next') {
+          if (quizState.index === QUIZ.length - 1) {
+            quizState.active = false;
+            quizState.finished = true;
+          } else {
+            quizState.index++;
+            quizState.selected = null;
+          }
+        }
+        renderQuiz();
+        return;
+      }
       const faqBtn = e.target.closest('[data-faq-topic]');
       if (faqBtn) {
         state.faqTopic = faqBtn.dataset.faqTopic;
