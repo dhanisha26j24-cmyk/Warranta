@@ -351,6 +351,30 @@
     .rights-channel strong { display: block; color: var(--text); margin-bottom: 3px; }
     .rights-channel span { color: var(--muted); }
     .rights-channel a { display: inline-block; margin-top: 6px; color: var(--primary); font-weight: 700; font-size: 12px; }
+    .card-wrap, .edu-wrap { position: relative; }
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 44px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .fav-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .fav-btn.active { color: #d97706; border-color: #fcd34d; background: #fffbeb; }
+    .edu-wrap .fav-btn { top: auto; bottom: 10px; right: 10px; }
+    .fav-panel-note { font-size: 12px; color: var(--muted); margin: 0 0 14px; line-height: 1.6; }
+    .fav-empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .fav-empty strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
     .announce-note { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; border-radius: 12px; padding: 12px 16px; font-size: 12px; line-height: 1.6; margin-bottom: 16px; }
     .announce-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .announce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -588,6 +612,7 @@
         <a href="#categories">Categories</a>
         <a href="#farmer">Farmers</a>
         <a href="#schemes">Schemes</a>
+        <a href="#favorites" id="favNav">Saved (0)</a>
         <a href="#levels">By Government</a>
         <a href="#education">Education</a>
         <a href="#student-aid">Student Aid</a>
@@ -652,6 +677,17 @@
             <div class="result-list" id="eligibilityResults"><div class="results-empty">Your matching schemes will appear here.</div></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="favorites">
+      <div class="container">
+        <div class="section-head">
+          <h2>Saved Services</h2>
+          <button class="link-btn" id="clearFavorites" type="button" hidden>Clear all saved</button>
+        </div>
+        <p class="fav-panel-note">Tap the star on any service card or detail sheet to save it here. Saved services stay on this device (browser storage) for quick access.</p>
+        <div class="service-list" id="favoritesList"></div>
       </div>
     </section>
 
@@ -916,6 +952,7 @@
       <div class="detail"><span>&#128222;</span><div><div class="label">Helpline</div><div class="value" id="sheetContact"></div></div></div>
       <div class="detail"><span>&#128203;</span><div><div class="label">How to apply (step by step)</div><div class="value"><ol class="step-list" id="sheetSteps"></ol></div></div></div>
       <a class="btn btn-outline" id="sheetApply" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Official Portal &#8599;</a>
+      <button class="btn btn-outline" id="sheetFav" type="button" data-fav="">&#9734; Save Service</button>
       <button class="btn" id="sheetDone" type="button">Got it</button>
     </div>
   </div>
@@ -1113,6 +1150,35 @@
     const state = { query: '', categoryId: null, level: 'All', faqTopic: 'All', announceTopic: 'All' };
     const catById = (id) => categories.find((c) => c.id === id);
     const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const FAV_KEY = 'warranta_favorites';
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.filter((x) => typeof x === 'string') : []);
+      } catch (_) { return new Set(); }
+    }
+    const favorites = loadFavorites();
+    function persistFavorites() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch (_) {}
+    }
+    function favButton(title) {
+      const on = favorites.has(title);
+      return `<button type="button" class="fav-btn${on ? ' active' : ''}" data-fav="${escapeAttr(title)}" aria-label="${on ? 'Remove from' : 'Add to'} favorites" title="${on ? 'Remove from favorites' : 'Save to favorites'}">${on ? '&#9733;' : '&#9734;'}</button>`;
+    }
+    function serviceCardHtml(s) {
+      const cat = catById(s.categoryId);
+      const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+      return `<button type="button" class="card" data-title="${escapeAttr(s.title)}"><span class="card-icon" style="background:${cat.color}1f;color:${cat.color}">${cat.icon}</span><span class="card-body"><span class="card-top"><strong>${s.title}</strong>${badge}</span><div class="agency">${s.agency}</div><div class="desc">${s.description}</div><div class="card-meta"><span>&#128196; ${s.docs.length} required document${s.docs.length === 1 ? '' : 's'}</span>${applyLink(s)}</div></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`;
+    }
+    function renderFavorites() {
+      const list = services.filter((s) => favorites.has(s.title));
+      document.getElementById('favNav').textContent = `Saved (${list.length})`;
+      document.getElementById('clearFavorites').hidden = list.length === 0;
+      document.getElementById('favoritesList').innerHTML = list.length
+        ? list.map((s) => `<div class="card-wrap">${serviceCardHtml(s)}${favButton(s.title)}</div>`).join('')
+        : '<div class="fav-empty"><strong>No saved services yet</strong>Tap the star on any scheme or service card to keep it handy here.</div>';
+    }
 
     function renderChips() {
       const levels = ['All', 'Central', 'Tamil Nadu'];
@@ -1151,11 +1217,7 @@
         container.innerHTML = '<div class="empty">No schemes found. Try a different filter.</div>';
         return;
       }
-      container.innerHTML = list.map((s) => {
-        const cat = catById(s.categoryId);
-        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="card" data-title="${escapeAttr(s.title)}"><span class="card-icon" style="background:${cat.color}1f;color:${cat.color}">${cat.icon}</span><span class="card-body"><span class="card-top"><strong>${s.title}</strong>${badge}</span><div class="agency">${s.agency}</div><div class="desc">${s.description}</div><div class="card-meta"><span>&#128196; ${s.docs.length} required document${s.docs.length === 1 ? '' : 's'}</span>${applyLink(s)}</div></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`;
-      }).join('');
+      container.innerHTML = list.map((s) => `<div class="card-wrap">${serviceCardHtml(s)}${favButton(s.title)}</div>`).join('');
     }
 
     function renderLevels() {
@@ -1178,7 +1240,7 @@
         const tag = s.title.toLowerCase().includes('loan') ? 'Education Loan'
           : s.title.toLowerCase().includes('scholarship') ? 'Scholarship' : 'Education Support';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1190,7 +1252,7 @@
           : title.includes('kaushal') ? 'Skill Training'
           : title.includes('career') || title.includes('exchange') ? 'Job Portal' : 'Employment Support';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1202,7 +1264,7 @@
           : title.includes('matritva') || title.includes('janani') ? 'Maternal Care'
           : title.includes('wellness') ? 'Primary Care' : 'Community Health';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1214,7 +1276,7 @@
           : title.includes('health care') ? 'Geriatric Care'
           : title.includes('identity card') ? 'Welfare ID' : 'Old Age Pension';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1341,7 +1403,7 @@
           : title.includes('linking') ? 'Aadhaar–PAN Linking'
           : title.includes('digilocker') ? 'Digital Wallet' : 'e-Governance';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1355,7 +1417,7 @@
           : title.includes('e-nam') ? 'Marketing / MSP'
           : title.includes('subsidy') ? 'Input & Machinery' : 'Income Support';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1370,7 +1432,7 @@
           : title.includes('saksham') ? 'Accessibility Aid'
           : title.includes('central sector') ? 'Merit Scholarship' : 'Scholarship';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1382,7 +1444,7 @@
           : title.includes('correction') ? 'Correction / Transfer'
           : title.includes('portability') ? 'ONORC Portability' : 'PDS Entitlements';
         const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
-        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
       }).join('');
     }
 
@@ -1553,6 +1615,7 @@
       renderQuick();
       renderCategories();
       renderServices();
+      renderFavorites();
       renderLevels();
       renderEducation();
       renderJobs();
@@ -1593,6 +1656,11 @@
       const url = OFFICIAL_LINKS[s.title];
       applyBtn.href = url || '#';
       applyBtn.style.display = url ? 'inline-flex' : 'none';
+      const favBtn = document.getElementById('sheetFav');
+      const saved = favorites.has(s.title);
+      favBtn.dataset.fav = s.title;
+      favBtn.textContent = saved ? '★ Saved' : '☆ Save Service';
+      favBtn.classList.toggle('active', saved);
       document.getElementById('overlay').classList.add('open');
     }
 
@@ -1609,6 +1677,21 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('a[data-external]')) return;
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        const title = favBtn.dataset.fav;
+        if (!title) return;
+        if (favorites.has(title)) favorites.delete(title);
+        else favorites.add(title);
+        persistFavorites();
+        renderAll();
+        if (document.getElementById('overlay').classList.contains('open')) {
+          const saved = favorites.has(title);
+          favBtn.textContent = saved ? '★ Saved' : '☆ Save Service';
+          favBtn.classList.toggle('active', saved);
+        }
+        return;
+      }
       const quizOption = e.target.closest('[data-quiz-option]');
       if (quizOption) {
         if (quizState.selected !== null) return;
@@ -1793,6 +1876,12 @@
       state.categoryId = null;
       state.level = 'All';
       document.getElementById('search').value = '';
+      renderAll();
+    });
+
+    document.getElementById('clearFavorites').addEventListener('click', () => {
+      favorites.clear();
+      persistFavorites();
       renderAll();
     });
 
