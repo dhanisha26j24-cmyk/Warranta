@@ -659,6 +659,7 @@
         <a href="#recommender">Recommendations</a>
         <a href="#categories">Categories</a>
         <a href="#farmer">Farmers</a>
+        <a href="#women">Women</a>
         <a href="#schemes">Schemes</a>
         <a href="#favorites" id="favNav">Saved (0)</a>
         <a href="#levels">By Government</a>
@@ -791,6 +792,35 @@
       <div class="container">
         <div class="section-head"><h2>Central &amp; Tamil Nadu Schemes</h2></div>
         <div class="level-grid" id="levelGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="women">
+      <div class="container">
+        <div class="section-head">
+          <h2>Women Welfare Schemes &amp; Support</h2>
+          <button type="button" class="link-btn" data-women-filter="women">Show all women schemes &#8250;</button>
+        </div>
+        <div class="aid-layout">
+          <div class="edu-grid" id="womenGrid"></div>
+          <aside class="aid-panel">
+            <h3>Women welfare at a glance</h3>
+            <ul>
+              <li><strong>Financial assistance</strong> — ₹1,000/month under Kalaignar Magalir Urimai Thittam and LPG support via PMUY.</li>
+              <li><strong>Safety &amp; support</strong> — 24x7 Women Helpline <strong>181</strong> and One Stop Centre (Sakhi) for counselling, medical, legal, and shelter help.</li>
+              <li><strong>Nutrition &amp; maternal care</strong> — Anganwadi/ICDS nutrition, antenatal care, and JSY cash assistance.</li>
+              <li><strong>Livelihood &amp; empowerment</strong> — Mahila Shakti Kendra, Tamil Nadu Women SHGs, skill training, and girl-child education support.</li>
+            </ul>
+            <h4>Where to get help</h4>
+            <ol>
+              <li>Call <strong>181</strong> or visit your nearest One Stop Centre for urgent assistance.</li>
+              <li>Contact your Anganwadi worker, VAO, or Mahila Shakti Kendra for scheme enrolment.</li>
+              <li>Keep Aadhaar, ration card, bank passbook, and relevant certificates ready.</li>
+              <li>Track benefits through <a href="https://esevai.tn.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">esevai.tn.gov.in</a> or <a href="https://wcd.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">wcd.gov.in</a>.</li>
+            </ol>
+            <a class="card-link" href="https://wcd.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">Ministry of Women &amp; Child Development &#8599;</a>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -1092,7 +1122,12 @@
       { title: 'Kisan Credit Card (KCC) & Short-Term Crop Loan', agency: 'Ministry of Agriculture & Farmers Welfare / NABARD', description: 'Collateral-free short-term credit for seeds, fertilisers, pesticides, and farm operations with interest support.', hours: 'Bank: Mon–Fri, 10:00 AM–4:00 PM', location: 'Nearest bank branch / Jan Samarth portal', contact: '14599 (Kisan Call Centre)', docs: ['Aadhaar / photo ID', 'Land ownership / tenancy records', 'Crop pattern details', 'Bank passbook', 'Passport-size photo'], categoryId: 'agriculture', level: 'Central', popular: true },
       { title: 'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)', agency: 'Ministry of Agriculture & Farmers Welfare', description: 'Irrigation development, micro-irrigation (drip/sprinkler), and water-use efficiency support for farms.', hours: 'Online: 24x7 | Office: Mon–Fri', location: 'pmksy.gov.in / District Agriculture Office', contact: '14599 (Kisan Call Centre)', docs: ['Aadhaar card', 'Land ownership records', 'Existing irrigation/well details', 'Bank passbook'], categoryId: 'agriculture', level: 'Central', popular: false },
       { title: 'Tamil Nadu Farm Input Subsidy & Machinery Support', agency: 'Govt. of Tamil Nadu – Agriculture & Farmers Welfare Dept.', description: 'State subsidy on seeds, fertilisers, micro-nutrients, farm machinery, and custom hiring services for Tamil Nadu farmers.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / Agriculture Extension Office / CSC', contact: '1800-425-0333 / 044-2859-2424', docs: ['Aadhaar card', 'Land records (patta / adangal)', 'Ration card / address proof', 'Purchase bills / quotation (for machinery)', 'Bank passbook'], categoryId: 'agriculture', level: 'Tamil Nadu', popular: true },
-      { title: 'e-NAM (National Agriculture Market) & MSP Procurement', agency: 'SFAC / Ministry of Agriculture & Farmers Welfare', description: 'Online mandi trading platform for transparent crop sales and access to Minimum Support Price (MSP) procurement.', hours: 'Online: 24x7 | Mandi: as per local schedule', location: 'enam.gov.in / nearest e-NAM-linked mandi', contact: '1800-115-555 (e-NAM Helpline)', docs: ['Aadhaar card', 'Land / farmer registration details', 'Bank account details', 'Crop and quality/lot details'], categoryId: 'agriculture', level: 'Central', popular: false }
+      { title: 'e-NAM (National Agriculture Market) & MSP Procurement', agency: 'SFAC / Ministry of Agriculture & Farmers Welfare', description: 'Online mandi trading platform for transparent crop sales and access to Minimum Support Price (MSP) procurement.', hours: 'Online: 24x7 | Mandi: as per local schedule', location: 'enam.gov.in / nearest e-NAM-linked mandi', contact: '1800-115-555 (e-NAM Helpline)', docs: ['Aadhaar card', 'Land / farmer registration details', 'Bank account details', 'Crop and quality/lot details'], categoryId: 'agriculture', level: 'Central', popular: false },
+      { title: 'Mahila Shakti Kendra (MSK) & Women Empowerment', agency: 'Ministry of Women & Child Development', description: 'Block/district-level support for women’s schemes, skill training, SHG linkage, legal awareness, and entitlement facilitation.', hours: 'Mon–Fri, 9:30 AM–5:30 PM', location: 'Nearest Mahila Shakti Kendra / District Women & Child Development Office', contact: '181 (Women Helpline)', docs: ['Aadhaar card', 'Address proof (ration card / voter ID)', 'Bank passbook', 'Passport-size photo'], categoryId: 'women', level: 'Central', popular: true },
+      { title: 'One Stop Centre (Sakhi) & Women Helpline 181', agency: 'Ministry of Women & Child Development', description: 'Confidential 24x7 integrated support for women affected by violence: counselling, medical care, legal aid, police assistance, and temporary shelter.', hours: '24x7 (Helpline 181 & One Stop Centres)', location: 'Nearest One Stop Centre / call 181', contact: '181 (Women Helpline)', docs: ['Any photo ID / Aadhaar (if available)', 'Address proof', 'Medical / police / FIR records (if any)'], categoryId: 'women', level: 'Central', popular: true },
+      { title: 'Anganwadi Nutrition & Maternal Support (ICDS)', agency: 'Ministry of Women & Child Development', description: 'Supplementary nutrition, antenatal/postnatal counselling, and growth monitoring for pregnant/lactating mothers and children under six.', hours: 'Anganwadi: Mon–Sat, morning hours', location: 'Nearest Anganwadi Centre / ICDS project office', contact: '181 / Anganwadi worker', docs: ['Aadhaar card', 'MCP card / pregnancy registration', 'Ration card / address proof', 'Bank passbook (for benefits linkage)'], categoryId: 'women', level: 'Central', popular: false },
+      { title: 'Beti Bachao Beti Padhao & Girl Child Support', agency: 'Ministry of Women & Child Development', description: 'Awareness and support for girl-child survival, education, and protection with linkage to state girl-child benefit schemes.', hours: 'Office: Mon–Fri | Anganwadi/School hours', location: 'Anganwadi Centre / local panchayat / school', contact: '181 (Women Helpline)', docs: ['Aadhaar card', 'Birth certificate of girl child', 'Parents’ ID and address proof', 'School enrolment / bonafide certificate', 'Bank passbook'], categoryId: 'women', level: 'Central', popular: false },
+      { title: 'Tamil Nadu Women SHG & Livelihood Support', agency: 'Govt. of Tamil Nadu – Rural Development / Social Welfare Dept.', description: 'Self-help group formation, revolving fund, credit linkage, and livelihood training for women to support self-employment.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Village/Block SHG office / e-Sevai centre, Tamil Nadu', contact: '181 / 1800-425-0333', docs: ['Aadhaar card', 'Ration card / address proof', 'Bank passbook', 'SHG membership / registration proof', 'Passport-size photo'], categoryId: 'women', level: 'Tamil Nadu', popular: true }
     ];
 
     const APPLICATION_STEPS = {
@@ -1143,7 +1178,12 @@
       'Kisan Credit Card (KCC) & Short-Term Crop Loan': ['Visit your bank branch or apply through the Jan Samarth portal with Aadhaar and land documents.', 'Fill the KCC/crop loan form with crop pattern, landholding, and credit requirement details.', 'Submit land records, ID/address proof, crop details, and bank passbook.', 'Complete bank verification and credit appraisal; enjoy interest subvention on timely repayment.', 'Receive the KCC card/sanction letter and draw crop-input credit as needed.'],
       'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)': ['Visit pmksy.gov.in or your District Agriculture Office to check eligible irrigation components.', 'Apply online or at the office with Aadhaar, land records, and existing irrigation details.', 'Attach technical estimates/quotations for drip, sprinkler, or other approved irrigation works.', 'Submit for departmental verification and sanction of subsidy.', 'Install the approved system, get it inspected, and claim the subsidy via DBT.'],
       'Tamil Nadu Farm Input Subsidy & Machinery Support': ['Visit your Agriculture Extension Office, e-Sevai centre, or CSC and select the input/machinery subsidy scheme.', 'Fill the application with landholding (patta/adangal), crop, and input or machinery details.', 'Attach Aadhaar, address proof, land records, and purchase bills/quotations.', 'Submit for verification by the Agriculture Department officer.', 'After approval, receive the subsidy directly into your Aadhaar-seeded bank account.'],
-      'e-NAM (National Agriculture Market) & MSP Procurement': ['Register as a farmer on enam.gov.in or at your nearest e-NAM-linked mandi.', 'Complete Aadhaar/KYC and add bank account details for online payment.', 'List your produce/lot with crop, quantity, and grade details for e-auction.', 'Participate in the e-auction or sell at MSP when a procurement centre is notified.', 'Complete weighment and quality verification, then receive payment directly into your bank account.']
+      'e-NAM (National Agriculture Market) & MSP Procurement': ['Register as a farmer on enam.gov.in or at your nearest e-NAM-linked mandi.', 'Complete Aadhaar/KYC and add bank account details for online payment.', 'List your produce/lot with crop, quantity, and grade details for e-auction.', 'Participate in the e-auction or sell at MSP when a procurement centre is notified.', 'Complete weighment and quality verification, then receive payment directly into your bank account.'],
+      'Mahila Shakti Kendra (MSK) & Women Empowerment': ['Visit your block or district Mahila Shakti Kendra / Women & Child Development Office.', 'Register with Aadhaar, address proof, and bank passbook.', 'Discuss available Central and state women’s schemes, skill courses, and SHG options.', 'Enrol in the chosen training, livelihood, or entitlement programme.', 'Follow up with the MSK volunteer/officer for documentation and benefit tracking.'],
+      'One Stop Centre (Sakhi) & Women Helpline 181': ['Call 181 anytime or walk into the nearest One Stop Centre (OSC/Sakhi).', 'Share your concern confidentially with the trained counsellor; ID is not mandatory for initial support.', 'Receive needs-based services: counselling, medical examination, legal aid, police assistance, and shelter if required.', 'With your consent, the centre coordinates with the police, hospital, or legal service authority.', 'Follow up through the case manager until resolution and safe reintegration.'],
+      'Anganwadi Nutrition & Maternal Support (ICDS)': ['Register at your nearest Anganwadi Centre with Aadhaar, MCP card, and address proof.', 'Get antenatal/postnatal counselling, iron-folic supplementation, and growth monitoring.', 'Collect supplementary nutrition rations for the mother and children under six.', 'Link your family to PDS, JSY, and other maternal/child welfare entitlements.', 'Continue regular Anganwadi visits for immunisation and child development services.'],
+      'Beti Bachao Beti Padhao & Girl Child Support': ['Register the girl child’s birth at the local panchayat/municipality and Anganwadi Centre.', 'Ensure school enrolment and keep the birth certificate, Aadhaar, and bonafide certificate ready.', 'Ask the Anganwadi worker or school about applicable state girl-child protection/benefit schemes.', 'Submit the application with parents’ ID, address proof, and bank passbook where required.', 'Track approvals and DBT credits, and continue education support such as Pudhumai Penn / scholarships.'],
+      'Tamil Nadu Women SHG & Livelihood Support': ['Contact your village/Block Self-Help Group federation, VAO, or e-Sevai centre.', 'Join or form a women’s SHG and complete membership/group registration.', 'Open a group bank account and link Aadhaar of all members.', 'Apply for the revolving fund, bank credit linkage, and livelihood/ skill training.', 'Use the support to start or expand an enterprise and repay as per the group schedule.']
     };
 
     const OFFICIAL_LINKS = {
@@ -1194,7 +1234,12 @@
       'Kisan Credit Card (KCC) & Short-Term Crop Loan': 'https://www.nabard.org/',
       'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)': 'https://pmksy.gov.in/',
       'Tamil Nadu Farm Input Subsidy & Machinery Support': 'https://esevai.tn.gov.in/',
-      'e-NAM (National Agriculture Market) & MSP Procurement': 'https://enam.gov.in/'
+      'e-NAM (National Agriculture Market) & MSP Procurement': 'https://enam.gov.in/',
+      'Mahila Shakti Kendra (MSK) & Women Empowerment': 'https://wcd.gov.in/',
+      'One Stop Centre (Sakhi) & Women Helpline 181': 'https://wcd.gov.in/',
+      'Anganwadi Nutrition & Maternal Support (ICDS)': 'https://wcd.gov.in/',
+      'Beti Bachao Beti Padhao & Girl Child Support': 'https://wcd.gov.in/',
+      'Tamil Nadu Women SHG & Livelihood Support': 'https://esevai.tn.gov.in/'
     };
 
     const applyLink = (s) => {
@@ -1268,7 +1313,7 @@
     const DASH_SECTIONS = [
       ['Browse All Services', 'schemes'], ['Saved Services', 'favorites'],       ['Check Your Eligibility', 'eligibility'], ['Smart Service Recommender', 'recommender'],
       ['Scheme Categories', 'categories'], ['Central & Tamil Nadu Schemes', 'levels'],
-      ['Farmer Welfare Schemes', 'farmer'], ['Education & Scholarships', 'education'],
+      ['Women Welfare Schemes & Support', 'women'], ['Farmer Welfare Schemes', 'farmer'], ['Education & Scholarships', 'education'],
       ['Student Financial Assistance', 'student-aid'], ['Government Jobs & Employment', 'jobs'],
       ['Government Healthcare Schemes', 'healthcare'], ['Senior Citizen Welfare', 'senior'],
       ['Important Certificates', 'certificates-guide'], ['Income & Community Procedures', 'cert-procedures'],
@@ -1387,7 +1432,7 @@
         <article class="dash-card"><h3>Explore by Category</h3>${categoryPanel}</article>
         <article class="dash-card"><h3>Certificates &amp; Procedures</h3><div class="dash-links">${dashLink('Certificate Guides', `${CERTIFICATES.length} certificates`, 'certificates-guide')}${dashLink('Income & Community Procedures', 'Step-by-step', 'cert-procedures')}${dashLink('Aadhaar & PAN Services', 'Identity & tax ID', 'aadhaar-pan')}${dashLink('Ration Card & Benefits', 'PDS & ONORC', 'ration')}</div></article>
         <article class="dash-card"><h3>Learning &amp; Rights</h3><div class="dash-links">${dashLink('Frequently Asked Questions', `${FAQS.length} answers`, 'faq')}${dashLink('Awareness Quiz', `${QUIZ.length} questions`, 'quiz')}${dashLink('Citizen Rights & Duties', 'Constitutional guide', 'rights')}${dashLink('Help & Helplines', 'Get support', 'help')}</div></article>
-        <article class="dash-card"><h3>Focus Areas</h3><div class="dash-links">${dashLink('Student Financial Assistance', 'Scholarships & loans', 'student-aid')}${dashLink('Farmer Welfare Schemes', 'Insurance, credit, subsidy', 'farmer')}${dashLink('Education & Scholarships', 'Browse schemes', 'education')}${dashLink('Government Jobs', 'Employment services', 'jobs')}</div></article>
+        <article class="dash-card"><h3>Focus Areas</h3><div class="dash-links">${dashLink('Student Financial Assistance', 'Scholarships & loans', 'student-aid')}${dashLink('Farmer Welfare Schemes', 'Insurance, credit, subsidy', 'farmer')}${dashLink('Women Welfare & Support', '181, SHG, nutrition', 'women')}${dashLink('Education & Scholarships', 'Browse schemes', 'education')}${dashLink('Government Jobs', 'Employment services', 'jobs')}</div></article>
         <article class="dash-card"><h3>Browse &amp; Filter</h3><div class="dash-links">${dashLink('All Schemes', 'Search & filter', 'schemes')}${dashLink('By Government Level', 'Central / Tamil Nadu', 'levels')}${dashLink('Healthcare & Seniors', 'Health & pension', 'healthcare')}${dashLink('Latest Updates', 'What is new', 'updates')}</div></article>`;
     }
 
@@ -1641,6 +1686,24 @@
       }).join('');
     }
 
+    function renderWomen() {
+      const titles = new Set(['Pudhumai Penn Scheme', 'AICTE Pragati Scholarship for Girl Students', 'Janani Suraksha Yojana (JSY)', 'Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)', 'Maulana Azad National Scholarship']);
+      const list = services.filter((s) => s.categoryId === 'women' || titles.has(s.title));
+      document.getElementById('womenGrid').innerHTML = list.map((s) => {
+        const title = s.title.toLowerCase();
+        const tag = title.includes('one stop') ? 'Safety & Helpline'
+          : title.includes('anganwadi') ? 'Nutrition & Maternal'
+          : title.includes('beti') ? 'Girl Child'
+          : title.includes('shakti') ? 'Empowerment'
+          : title.includes('shg') ? 'Livelihood & SHG'
+          : title.includes('pragati') || title.includes('pudhumai') || title.includes('maulana') ? 'Girl Education'
+          : title.includes('surakshit') || title.includes('janani') ? 'Maternal Health'
+          : 'Financial Support';
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<div class="edu-wrap"><button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>${favButton(s.title)}</div>`;
+      }).join('');
+    }
+
     function renderFarmer() {
       const list = services.filter((s) => s.categoryId === 'agriculture');
       document.getElementById('farmerGrid').innerHTML = list.map((s) => {
@@ -1857,6 +1920,7 @@
       renderJobs();
       renderHealthcare();
       renderSenior();
+      renderWomen();
       renderFarmer();
       renderCertificates();
       renderCertProcedures();
@@ -1990,9 +2054,9 @@
         renderFaqs();
         return;
       }
-      const sectionFilter = e.target.closest('[data-edu-filter], [data-aid-filter], [data-farmer-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter], [data-ration-filter]');
+      const sectionFilter = e.target.closest('[data-edu-filter], [data-aid-filter], [data-farmer-filter], [data-women-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter], [data-ration-filter]');
       if (sectionFilter) {
-        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.aidFilter || sectionFilter.dataset.farmerFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter || sectionFilter.dataset.rationFilter;
+        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.aidFilter || sectionFilter.dataset.farmerFilter || sectionFilter.dataset.womenFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter || sectionFilter.dataset.rationFilter;
         state.level = 'All';
         state.query = '';
         document.getElementById('search').value = '';
@@ -2069,7 +2133,12 @@
       'Kisan Credit Card (KCC) & Short-Term Crop Loan': (p) => p.occupation === 'farmer' || p.ownsLand,
       'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)': (p) => p.occupation === 'farmer' || p.ownsLand,
       'Tamil Nadu Farm Input Subsidy & Machinery Support': (p) => p.state === 'Tamil Nadu' && (p.occupation === 'farmer' || p.ownsLand),
-      'e-NAM (National Agriculture Market) & MSP Procurement': (p) => p.occupation === 'farmer' || p.ownsLand
+      'e-NAM (National Agriculture Market) & MSP Procurement': (p) => p.occupation === 'farmer' || p.ownsLand,
+      'Mahila Shakti Kendra (MSK) & Women Empowerment': (p) => p.gender === 'female' || p.gender === 'any',
+      'One Stop Centre (Sakhi) & Women Helpline 181': (p) => p.gender === 'female' || p.gender === 'any',
+      'Anganwadi Nutrition & Maternal Support (ICDS)': (p) => p.gender === 'female' || p.gender === 'any',
+      'Beti Bachao Beti Padhao & Girl Child Support': (p) => p.gender === 'female' || p.gender === 'any',
+      'Tamil Nadu Women SHG & Livelihood Support': (p) => p.state === 'Tamil Nadu' && (p.gender === 'female' || p.gender === 'any')
     };
 
     function readProfile() {
