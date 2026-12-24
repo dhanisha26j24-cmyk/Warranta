@@ -327,6 +327,12 @@
     .cert-body h4 { font-size: 12px; margin: 14px 0 6px; color: var(--primary); }
     .cert-body ul, .cert-body ol { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.6; }
     .cert-body .card-link { display: inline-block; margin-top: 12px; font-size: 12px; }
+    .benefit-panel { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .benefit-panel h3 { font-size: 15px; margin-bottom: 12px; color: var(--primary); }
+    .benefit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .benefit-item { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--primary-soft); }
+    .benefit-item strong { font-size: 13px; }
+    .benefit-item span { font-size: 12px; color: var(--muted); line-height: 1.5; }
     .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .edu-card {
       background: var(--surface);
@@ -475,7 +481,7 @@
       .cert-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -513,6 +519,7 @@
         <a href="#senior">Seniors</a>
         <a href="#certificates-guide">Certificates</a>
         <a href="#aadhaar-pan">Aadhaar &amp; PAN</a>
+        <a href="#ration">Ration Card</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -654,6 +661,25 @@
       </div>
     </section>
 
+    <section class="section" id="ration">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ration Card Services &amp; Benefits</h2>
+          <button type="button" class="link-btn" data-ration-filter="ration">Show all ration &amp; food services &#8250;</button>
+        </div>
+        <div class="edu-grid" id="rationGrid"></div>
+        <div class="benefit-panel">
+          <h3>Key Benefits of a Ration Card</h3>
+          <div class="benefit-grid">
+            <div class="benefit-item"><strong>Subsidised Foodgrains</strong><span>Monthly rice, wheat, and essential commodities at subsidised rates via Fair Price Shops under PDS/NFSA.</span></div>
+            <div class="benefit-item"><strong>Portability Across India</strong><span>One Nation One Ration Card lets you collect entitled rations at any e-PoS-enabled Fair Price Shop nationwide.</span></div>
+            <div class="benefit-item"><strong>Family Identity &amp; Address Proof</strong><span>Accepted as proof of identity, address, and family composition for many government and financial services.</span></div>
+            <div class="benefit-item"><strong>Gateway to Welfare Schemes</strong><span>Supports verification for BPL/low-income schemes, LPG subsidy linkage, scholarships, and state assistance programmes.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="updates">
       <div class="container">
         <div class="section-head"><h2>Latest Updates</h2></div>
@@ -708,7 +734,8 @@
       { id: 'senior', title: 'Senior Citizens', subtitle: 'Pension & care', icon: '&#129491;', color: '#4f46e5' },
       { id: 'citizen', title: 'Citizen Services', subtitle: 'Certificates & e-Gov', icon: '&#128203;', color: '#0284c7' },
       { id: 'business', title: 'Business & MSME', subtitle: 'Loans & enterprise', icon: '&#127970;', color: '#b45309' },
-      { id: 'social', title: 'Social Welfare', subtitle: 'SC/ST & minority', icon: '&#129309;', color: '#be185d' }
+      { id: 'social', title: 'Social Welfare', subtitle: 'SC/ST & minority', icon: '&#129309;', color: '#be185d' },
+      { id: 'ration', title: 'Ration & Food', subtitle: 'Cards & PDS benefits', icon: '&#127835;', color: '#ea580c' }
     ];
 
     const services = [
@@ -746,7 +773,11 @@
       { title: 'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits', agency: 'Govt. of Tamil Nadu – Social Welfare Dept.', description: 'Senior citizen ID card enabling concessionary benefits, healthcare support, and access to welfare schemes for residents aged 60+.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'VAO / Taluk office / e-Sevai centre, Tamil Nadu', contact: '181 (Senior Citizen Helpline)', docs: ['Aadhaar card', 'Age proof', 'Ration card / address proof', 'Passport-size photo'], categoryId: 'senior', level: 'Tamil Nadu', popular: true },
       { title: 'Aadhaar Card — Enrolment & Update', agency: 'Unique Identification Authority of India (UIDAI)', description: 'Enrol for a new Aadhaar or update address, mobile number, name, date of birth, or biometrics through myAadhaar or an Aadhaar Seva Kendra.', hours: 'Online: 24x7 | Seva Kendra: Mon–Sat, 9:30 AM–5:00 PM', location: 'myaadhaar.uidai.gov.in or nearest Aadhaar Seva Kendra', contact: '1947 (UIDAI Helpline)', docs: ['Proof of Identity (Aadhaar / passport / voter ID)', 'Proof of Address (ration card / utility bill / passport)', 'Proof of Birth (for child enrolment)', 'Mobile number for OTP', 'Aadhaar number (for updates)'], categoryId: 'citizen', level: 'Central', popular: true },
       { title: 'PAN Card — New Application & Correction', agency: 'Income Tax Department / NSDL / UTIITSL', description: 'Apply for a new Permanent Account Number (Form 49A) or request name, date of birth, photo, or address correction (Form 49B).', hours: 'Online: 24x7', location: 'onlineservices.nsdl.com/paam or utiitsl.com', contact: '1800-110-196 (NSDL) / 1800-123-001 (UTIITSL)', docs: ['Aadhaar card', 'Proof of identity and address', 'Date of birth proof', 'Passport-size photograph', 'Parent’s PAN (for minors)'], categoryId: 'citizen', level: 'Central', popular: true },
-      { title: 'Aadhaar–PAN Linking & e-KYC', agency: 'Income Tax Department / UIDAI', description: 'Link your Aadhaar with PAN to comply with tax requirements and complete Aadhaar-based e-KYC for banking and government services.', hours: 'Online: 24x7', location: 'incometax.gov.in / NSDL PAN portal / bank branch', contact: '1800-110-196 / 1947', docs: ['Aadhaar number', 'PAN number', 'Aadhaar-linked mobile number for OTP'], categoryId: 'citizen', level: 'Central', popular: true }
+      { title: 'Aadhaar–PAN Linking & e-KYC', agency: 'Income Tax Department / UIDAI', description: 'Link your Aadhaar with PAN to comply with tax requirements and complete Aadhaar-based e-KYC for banking and government services.', hours: 'Online: 24x7', location: 'incometax.gov.in / NSDL PAN portal / bank branch', contact: '1800-110-196 / 1947', docs: ['Aadhaar number', 'PAN number', 'Aadhaar-linked mobile number for OTP'], categoryId: 'citizen', level: 'Central', popular: true },
+      { title: 'Ration Card — New Application & Member Inclusion', agency: 'Govt. of Tamil Nadu – Food & Civil Supplies Dept.', description: 'Apply for a new ration card or add/remove family members, with Aadhaar seeding for PDS entitlements.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / Taluk Supply Office, Tamil Nadu', contact: '1800-425-0333 / 196 (Food & Civil Supplies)', docs: ['Aadhaar cards of all family members', 'Address proof (voter ID / utility bill / rent agreement)', 'Passport-size photo of head of family', 'Existing ration card (for inclusion/exclusion)', 'Income / BPL certificate (if applicable)'], categoryId: 'ration', level: 'Tamil Nadu', popular: true },
+      { title: 'Ration Card Correction, Replacement & Transfer', agency: 'Govt. of Tamil Nadu – Food & Civil Supplies Dept.', description: 'Correct name, address, or photograph, replace a lost/damaged card, or transfer a ration card to a new address.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / Taluk Supply Office, Tamil Nadu', contact: '1800-425-0333 / 196', docs: ['Existing ration card (or loss acknowledgment)', 'Aadhaar card', 'New address proof (for transfer)', 'Passport-size photo'], categoryId: 'ration', level: 'Tamil Nadu', popular: false },
+      { title: 'Public Distribution System (PDS) & NFSA Subsidised Rations', agency: 'Ministry of Consumer Affairs, Food & Public Distribution', description: 'Monthly subsidised rice, wheat, and essential commodities for eligible households through Fair Price Shops under NFSA.', hours: 'Fair Price Shop: Mon–Sat, as per local schedule', location: 'Nearest Fair Price Shop / DFSO office', contact: '196 (National Consumer Helpline)', docs: ['Ration card', 'Aadhaar card', 'Aadhaar-linked bank passbook (for direct benefit transfer)'], categoryId: 'ration', level: 'Central', popular: true },
+      { title: 'One Nation One Ration Card (ONORC) Portability', agency: 'Ministry of Consumer Affairs, Food & Public Distribution', description: 'Draw subsidised rations from any Fair Price Shop across India using your existing ration card and Aadhaar authentication.', hours: 'Fair Price Shop: Mon–Sat, as per local schedule', location: 'Any e-PoS-enabled Fair Price Shop in India', contact: '196 / 1800-270-0655', docs: ['Ration card', 'Aadhaar number for e-KYC / biometric authentication', 'Mobile number for OTP (if used)'], categoryId: 'ration', level: 'Central', popular: true }
     ];
 
     const APPLICATION_STEPS = {
@@ -784,7 +815,11 @@
       'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits': ['Visit your VAO, Taluk office, or e-Sevai centre with age and identity proof.', 'Fill the senior citizen ID card / welfare registration form.', 'Attach Aadhaar, age proof, ration card, and passport-size photo.', 'Submit for official verification and approval.', 'Collect the senior citizen ID card and use it to avail notified concessions and welfare benefits.'],
       'Aadhaar Card — Enrolment & Update': ['Visit myaadhaar.uidai.gov.in or book an appointment at an Aadhaar Seva Kendra.', 'Choose new enrolment or the specific update service (address, mobile, name, DOB, biometrics).', 'Fill in the online form, upload valid Proof of Identity/Address/Birth, and pay the fee.', 'Complete OTP or biometric verification at the Aadhaar Seva Kendra if required.', 'Note your URN/Update Request Number, track status, and download the updated e-Aadhaar.'],
       'PAN Card — New Application & Correction': ['Visit onlineservices.nsdl.com/paam or the UTIITSL PAN portal.', 'Select Form 49A (new PAN) or Form 49B (correction/update).', 'Enter personal details, upload ID/address/date-of-birth proofs and photograph.', 'Pay the fee and complete e-sign via Aadhaar OTP or send physical documents for verification.', 'Save the acknowledgement number, track status, and download your e-PAN once issued.'],
-      'Aadhaar–PAN Linking & e-KYC': ['Visit incometax.gov.in, the NSDL PAN portal, or your bank’s Aadhaar–PAN linking service.', 'Select Aadhaar–PAN linking and enter your PAN, Aadhaar number, and name as per records.', 'Verify with the OTP sent to your Aadhaar-linked mobile number.', 'Confirm the linking request and check the confirmation/status online.', 'Use Aadhaar e-KYC for banking, mutual funds, and other services requiring KYC.']
+      'Aadhaar–PAN Linking & e-KYC': ['Visit incometax.gov.in, the NSDL PAN portal, or your bank’s Aadhaar–PAN linking service.', 'Select Aadhaar–PAN linking and enter your PAN, Aadhaar number, and name as per records.', 'Verify with the OTP sent to your Aadhaar-linked mobile number.', 'Confirm the linking request and check the confirmation/status online.', 'Use Aadhaar e-KYC for banking, mutual funds, and other services requiring KYC.'],
+      'Ration Card — New Application & Member Inclusion': ['Visit your nearest e-Sevai centre or Taluk Supply Office with family documents.', 'Fill the new ration card / member inclusion-exclusion application form.', 'Attach Aadhaar of all members, address proof, photo, and existing card if applicable.', 'Submit to the Food & Civil Supplies office for verification and Aadhaar seeding.', 'Track approval and collect the updated ration card or download the digital copy.'],
+      'Ration Card Correction, Replacement & Transfer': ['Visit an e-Sevai centre or Taluk Supply Office and select the correction/replacement/transfer service.', 'Fill the application specifying the fields to correct or the new address.', 'Attach the existing ration card, Aadhaar, address proof, and photo (plus FIR/loss ack. if lost).', 'Submit for official verification by the supply inspector.', 'Collect the corrected/replaced/transferred ration card after approval.'],
+      'Public Distribution System (PDS) & NFSA Subsidised Rations': ['Check that your family is listed under NFSA/state PDS and your ration card is Aadhaar-seeded.', 'Verify entitlements (rice, wheat, kerosene, etc.) at your Fair Price Shop or portals.', 'Visit your allotted Fair Price Shop with your ration card and Aadhaar.', 'Complete biometric/OTP authentication at the e-PoS device.', 'Collect your monthly subsidised commodities and verify the transaction receipt.'],
+      'One Nation One Ration Card (ONORC) Portability': ['Confirm your ration card and Aadhaar are seeded and your state is ONORC-enabled.', 'Travel to any e-PoS-enabled Fair Price Shop in India.', 'Present your ration card and authenticate with Aadhaar biometric or OTP.', 'Collect your entitled subsidised rations from that shop.', 'Check your transaction and remaining entitlement via the PDS portal/helpline.']
     };
 
     const OFFICIAL_LINKS = {
@@ -822,7 +857,11 @@
       'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits': 'https://esevai.tn.gov.in/',
       'Aadhaar Card — Enrolment & Update': 'https://myaadhaar.uidai.gov.in/',
       'PAN Card — New Application & Correction': 'https://onlineservices.nsdl.com/paam/endUserRegisterContact.html',
-      'Aadhaar–PAN Linking & e-KYC': 'https://www.incometax.gov.in/iec/foportal/'
+      'Aadhaar–PAN Linking & e-KYC': 'https://www.incometax.gov.in/iec/foportal/',
+      'Ration Card — New Application & Member Inclusion': 'https://esevai.tn.gov.in/',
+      'Ration Card Correction, Replacement & Transfer': 'https://esevai.tn.gov.in/',
+      'Public Distribution System (PDS) & NFSA Subsidised Rations': 'https://nfsa.gov.in/',
+      'One Nation One Ration Card (ONORC) Portability': 'https://nfsa.gov.in/'
     };
 
     const applyLink = (s) => {
@@ -1027,6 +1066,18 @@
       }).join('');
     }
 
+    function renderRation() {
+      const list = services.filter((s) => s.categoryId === 'ration');
+      document.getElementById('rationGrid').innerHTML = list.map((s) => {
+        const title = s.title.toLowerCase();
+        const tag = title.includes('new application') ? 'New / Inclusion'
+          : title.includes('correction') ? 'Correction / Transfer'
+          : title.includes('portability') ? 'ONORC Portability' : 'PDS Entitlements';
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+      }).join('');
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -1045,6 +1096,7 @@
       renderSenior();
       renderCertificates();
       renderIdentity();
+      renderRation();
       renderUpdates();
     }
 
@@ -1085,9 +1137,9 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('a[data-external]')) return;
-      const sectionFilter = e.target.closest('[data-edu-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter]');
+      const sectionFilter = e.target.closest('[data-edu-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter], [data-ration-filter]');
       if (sectionFilter) {
-        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter;
+        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter || sectionFilter.dataset.rationFilter;
         state.level = 'All';
         state.query = '';
         document.getElementById('search').value = '';
@@ -1151,7 +1203,11 @@
       'Tamil Nadu Senior Citizen Identity Card & Welfare Benefits': (p) => p.state === 'Tamil Nadu' && p.age !== null && p.age >= 60,
       'Aadhaar Card — Enrolment & Update': () => true,
       'PAN Card — New Application & Correction': (p) => p.age === null || p.age >= 18,
-      'Aadhaar–PAN Linking & e-KYC': (p) => p.age === null || p.age >= 18
+      'Aadhaar–PAN Linking & e-KYC': (p) => p.age === null || p.age >= 18,
+      'Ration Card — New Application & Member Inclusion': (p) => p.isBpl || p.income === null || p.income <= 500000,
+      'Ration Card Correction, Replacement & Transfer': () => true,
+      'Public Distribution System (PDS) & NFSA Subsidised Rations': (p) => p.isBpl || p.income === null || p.income <= 500000,
+      'One Nation One Ration Card (ONORC) Portability': (p) => p.isBpl || p.income === null || p.income <= 500000
     };
 
     function readProfile() {
