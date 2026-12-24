@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Government Schemes Portal — Central &amp; Tamil Nadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #0b5f59;
+      --primary-soft: #e6f4f2;
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --text: #142120;
+      --muted: #5f6f6d;
+      --line: #e3e8e7;
+      --shadow: 0 1px 2px rgba(20, 33, 32, 0.04), 0 6px 16px rgba(20, 33, 32, 0.04);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #14a39a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+    .brand-name { font-size: 17px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav a {
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav a:hover { background: var(--primary-soft); color: var(--primary); }
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #129488 55%, #1aa79a 100%);
+      color: #fff;
+      padding: 52px 0 56px;
+      border-radius: 0 0 28px 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 10px; max-width: 700px; line-height: 1.2; }
+    .hero p { margin: 0 0 24px; max-width: 640px; font-size: 15px; color: rgba(255, 255, 255, 0.92); }
+    .search-box {
+      display: flex;
+      gap: 10px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-width: 620px;
+    }
+    .search-box input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+      min-width: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .section { padding: 32px 0 0; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { font-size: 20px; font-weight: 800; margin: 0; }
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .quick {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font: inherit;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .quick .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+    .quick.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .quick.active .icon { background: var(--primary); color: #fff; }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .category {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      font: inherit;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .category .cat-icon { font-size: 24px; margin-bottom: 8px; }
+    .category strong { font-size: 14px; }
+    .category span { font-size: 12px; color: var(--muted); }
+    .category.active { border-width: 2px; }
+    .service-list { display: grid; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      width: 100%;
+    }
+    .card:hover { border-color: var(--primary); }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-top strong { font-size: 15px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge.central { background: #eff6ff; color: #1d4ed8; }
+    .badge.tn { background: #ecfdf5; color: #047857; }
+    .agency { font-size: 12px; font-weight: 600; color: var(--primary); margin-top: 3px; }
+    .desc { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .chevron { color: var(--muted); font-size: 20px; align-self: center; }
+    .empty { padding: 24px; text-align: center; color: var(--muted); background: var(--surface); border-radius: var(--radius); }
+    .updates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .update {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .update .date { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .update strong { display: block; font-size: 14px; margin: 8px 0 4px; }
+    .update p { margin: 0; font-size: 12px; color: var(--muted); }
+    .help {
+      margin: 32px 0 40px;
+      background: var(--primary-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .help .icon { font-size: 30px; }
+    .help strong { display: block; font-size: 15px; }
+    .help p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 20px 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 32, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+    .overlay.open { display: flex; }
+    .sheet {
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px 28px;
+      width: min(560px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .sheet-head { display: flex; align-items: flex-start; gap: 12px; }
+    .sheet h3 { margin: 0; font-size: 18px; }
+    .sheet-close {
+      margin-left: auto;
+      border: 0;
+      background: var(--bg);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .detail { display: flex; gap: 12px; margin-top: 16px; }
+    .detail .label { font-size: 12px; color: var(--muted); }
+    .detail .value { font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .sheet .btn { width: 100%; margin-top: 22px; }
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .category-grid, .updates { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .category-grid, .updates { grid-template-columns: 1fr; }
+      .search-box { flex-direction: column; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101514;
+        --surface: #1a2221;
+        --text: #e9f1ef;
+        --muted: #a4b2af;
+        --line: #2c3937;
+        --primary-soft: #173330;
+      }
+      .badge.central { background: #172a45; color: #93c5fd; }
+      .badge.tn { background: #123329; color: #6ee7b7; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">&#9878;</span>
+        <span>
+          <span class="brand-name">Government Schemes Portal</span>
+          <span class="brand-sub" style="display:block;">Central &amp; Tamil Nadu</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#categories">Categories</a>
+        <a href="#schemes">Schemes</a>
+        <a href="#updates">Updates</a>
+        <a href="#help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Public Service Information</span>
+        <h1>Find the right scheme for you</h1>
+        <p>Explore Central and Tamil Nadu Government schemes for health, education, housing, agriculture, and more — with eligibility details, application steps, and helplines in one place.</p>
+        <div class="search-box">
+          <input id="search" type="search" placeholder="Search schemes (PM-KISAN, health, education...)" aria-label="Search schemes" />
+          <button class="btn" id="searchBtn" type="button">Search</button>
+        </div>
+        <div class="chips" id="levelChips" role="group" aria-label="Filter by government level"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quick">
+      <div class="container">
+        <div class="section-head"><h2>Quick Access</h2></div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head"><h2>Scheme Categories</h2></div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="schemes">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="listTitle">Popular Schemes</h2>
+          <button class="link-btn" id="clearFilters" type="button" hidden>Clear filters</button>
+        </div>
+        <div class="service-list" id="serviceList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="updates">
+      <div class="container">
+        <div class="section-head"><h2>Latest Updates</h2></div>
+        <div class="updates" id="updateGrid"></div>
+      </div>
+    </section>
+
+    <section class="container" id="help">
+      <div class="help">
+        <span class="icon" aria-hidden="true">&#9742;</span>
+        <div>
+          <strong>Need help?</strong>
+          <p>Visit your nearest e-Sevai / CSC centre or call the scheme helpline for assistance.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Public Service Information App &middot; Central &amp; Tamil Nadu Government Schemes</div>
+  </footer>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="card-icon" id="sheetIcon" aria-hidden="true"></div>
+        <div>
+          <h3 id="sheetTitle"></h3>
+          <div class="agency" id="sheetAgency"></div>
+        </div>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="desc" id="sheetDesc"></p>
+      <div class="detail"><span>&#128337;</span><div><div class="label">Availability</div><div class="value" id="sheetHours"></div></div></div>
+      <div class="detail"><span>&#128205;</span><div><div class="label">How to apply</div><div class="value" id="sheetLocation"></div></div></div>
+      <div class="detail"><span>&#128222;</span><div><div class="label">Helpline</div><div class="value" id="sheetContact"></div></div></div>
+      <button class="btn" id="sheetDone" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    const categories = [
+      { id: 'agriculture', title: 'Agriculture', subtitle: 'Farmers & crops', icon: '&#127793;', color: '#15803d' },
+      { id: 'health', title: 'Health', subtitle: 'Care & insurance', icon: '&#9877;', color: '#dc2626' },
+      { id: 'housing', title: 'Housing', subtitle: 'Home & shelter', icon: '&#127969;', color: '#2563eb' },
+      { id: 'women', title: 'Women & Child', subtitle: 'Welfare & support', icon: '&#128106;', color: '#9333ea' },
+      { id: 'education', title: 'Education', subtitle: 'Students & skills', icon: '&#127891;', color: '#d97706' },
+      { id: 'employment', title: 'Employment', subtitle: 'Jobs & livelihood', icon: '&#128188;', color: '#0f766e' }
+    ];
+
+    const services = [
+      { title: 'PM-KISAN Samman Nidhi', agency: 'Ministry of Agriculture & Farmers Welfare', description: 'Income support of ₹6,000 per year in three installments to eligible landholding farmer families.', hours: 'Online: 24x7 | CSC: Mon–Sat, 9:00 AM–5:00 PM', location: 'Apply at pmkisan.gov.in or nearest CSC', contact: '155261 / 011-24300606', categoryId: 'agriculture', level: 'Central', popular: true },
+      { title: 'Ayushman Bharat (PM-JAY)', agency: 'National Health Authority', description: 'Health insurance cover of up to ₹5 lakh per family per year for secondary and tertiary care hospitalization.', hours: 'Online: 24x7 | Helpdesk: Mon–Sat, 9:00 AM–5:00 PM', location: 'Apply at pmjay.gov.in or empanelled hospitals', contact: '14555 / 1800-111-565', categoryId: 'health', level: 'Central', popular: true },
+      { title: 'Pradhan Mantri Awas Yojana (PMAY)', agency: 'Ministry of Housing and Urban Affairs', description: 'Affordable housing assistance for eligible urban and rural beneficiaries to buy or build a pucca house.', hours: 'Online: 24x7 | Office: Mon–Fri, 9:30 AM–5:30 PM', location: 'Apply at pmaymis.gov.in or local municipal office', contact: '011-23060484', categoryId: 'housing', level: 'Central', popular: true },
+      { title: 'Pradhan Mantri Ujjwala Yojana (PMUY)', agency: 'Ministry of Petroleum & Natural Gas', description: 'Deposit-free LPG connection to women from eligible households, promoting clean cooking fuel.', hours: 'Mon–Sat, 9:00 AM–6:00 PM', location: 'Nearest LPG distributor / pmuy.gov.in', contact: '1800-266-6696', categoryId: 'women', level: 'Central', popular: false },
+      { title: 'Kalaignar Magalir Urimai Thittam', agency: 'Govt. of Tamil Nadu – Social Welfare Dept.', description: 'Monthly financial assistance of ₹1,000 to eligible women heads of families in Tamil Nadu.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Local Taluk / e-Sevai centre, Tamil Nadu', contact: '181 (Women Helpline)', categoryId: 'women', level: 'Tamil Nadu', popular: true },
+      { title: 'Makkalai Thedi Maruthuvam', agency: 'Govt. of Tamil Nadu – Health & Family Welfare Dept.', description: 'Doorstep screening and treatment for non-communicable diseases and essential healthcare services.', hours: 'Field visits: Mon–Sat, 8:00 AM–4:00 PM', location: 'Nearest Primary Health Centre / village health camp', contact: '104 (Health Helpline)', categoryId: 'health', level: 'Tamil Nadu', popular: true },
+      { title: 'Pudhumai Penn Scheme', agency: 'Govt. of Tamil Nadu – Higher Education Dept.', description: 'Monthly assistance of ₹1,000 to girl students from government schools pursuing higher education.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'Apply through college / pudhumaipenn.tn.gov.in', contact: '14417 (Education Helpline)', categoryId: 'education', level: 'Tamil Nadu', popular: true },
+      { title: "Chief Minister's Breakfast Scheme", agency: 'Govt. of Tamil Nadu – Social Welfare Dept.', description: 'Nutritious breakfast for students of government primary schools to improve attendance and learning.', hours: 'School days, morning', location: 'Government primary schools across Tamil Nadu', contact: 'Local school / District Education Office', categoryId: 'education', level: 'Tamil Nadu', popular: false },
+      { title: 'Naan Mudhalvan Scheme', agency: 'Govt. of Tamil Nadu – Skill Development', description: 'Skill training, career guidance, and competitive exam coaching for youth and college students.', hours: 'Online: 24x7 | Training as per schedule', location: 'naanmudhalvan.tn.gov.in / partner colleges', contact: '1800-599-0063', categoryId: 'employment', level: 'Tamil Nadu', popular: false }
+    ];
+
+    const announcements = [
+      { date: '24 Mar 2026', title: 'PM-KISAN e-KYC update reminder', body: 'Beneficiaries are advised to complete e-KYC to continue receiving PM-KISAN installments on time.' },
+      { date: '20 Mar 2026', title: 'Magalir Urimai Thittam grievance camp', body: 'Special grievance redressal camps are being held at taluk offices across Tamil Nadu.' },
+      { date: '18 Mar 2026', title: 'Ayushman card registration drive', body: 'Eligible families can generate Ayushman cards at nearby CSCs and empanelled hospitals.' }
+    ];
+
+    const quickActions = [
+      { label: 'Farmers', categoryId: 'agriculture', icon: '&#127793;' },
+      { label: 'Health', categoryId: 'health', icon: '&#9877;' },
+      { label: 'Education', categoryId: 'education', icon: '&#127891;' },
+      { label: 'Women', categoryId: 'women', icon: '&#128106;' }
+    ];
+
+    const state = { query: '', categoryId: null, level: 'All' };
+    const catById = (id) => categories.find((c) => c.id === id);
+
+    function renderChips() {
+      const levels = ['All', 'Central', 'Tamil Nadu'];
+      document.getElementById('levelChips').innerHTML = levels.map((level) =>
+        `<button type="button" class="chip${state.level === level ? ' active' : ''}" data-level="${level}">${level === 'All' ? 'All Schemes' : level + ' Govt'}</button>`
+      ).join('');
+    }
+
+    function renderQuick() {
+      document.getElementById('quickGrid').innerHTML = quickActions.map((a) =>
+        `<button type="button" class="quick${state.categoryId === a.categoryId ? ' active' : ''}" data-category="${a.categoryId}"><span class="icon">${a.icon}</span>${a.label}</button>`
+      ).join('');
+    }
+
+    function renderCategories() {
+      document.getElementById('categoryGrid').innerHTML = categories.map((c) => {
+        const active = state.categoryId === c.id;
+        const border = active ? `border-color:${c.color};background:${c.color}14;` : '';
+        return `<button type="button" class="category${active ? ' active' : ''}" data-category="${c.id}" style="${border}"><span class="cat-icon" style="color:${c.color}">${c.icon}</span><strong>${c.title}</strong><span>${c.subtitle}</span></button>`;
+      }).join('');
+    }
+
+    function renderServices() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = state.query || state.categoryId || state.level !== 'All';
+      const list = services.filter((s) => {
+        const matchCategory = !state.categoryId || s.categoryId === state.categoryId;
+        const matchLevel = state.level === 'All' || s.level === state.level;
+        const matchQuery = !q || [s.title, s.agency, s.description, s.level].some((v) => v.toLowerCase().includes(q));
+        return matchCategory && matchLevel && matchQuery && (filtered || s.popular);
+      });
+      document.getElementById('listTitle').textContent = filtered ? 'Schemes' : 'Popular Schemes';
+      document.getElementById('clearFilters').hidden = !filtered;
+      const container = document.getElementById('serviceList');
+      if (!list.length) {
+        container.innerHTML = '<div class="empty">No schemes found. Try a different filter.</div>';
+        return;
+      }
+      container.innerHTML = list.map((s) => {
+        const cat = catById(s.categoryId);
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<button type="button" class="card" data-title="${s.title.replace(/"/g, '&quot;')}"><span class="card-icon" style="background:${cat.color}1f;color:${cat.color}">${cat.icon}</span><span class="card-body"><span class="card-top"><strong>${s.title}</strong>${badge}</span><div class="agency">${s.agency}</div><div class="desc">${s.description}</div></span><span class="chevron" aria-hidden="true">&#8250;</span></button>`;
+      }).join('');
+    }
+
+    function renderUpdates() {
+      document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
+        `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
+      ).join('');
+    }
+
+    function renderAll() {
+      renderChips();
+      renderQuick();
+      renderCategories();
+      renderServices();
+      renderUpdates();
+    }
+
+    function openDetail(title) {
+      const s = services.find((item) => item.title === title);
+      if (!s) return;
+      const cat = catById(s.categoryId);
+      const icon = document.getElementById('sheetIcon');
+      icon.style.background = `${cat.color}1f`;
+      icon.style.color = cat.color;
+      icon.innerHTML = cat.icon;
+      document.getElementById('sheetTitle').textContent = s.title;
+      document.getElementById('sheetAgency').textContent = s.agency;
+      document.getElementById('sheetDesc').textContent = s.description;
+      document.getElementById('sheetHours').textContent = s.hours;
+      document.getElementById('sheetLocation').textContent = s.location;
+      document.getElementById('sheetContact').textContent = s.contact;
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function closeDetail() {
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    document.getElementById('levelChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-level]');
+      if (!btn) return;
+      state.level = btn.dataset.level;
+      renderAll();
+    });
+
+    document.addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-category]');
+      if (catBtn) {
+        state.categoryId = state.categoryId === catBtn.dataset.category ? null : catBtn.dataset.category;
+        renderAll();
+        document.getElementById('schemes').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const card = e.target.closest('.card[data-title]');
+      if (card) openDetail(card.dataset.title);
+    });
+
+    document.getElementById('search').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderServices();
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      document.getElementById('schemes').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      state.query = '';
+      state.categoryId = null;
+      state.level = 'All';
+      document.getElementById('search').value = '';
+      renderAll();
+    });
+
+    document.getElementById('sheetClose').addEventListener('click', closeDetail);
+    document.getElementById('sheetDone').addEventListener('click', closeDetail);
+    document.getElementById('overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'overlay') closeDetail();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDetail();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

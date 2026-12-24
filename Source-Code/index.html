@@ -1,0 +1,1067 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Government Schemes - Central & Tamil Nadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #0b5f59;
+      --primary-soft: #e6f4f2;
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --text: #142120;
+      --muted: #5f6f6d;
+      --line: #e3e8e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(20,33,32,0.04), 0 6px 16px rgba(20,33,32,0.03);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); line-height: 1.4; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; min-height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; text-decoration: none; color: inherit; }
+    .brand-mark { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), #14a39a); color: #fff; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name { font-size: 18px; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .nav a { padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--muted); border-radius: 10px; text-decoration: none; }
+    .nav a:hover { background: #f2f6f5; color: var(--text); }
+    .nav a.active { color: var(--primary); background: var(--primary-soft); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: all .15s ease; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .hero { background: linear-gradient(135deg, #0f766e 0%, #129488 55%, #1aa79a 100%); color: #fff; padding: 48px 0 56px; position: relative; overflow: hidden; }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.06); pointer-events: none; }
+    .hero::before { width: 320px; height: 320px; right: -60px; top: -80px; }
+    .hero::after { width: 220px; height: 220px; left: 10%; bottom: -100px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 32px; align-items: end; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.12); }
+    .hero h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.8px; font-weight: 800; }
+    .hero p { margin: 0; font-size: 17px; color: rgba(255,255,255,0.9); max-width: 640px; line-height: 1.7; }
+    .search-card { margin-top: 28px; background: #fff; border-radius: 16px; padding: 8px; display: flex; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); max-width: 700px; }
+    .search-input-wrap { flex: 1; display: flex; align-items: center; gap: 12px; padding: 0 14px; min-width: 0; }
+    .search-input-wrap svg { color: #6a7a78; flex-shrink: 0; }
+    .search-input-wrap input { border: none; outline: none; width: 100%; font-size: 15px; font-family: inherit; color: var(--text); padding: 14px 0; background: transparent; min-width: 0; }
+    .search-card .btn { padding: 14px 22px; white-space: nowrap; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 20px; backdrop-filter: blur(4px); }
+    .stat-value { font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.86); line-height: 1.5; }
+    .quick-actions { margin-top: -28px; position: relative; z-index: 5; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .quick-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; text-align: left; font-family: inherit; width: 100%; }
+    .quick-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(20,33,32,0.08); }
+    .quick-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+    .quick-icon svg { width: 24px; height: 24px; }
+    .quick-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; color: var(--text); }
+    .quick-desc { font-size: 12px; color: var(--muted); }
+    .section { padding: 40px 0 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .section-kicker { color: var(--primary); font-weight: 800; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 6px; }
+    .section-title { font-size: 28px; margin: 0; font-weight: 800; letter-spacing: -0.4px; }
+    .section-desc { color: var(--muted); margin: 8px 0 0; font-size: 15px; line-height: 1.7; max-width: 640px; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
+    .chip { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .chip:hover { border-color: #b9d9d5; color: var(--text); }
+    .chip.active { background: var(--primary-soft); color: var(--primary); border-color: #b9d9d5; }
+    .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .cat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 16px; text-align: center; cursor: pointer; transition: all .15s ease; font-family: inherit; }
+    .cat-card:hover { border-color: #b9d9d5; transform: translateY(-2px); box-shadow: var(--shadow); }
+    .cat-card.active { border-color: var(--primary); background: #f3fbfa; box-shadow: 0 0 0 2px rgba(15,118,110,0.08); }
+    .cat-icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin: 0 auto 14px; }
+    .cat-icon svg { width: 26px; height: 26px; }
+    .cat-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+    .cat-count { font-size: 12px; color: var(--muted); }
+    .service-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .service-list { display: flex; flex-direction: column; gap: 14px; }
+    .service-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; gap: 16px; align-items: flex-start; box-shadow: var(--shadow); cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+    .service-card:hover { border-color: #bfd8d5; box-shadow: 0 6px 20px rgba(20,33,32,0.06); }
+    .service-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+    .service-icon svg { width: 24px; height: 24px; }
+    .service-body { flex: 1; min-width: 0; }
+    .service-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .service-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--text); }
+    .service-agency { font-size: 13px; color: var(--muted); margin: 0; }
+    .badge { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .badge.central { background: #eff6ff; color: #1d4ed8; }
+    .badge.tn { background: #ecfdf5; color: #047857; }
+    .service-desc { margin: 10px 0 0; font-size: 13px; color: #526261; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .service-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: #526261; }
+    .meta-item { display: inline-flex; align-items: center; gap: 6px; }
+    .meta-item svg { width: 14px; height: 14px; color: var(--primary); flex-shrink: 0; }
+    .empty-state { background: var(--surface); border: 1px dashed #cfdad8; border-radius: var(--radius); padding: 32px 20px; text-align: center; color: var(--muted); }
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .panel-title { font-size: 16px; font-weight: 800; margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
+    .panel-title svg { color: var(--primary); }
+    .announcement { padding: 14px 0; border-bottom: 1px solid #edf1f0; }
+    .announcement:last-child { padding-bottom: 0; border-bottom: none; }
+    .announcement:first-of-type { padding-top: 0; }
+    .ann-date { font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
+    .ann-title { font-size: 14px; font-weight: 700; margin: 0 0 4px; line-height: 1.45; }
+    .ann-body { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.6; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #edf1f0; }
+    .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-item:first-of-type { padding-top: 0; }
+    .contact-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+    .contact-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .contact-value { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.5; }
+    .info-banner { margin: 40px 0 0; background: linear-gradient(135deg, #0f766e, #138a81); color: #fff; border-radius: 20px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .info-banner h3 { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .info-banner p { margin: 0; color: rgba(255,255,255,0.88); font-size: 14px; line-height: 1.7; }
+    .info-banner .btn-primary { background: #fff; color: var(--primary); }
+    .info-banner .btn-primary:hover { background: #f0f8f7; }
+    footer { margin-top: 48px; padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: inherit; text-decoration: none; }
+    .footer-links a:hover { color: var(--primary); }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(20,33,32,0.35); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #fff; border-radius: 20px; max-width: 560px; width: 100%; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); max-height: calc(100vh - 40px); overflow: auto; }
+    .modal-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 6px; }
+    .modal-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+    .modal-icon svg { width: 24px; height: 24px; }
+    .modal h3 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: -0.3px; }
+    .modal-agency { color: var(--primary); font-weight: 700; font-size: 13px; margin: 6px 0 0; }
+    .modal-desc { color: var(--muted); line-height: 1.75; margin: 16px 0 20px; font-size: 14px; }
+    .detail-row { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid #edf1f0; }
+    .detail-row svg { color: var(--primary); flex-shrink: 0; margin-top: 2px; }
+    .detail-label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .detail-value { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.6; }
+    .modal-actions { margin-top: 22px; display: flex; gap: 10px; justify-content: flex-end; }
+    .official-link { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
+    .official-link:hover { color: #0b5d56; }
+    .card-link { display: inline-flex; align-items: center; gap: 5px; color: var(--primary); font-weight: 700; font-size: 12px; text-decoration: none; }
+    .card-link:hover { text-decoration: underline; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: #f0f8f7; }
+    /* Eligibility checker */
+    .checker-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--text); }
+    .field input[type="number"], .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #d5e2e0;
+      font: inherit; font-size: 14px; color: var(--text); background: #fbfdfd; outline: none;
+    }
+    .field input[type="number"]:focus, .field select:focus { border-color: #8fcac3; box-shadow: 0 0 0 3px rgba(15,118,110,0.08); }
+    .field-hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text); }
+    .check-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+    .form-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn-secondary:hover { background: #f8fbfa; }
+    .results-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); min-height: 220px; }
+    .results-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .results-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .results-summary { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .result-list { display: flex; flex-direction: column; gap: 12px; }
+    .result-item { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .result-item.eligible { border-color: #bbe3d2; background: #f6fcf9; }
+    .result-item.not-eligible { border-color: #f0e2e2; background: #fffafa; }
+    .result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .result-name { font-weight: 700; font-size: 14px; margin: 0; }
+    .status-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .status-pill.yes { background: #dcfce7; color: #166534; }
+    .status-pill.no { background: #fee2e2; color: #991b1b; }
+    .result-reason { font-size: 12px; color: #5a6a68; line-height: 1.6; margin: 0; }
+    .result-meta { margin-top: 8px; font-size: 11px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+    .results-empty { color: var(--muted); font-size: 14px; line-height: 1.7; padding: 18px 0; }
+    .disclaimer { margin-top: 14px; padding: 12px 14px; background: #fffaf0; border: 1px solid #f3e3bf; border-radius: 12px; font-size: 12px; color: #7a5b12; line-height: 1.6; }
+    @media (max-width: 1020px) { .hero-grid { grid-template-columns: 1fr; } .hero-stats { max-width: 520px; } .quick-grid { grid-template-columns: repeat(2, 1fr); } .category-grid { grid-template-columns: repeat(3, 1fr); } .service-layout { grid-template-columns: 1fr; } .checker-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .nav { display: none; } .hero { padding: 36px 0 44px; } .search-card { flex-direction: column; } .search-card .btn { width: 100%; justify-content: center; } .quick-grid { grid-template-columns: 1fr; } .category-grid { grid-template-columns: repeat(2, 1fr); } .info-banner { flex-direction: column; align-items: flex-start; padding: 24px; } .service-top { flex-direction: column; } .footer-inner { flex-direction: column; align-items: flex-start; } .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#" aria-label="Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18V10"/><path d="M10 18V10"/><path d="M14 18V10"/><path d="M18 18V10"/><path d="M2 10l10-7 10 7"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Government Schemes</div>
+          <div class="brand-sub">Central & Tamil Nadu Portal</div>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#">Home</a>
+        <a href="#eligibility">Eligibility Checker</a>
+        <a href="#schemes">Schemes</a>
+        <a href="#updates">Updates</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Get Help</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          Official Scheme Information Portal
+        </div>
+        <h1>Find Central & Tamil Nadu Government schemes in one place.</h1>
+        <p>Explore welfare schemes for farmers, families, students, and workers. Check benefits, eligibility highlights, and how to apply.</p>
+        <div class="search-card" role="search">
+          <div class="search-input-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="searchInput" type="search" placeholder="Search schemes (e.g. PM-KISAN, health, education)..." aria-label="Search schemes" />
+          </div>
+          <button class="btn btn-primary" id="searchBtn" type="button">Search</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Summary">
+        <div class="stat"><div class="stat-value">23</div><div class="stat-label">Schemes & services</div></div>
+        <div class="stat"><div class="stat-value">2</div><div class="stat-label">Governments covered</div></div>
+        <div class="stat"><div class="stat-value">6</div><div class="stat-label">Service categories</div></div>
+        <div class="stat"><div class="stat-value">24x7</div><div class="stat-label">Online info access</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container quick-actions">
+    <div class="quick-grid">
+      <button class="quick-card" data-filter="agriculture" type="button">
+        <div class="quick-icon" style="background:#ecf7ee;color:#15803d;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V8"/><path d="M7 12c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M17 10c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg>
+        </div>
+        <div><div class="quick-title">Farmers</div><div class="quick-desc">Agriculture support</div></div>
+      </button>
+      <button class="quick-card" data-filter="health" type="button">
+        <div class="quick-icon" style="background:#fdecec;color:#dc2626;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>
+        </div>
+        <div><div class="quick-title">Healthcare</div><div class="quick-desc">Insurance & care</div></div>
+      </button>
+      <button class="quick-card" data-filter="education" type="button">
+        <div class="quick-icon" style="background:#fff6e6;color:#d97706;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg>
+        </div>
+        <div><div class="quick-title">Education & Scholarships</div><div class="quick-desc">Students & financial aid</div></div>
+      </button>
+      <button class="quick-card" data-filter="senior" type="button">
+        <div class="quick-icon" style="background:#eef2ff;color:#4338ca;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div><div class="quick-title">Senior Citizens</div><div class="quick-desc">Pension & welfare</div></div>
+      </button>
+    </div>
+  </div>
+
+  <section class="section" id="eligibility">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Eligibility Checker</div>
+          <h2 class="section-title">Check which schemes you may qualify for</h2>
+          <p class="section-desc">Enter basic details to see matching Central and Tamil Nadu Government schemes. This is an indicative check, not a final approval.</p>
+        </div>
+      </div>
+      <div class="checker-layout">
+        <div class="form-card">
+          <form id="eligibilityForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="age">Age (years)</label>
+                <input id="age" type="number" min="0" max="120" placeholder="e.g. 28" />
+              </div>
+              <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                  <option value="any">Select</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="state">State</label>
+                <select id="state">
+                  <option value="any">Select</option>
+                  <option value="tn">Tamil Nadu</option>
+                  <option value="other">Other State / UT</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="income">Annual family income (₹)</label>
+                <input id="income" type="number" min="0" step="1000" placeholder="e.g. 250000" />
+              </div>
+              <div class="field">
+                <label for="occupation">Occupation</label>
+                <select id="occupation">
+                  <option value="any">Select</option>
+                  <option value="farmer">Farmer</option>
+                  <option value="student">Student</option>
+                  <option value="worker">Worker / Self-employed</option>
+                  <option value="unemployed">Unemployed</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category">
+                  <option value="any">Select</option>
+                  <option value="general">General</option>
+                  <option value="obc">OBC</option>
+                  <option value="sc">SC</option>
+                  <option value="st">ST</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label>Status (optional)</label>
+                <div class="check-row"><input id="isStudent" type="checkbox" /><span>Currently a student (school/college)</span></div>
+                <div class="check-row" style="margin-top:8px;"><input id="isGovtSchool" type="checkbox" /><span>Studied in / studying at a government school (TN)</span></div>
+                <div class="check-row" style="margin-top:8px;"><input id="isBpl" type="checkbox" /><span>Holds ration card / BPL or low-income household</span></div>
+                <div class="check-row" style="margin-top:8px;"><input id="ownsLand" type="checkbox" /><span>Owns cultivable land (farmer family)</span></div>
+                <div class="field-hint" style="margin-top:8px;">Tip: for best results, fill state, gender, age, and occupation.</div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Check Eligibility</button>
+              <button class="btn btn-secondary" type="button" id="resetChecker">Reset</button>
+            </div>
+          </form>
+          <div class="disclaimer">Indicative only. Final eligibility depends on official scheme guidelines, document verification, and government approval.</div>
+        </div>
+
+        <div class="results-card" aria-live="polite">
+          <div class="results-header">
+            <h3 class="results-title">Your results</h3>
+            <div class="results-summary" id="resultsSummary">Fill the form to check.</div>
+          </div>
+          <div id="resultsList" class="result-list">
+            <div class="results-empty">No results yet. Enter your details and click <strong>Check Eligibility</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Scheme Categories</div>
+          <h2 class="section-title">Browse by category</h2>
+          <p class="section-desc">Select a category to quickly find relevant Central and Tamil Nadu Government schemes.</p>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="cat-card active" data-category="all" type="button">
+          <div class="cat-icon" style="background:#eef2f2;color:#475756;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <div class="cat-name">All</div><div class="cat-count">23 schemes</div>
+        </button>
+        <button class="cat-card" data-category="agriculture" type="button">
+          <div class="cat-icon" style="background:#ecf7ee;color:#15803d;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V8"/><path d="M7 12c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M17 10c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg></div>
+          <div class="cat-name">Agriculture</div><div class="cat-count">1 scheme</div>
+        </button>
+        <button class="cat-card" data-category="health" type="button">
+          <div class="cat-icon" style="background:#fdecec;color:#dc2626;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg></div>
+          <div class="cat-name">Healthcare</div><div class="cat-count">5 schemes</div>
+        </button>
+        <button class="cat-card" data-category="housing" type="button">
+          <div class="cat-icon" style="background:#e9f0ff;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
+          <div class="cat-name">Housing</div><div class="cat-count">1 scheme</div>
+        </button>
+        <button class="cat-card" data-category="women" type="button">
+          <div class="cat-icon" style="background:#f7efff;color:#9333ea;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="2.5"/><circle cx="16" cy="9" r="2"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><path d="M14 20c0-2 1.5-3.5 3.5-3.5S21 18 21 20"/></svg></div>
+          <div class="cat-name">Women Welfare</div><div class="cat-count">5 schemes</div>
+        </button>
+        <button class="cat-card" data-category="education" type="button">
+          <div class="cat-icon" style="background:#fff6e6;color:#d97706;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></div>
+          <div class="cat-name">Education & Scholarships</div><div class="cat-count">4 schemes</div>
+        </button>
+        <button class="cat-card" data-category="employment" type="button">
+          <div class="cat-icon" style="background:#e6f4f2;color:#0f766e;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18"/></svg></div>
+          <div class="cat-name">Jobs & Employment</div><div class="cat-count">4 services</div>
+        </button>
+        <button class="cat-card" data-category="senior" type="button">
+          <div class="cat-icon" style="background:#eef2ff;color:#4338ca;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="cat-name">Senior Citizens</div><div class="cat-count">3 schemes</div>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="schemes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Scheme Directory</div>
+          <h2 class="section-title" id="serviceListTitle">Popular schemes</h2>
+          <p class="section-desc">Key Central and Tamil Nadu Government schemes with benefits and application details.</p>
+        </div>
+        <div id="resultCount" style="font-size:14px;color:var(--muted);font-weight:600;"></div>
+      </div>
+
+      <div class="filters" aria-label="Government level filter">
+        <button class="chip active" data-level="all" type="button">All Schemes</button>
+        <button class="chip" data-level="Central" type="button">Central Govt</button>
+        <button class="chip" data-level="Tamil Nadu" type="button">Tamil Nadu Govt</button>
+      </div>
+
+      <div class="service-layout">
+        <div class="service-list" id="serviceList" aria-live="polite"></div>
+
+        <aside class="sidebar">
+          <div class="panel" id="updates">
+            <h3 class="panel-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2Zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2Z"/></svg>
+              Latest Updates
+            </h3>
+            <div class="announcement">
+              <div class="ann-date">24 Mar 2026</div>
+              <p class="ann-title">PM-KISAN e-KYC update reminder</p>
+              <p class="ann-body">Beneficiaries are advised to complete e-KYC to continue receiving PM-KISAN installments on time.</p>
+            </div>
+            <div class="announcement">
+              <div class="ann-date">20 Mar 2026</div>
+              <p class="ann-title">Magalir Urimai Thittam grievance camp</p>
+              <p class="ann-body">Special grievance redressal camps are being held at taluk offices across Tamil Nadu.</p>
+            </div>
+            <div class="announcement">
+              <div class="ann-date">18 Mar 2026</div>
+              <p class="ann-title">Ayushman card registration drive</p>
+              <p class="ann-body">Eligible families can generate Ayushman cards at nearby CSCs and empanelled hospitals.</p>
+            </div>
+          </div>
+
+          <div class="panel" id="contact">
+            <h3 class="panel-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Help & Support
+            </h3>
+            <div class="contact-item">
+              <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><div class="contact-label">Where to apply</div><div class="contact-value">Nearest e-Sevai / CSC centre or official scheme portal</div></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg></div>
+              <div><div class="contact-label">Helplines</div><div class="contact-value">PM-KISAN: 155261 | PM-JAY: 14555 | TN Health: 104</div></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+              <div><div class="contact-label">Tip</div><div class="contact-value">Keep Aadhaar, mobile number, and bank details ready when applying.</div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="info-banner">
+        <div>
+          <h3>Need help choosing a scheme?</h3>
+          <p>Check the scheme details or visit your nearest e-Sevai / CSC centre for guided assistance.</p>
+        </div>
+        <a class="btn btn-primary" href="#schemes">Browse Schemes</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Government Schemes Information Portal. Central & Tamil Nadu.</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-icon" id="modalIcon"></div>
+        <div>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-agency" id="modalAgency"></p>
+        </div>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="detail-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        <div><div class="detail-label">Government</div><div class="detail-value" id="modalLevel"></div></div>
+      </div>
+      <div class="detail-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div><div class="detail-label">Availability</div><div class="detail-value" id="modalHours"></div></div>
+      </div>
+      <div class="detail-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><div class="detail-label">How to apply</div><div class="detail-value" id="modalLocation"></div></div>
+      </div>
+      <div class="detail-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg>
+        <div><div class="detail-label">Helpline</div><div class="detail-value" id="modalContact"></div></div>
+      </div>
+      <div class="detail-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
+        <div><div class="detail-label">Required documents</div><div class="detail-value" id="modalDocs"></div></div>
+      </div>
+      <div class="detail-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/></svg>
+        <div><div class="detail-label">Application procedure (step by step)</div><div class="detail-value" id="modalSteps"></div></div>
+      </div>
+      <div class="detail-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <div><div class="detail-label">Official application link</div><div class="detail-value" id="modalApply"></div></div>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-outline" id="modalApplyBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Official Portal</a>
+        <button class="btn btn-primary" id="modalClose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      agriculture: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V8"/><path d="M7 12c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M17 10c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg>',
+      health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>',
+      housing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>',
+      women: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="2.5"/><circle cx="16" cy="9" r="2"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><path d="M14 20c0-2 1.5-3.5 3.5-3.5S21 18 21 20"/></svg>',
+      education: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg>',
+      employment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18"/></svg>',
+      senior: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M9 10.5a6 6 0 0 0 6 0"/></svg>'
+    };
+    const CAT_COLORS = {
+      agriculture: { bg: '#ecf7ee', fg: '#15803d' },
+      health:      { bg: '#fdecec', fg: '#dc2626' },
+      housing:     { bg: '#e9f0ff', fg: '#2563eb' },
+      women:       { bg: '#f7efff', fg: '#9333ea' },
+      education:   { bg: '#fff6e6', fg: '#d97706' },
+      employment:  { bg: '#e6f4f2', fg: '#0f766e' },
+      senior:      { bg: '#eef2ff', fg: '#4f46e5' }
+    };
+    const CAT_LABELS = { agriculture:'Agriculture', health:'Healthcare', housing:'Housing', women:'Women Welfare', education:'Education & Scholarships', employment:'Jobs & Employment', senior:'Senior Citizens' };
+    const SERVICES = [
+      { id:1, cat:'agriculture', level:'Central', popular:true, title:'PM-KISAN Samman Nidhi', agency:'Ministry of Agriculture & Farmers Welfare', desc:'Income support of ₹6,000 per year in three installments to eligible landholding farmer families.', hours:'Online: 24x7 | CSC: Mon–Sat, 9:00 AM–5:00 PM', location:'Apply at pmkisan.gov.in or nearest CSC', contact:'155261 / 011-24300606', applyUrl:'https://pmkisan.gov.in/', docs:['Aadhaar card', 'Bank passbook', 'Land ownership records', 'Mobile number'], steps:['Visit pmkisan.gov.in or your nearest CSC centre.','Click "New Farmer Registration" and enter Aadhaar and mobile number.','Fill in personal, bank, and landholding details and upload required documents.','Submit the form and complete e-KYC (OTP/biometric at CSC).','Note the registration number and track status on the PM-KISAN portal.'] },
+      { id:2, cat:'health', level:'Central', popular:true, title:'Ayushman Bharat (PM-JAY)', agency:'National Health Authority', desc:'Health insurance cover of up to ₹5 lakh per family per year for secondary and tertiary care hospitalization.', hours:'Online: 24x7 | Helpdesk: Mon–Sat, 9:00 AM–5:00 PM', location:'Apply at pmjay.gov.in or empanelled hospitals', contact:'14555 / 1800-111-565', applyUrl:'https://pmjay.gov.in/', docs:['Aadhaar / ID proof', 'Ration card or PM-JAY family ID', 'Mobile number'], steps:['Check eligibility on pmjay.gov.in using mobile number/ration card.','If eligible, visit the nearest CSC or empanelled hospital helpdesk.','Carry Aadhaar/ID and family documents for verification.','Complete Aadhaar-based e-KYC and family verification.','Receive your Ayushman card and use it at empanelled hospitals.'] },
+      { id:3, cat:'housing', level:'Central', popular:true, title:'Pradhan Mantri Awas Yojana (PMAY)', agency:'Ministry of Housing and Urban Affairs', desc:'Affordable housing assistance for eligible urban and rural beneficiaries to buy or build a pucca house.', hours:'Online: 24x7 | Office: Mon–Fri, 9:30 AM–5:30 PM', location:'Apply at pmaymis.gov.in or local municipal office', contact:'011-23060484', applyUrl:'https://pmaymis.gov.in/', docs:['Aadhaar card', 'Income certificate', 'Bank account details', 'Property/land documents (if applicable)'], steps:['Check eligibility under PMAY (Urban/Gramin) on the official portal.','Register/login at pmaymis.gov.in (or apply via local municipal/panchayat office).','Fill the application form with personal, income, and housing details.','Upload/submit required documents and Aadhaar details.','Submit the application and track status using your assessment/application ID.'] },
+      { id:4, cat:'women', level:'Central', popular:false, title:'Pradhan Mantri Ujjwala Yojana (PMUY)', agency:'Ministry of Petroleum & Natural Gas', desc:'Deposit-free LPG connection to women from eligible households, promoting clean cooking fuel.', hours:'Mon–Sat, 9:00 AM–6:00 PM', location:'Nearest LPG distributor / pmuy.gov.in', contact:'1800-266-6696', applyUrl:'https://pmuy.gov.in/', docs:['Aadhaar card', 'BPL / ration card', 'Bank account details', 'Address proof'], steps:['Visit the nearest LPG distributor (Indane/Bharatgas/HP Gas) or apply on pmuy.gov.in.','Collect/Fill the PMUY application (KYC) form.','Attach required documents (Aadhaar, ration/BPL proof, bank details).','Submit the form to the distributor for verification.','After approval, receive the LPG connection as per scheme norms.'] },
+      { id:5, cat:'women', level:'Tamil Nadu', popular:true, title:'Kalaignar Magalir Urimai Thittam', agency:'Govt. of Tamil Nadu – Social Welfare Dept.', desc:'Monthly financial assistance of ₹1,000 to eligible women heads of families in Tamil Nadu.', hours:'Office: Mon–Fri, 10:00 AM–5:45 PM', location:'Local Taluk / e-Sevai centre, Tamil Nadu', contact:'181 (Women Helpline)', applyUrl:'https://kmut.tn.gov.in/', docs:['Aadhaar card', 'Ration card (Family card)', 'Bank passbook', 'Residence proof'], steps:['Visit the designated camp/e-Sevai or Taluk office when applications are open.','Obtain and fill the Magalir Urimai Thittam application form.','Attach Aadhaar, ration card, bank passbook, and required proofs.','Submit the form and complete biometric/verification as required.','Check application status; approved beneficiaries receive ₹1,000 monthly to bank account.'] },
+      { id:6, cat:'health', level:'Tamil Nadu', popular:true, title:'Makkalai Thedi Maruthuvam', agency:'Govt. of Tamil Nadu – Health & Family Welfare Dept.', desc:'Doorstep screening and treatment for non-communicable diseases and essential healthcare services.', hours:'Field visits: Mon–Sat, 8:00 AM–4:00 PM', location:'Nearest Primary Health Centre / village health camp', contact:'104 (Health Helpline)', applyUrl:'https://nhm.tn.gov.in/makkal-thedi-maruthuvam', docs:['Aadhaar / health ID (if available)', 'Existing medical records (if any)'], steps:['Check the field visit schedule with your local PHC/health worker (VHN/WHV).','Be available at home or visit the nearby camp on the scheduled day.','Provide basic details and any existing medical records.','Undergo screening (BP, sugar, etc.) by the health team.','Receive medicines/follow-up advice or referral to a PHC/hospital if needed.'] },
+      { id:7, cat:'education', level:'Tamil Nadu', popular:true, title:'Pudhumai Penn Scheme', agency:'Govt. of Tamil Nadu – Higher Education Dept.', desc:'Monthly assistance of ₹1,000 to girl students from government schools pursuing higher education.', hours:'Office: Mon–Fri, 10:00 AM–5:45 PM', location:'Apply through college / pudhumaipenn.tn.gov.in', contact:'14417 (Education Helpline)', applyUrl:'https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn', docs:['Aadhaar card', 'Govt. school study certificate (Class 6–12)', 'College admission/ID proof', 'Bank passbook'], steps:['Confirm you studied in a TN government school (Class 6–12) and joined higher education.','Apply through your college or on pudhumaipenn.tn.gov.in as notified.','Fill in student details and upload required certificates.','College/institution verifies and forwards the application.','After approval, ₹1,000/month is credited to the student’s bank account.'] },
+      { id:8, cat:'education', level:'Tamil Nadu', popular:false, title:"Chief Minister's Breakfast Scheme", agency:'Govt. of Tamil Nadu – Social Welfare Dept.', desc:'Nutritious breakfast for students of government primary schools to improve attendance and learning.', hours:'School days, morning', location:'Government primary schools across Tamil Nadu', contact:'Local school / District Education Office', applyUrl:'https://tnsocialwelfare.tn.gov.in/en/specilisationsnutritious-meal-programme/chief-ministers-breakfast-scheme', docs:['No individual application required', 'Student must be enrolled in a govt. primary school (Class I–V)'], steps:['Ensure the child is enrolled in a government primary school (Class I–V).','School identifies eligible students as per scheme coverage.','Student attends school on working days.','Breakfast is served at school as per the menu/schedule.','For issues, contact the school headmaster or District Education Office.'] },
+      { id:9, cat:'employment', level:'Tamil Nadu', popular:false, title:'Naan Mudhalvan Scheme', agency:'Govt. of Tamil Nadu – Skill Development', desc:'Skill training, career guidance, and competitive exam coaching for youth and college students.', hours:'Online: 24x7 | Training as per schedule', location:'naanmudhalvan.tn.gov.in / partner colleges', contact:'1800-599-0063', applyUrl:'https://www.naanmudhalvan.tn.gov.in/', docs:['Aadhaar card', 'College / student ID', 'Mobile number'], steps:['Visit naanmudhalvan.tn.gov.in or contact your college Naan Mudhalvan coordinator.','Register/login with your student details and mobile number.','Choose a course/training track (skills, placement, or competitive exams).','Enroll and attend training sessions online/offline as scheduled.','Complete assessments and download certificate/benefit as provided.'] },
+      { id:10, cat:'education', level:'Central', popular:true, title:'National Scholarship Portal (NSP) Scholarships', agency:'Government of India – National Scholarship Portal', desc:'Single portal for multiple Central Government scholarships for students (pre-matric, post-matric, merit/means).', hours:'Online: 24x7 (as per scheme timelines)', location:'Apply at scholarships.gov.in', contact:'0120-6619540 / helpdesk@nsp.gov.in', applyUrl:'https://scholarships.gov.in/', docs:['Aadhaar card', 'Previous marksheet/certificate', 'Income certificate (if applicable)', 'Caste/category certificate (if applicable)', 'Bank passbook'], steps:['Visit scholarships.gov.in and check the scheme-wise eligibility and deadlines.','Click "New Registration" and complete one-time registration (OTR).','Login, select the applicable scholarship, and fill the application form.','Upload required documents and submit the application.','Track verification status (institute/district/state) on the portal.'] },
+      { id:11, cat:'education', level:'Central', popular:false, title:'PM Vidyalaxmi (Education Loan Scheme)', agency:'Dept. of Higher Education, Government of India', desc:'Unified portal to apply for education loans and interest support for eligible students in quality higher education institutions.', hours:'Online: 24x7', location:'Apply at pmvidyalaxmi.co.in', contact:'Support via portal helpdesk', applyUrl:'https://pmvidyalaxmi.co.in/', docs:['Aadhaar / ID proof', 'Admission/offer letter', 'Fee structure', 'Income certificate (for interest support)', 'Bank details'], steps:['Visit pmvidyalaxmi.co.in and register as a student.','Fill the Common Education Loan Application Form (CELAF).','Select preferred bank/branch and submit the loan application.','Upload required documents and track application status on the portal.','Bank processes and sanctions the loan as per eligibility.'] },
+      { id:12, cat:'employment', level:'Central', popular:true, title:'National Employment & Career Portal (NCS / Employment Exchange)', agency:'Ministry of Labour & Employment', desc:'Government job listings, registration with Employment Exchange, career guidance, and skill-matching across public and private sector.', hours:'Online: 24x7 | Employment Office: Mon–Fri, 9:30 AM–5:30 PM', location:'Apply at ncs.gov.in or nearest District Employment Exchange', contact:'1800-118-444 / helpdesk@ncs.gov.in', applyUrl:'https://ncs.gov.in/', docs:['Aadhaar / ID proof', 'Educational certificates & marksheets', 'Experience certificates (if any)', 'Passport-size photo', 'Bank account / mobile number'], steps:['Visit ncs.gov.in and create a job-seeker profile (one-time registration).','Register with your local District Employment Exchange for government openings.','Fill in education, skills, and work experience details.','Upload required documents and complete profile verification.','Search/apply for notified government & PSU jobs and track application status.'] },
+      { id:13, cat:'employment', level:'Central', popular:false, title:'Rozgar Mela & Government Recruitment Drives', agency:'Government of India – Ministry of Labour & Employment', desc:'Periodic recruitment fairs and appointment letters for vacancies across Central Ministries, PSUs, and government departments.', hours:'As per notified event schedule', location:'Nearest Rozgar Mela venue / recruitment portal', contact:'Check official recruitment notice / 1800-118-444', applyUrl:'https://rozgarmela.pmkvy.in/', docs:['Aadhaar / ID proof', 'Educational & category certificates', 'Resume / bio-data', 'Passport-size photo'], steps:['Watch official notices for upcoming Rozgar Mela / recruitment drives.','Check vacancy eligibility and required qualifications in the notification.','Register online or at the venue with your profile and documents.','Attend the drive with originals and photocopies for verification.','Selected candidates receive appointment/offer letters on the spot or via portal.'] },
+      { id:14, cat:'employment', level:'Tamil Nadu', popular:true, title:'Tamil Nadu Employment Exchange & TNPSC Jobs', agency:'Govt. of Tamil Nadu – Labour & Employment / TNPSC', desc:'Registration for state government jobs, Employment Exchange numbering, and notifications for TNPSC, TNUSRB, and state PSU recruitments.', hours:'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location:'District Employment Exchange / tnpsc.gov.in / tn.gov.in', contact:'1800-425-0333 (TN Call Centre)', applyUrl:'https://tnpsc.gov.in/', docs:['Aadhaar / ID proof', 'Educational certificates & marksheets', 'Community/category certificate', 'Passport-size photo', 'Mobile number'], steps:['Register at your District Employment Exchange (online or in person) for an Exchange number.','Create a profile on the relevant recruitment portal (TNPSC/TNUSRB/department).','Upload educational, community, and identity documents.','Apply when recruitment notifications are published and pay fee if applicable.','Track exam/admit card/results and complete document verification on selection.'] },
+      { id:21, cat:'senior', level:'Central', popular:true, title:'Indira Gandhi National Old Age Pension Scheme (IGNOAPS)', agency:'Ministry of Rural Development / State Governments', desc:'Monthly pension of ₹200–₹500 for senior citizens aged 60+ (and ₹500+ for 80+) belonging to BPL/low-income households under NSAP.', hours:'Office: Mon–Fri, 9:30 AM–5:30 PM', location:'Gram Panchayat / Block Development Office / local municipal office', contact:'1800-180-1551 / local Block office', applyUrl:'https://myscheme.gov.in/schemes/nsap-ignoaps', docs:['Aadhaar card', 'Age proof (birth certificate / voter ID / ration card)', 'BPL / ration card or income certificate', 'Bank passbook'], steps:['Check eligibility (aged 60+, BPL/low-income household) at your Gram Panchayat or municipal office.','Fill the NSAP/IGNOAPS pension application form.','Attach Aadhaar, age proof, BPL/income proof, and bank passbook.','Submit to the Block/Panchayat office for verification and approval.','Pension is credited monthly directly to the bank account once sanctioned.'] },
+      { id:22, cat:'senior', level:'Central', popular:true, title:'Pradhan Mantri Vaya Vandana Yojana (PMVVY)', agency:'Ministry of Finance – LIC', desc:'Guaranteed monthly pension scheme for senior citizens aged 60+ with assured returns and a 10-year term, available through LIC.', hours:'Mon–Fri, 10:00 AM–4:00 PM (as notified)', location:'LIC branch / LIC portal (licindia.in)', contact:'1800-180-4321 (LIC)', applyUrl:'https://licindia.in/pradhan-mantri-vaya-vandana-yojana-plan-no.-856-uin-512g336v01-', docs:['Aadhaar / photo ID', 'Age proof (60+)', 'Bank account details', 'PAN / Form 60'], steps:['Confirm you are aged 60 or above and check the current subscription window at LIC.','Obtain the PMVVY application form at an LIC branch or online.','Fill in personal, nominee, and bank details and attach required documents.','Deposit the purchase price (as per chosen pension slab) via cheque/online.','Receive the policy document and monthly pension directly in your bank account.'] },
+      { id:23, cat:'senior', level:'Tamil Nadu', popular:true, title:'Tamil Nadu Old Age Pension & Senior Citizen Welfare', agency:'Govt. of Tamil Nadu – Social Welfare Dept.', desc:'Monthly old-age pension, medical assistance, and welfare benefits for eligible senior citizens aged 60+ in Tamil Nadu.', hours:'Office: Mon–Fri, 10:00 AM–5:45 PM', location:'Village Administrative Office / Taluk office / e-Sevai centre', contact:'181 (Women & Senior Citizen Helpline) / 104 (Health)', applyUrl:'https://oap.tn.gov.in/', docs:['Aadhaar card', 'Age proof', 'Ration card / family card', 'Income certificate (if applicable)', 'Bank passbook'], steps:['Visit your VAO/Taluk office or e-Sevai centre when applications are open.','Fill the old-age pension/welfare application form.','Attach Aadhaar, age proof, ration card, income proof, and bank details.','Submit for official verification and approval.','Approved pension amount is credited monthly to your bank account; contact 181/104 for welfare assistance.'] },
+      { id:18, cat:'women', level:'Central', popular:true, title:'Mahila Shakti Kendra & Beti Bachao Beti Padhao', agency:'Ministry of Women & Child Development', desc:"Community support for women's empowerment, girl-child survival/education, and awareness through Mahila Shakti Kendras.", hours:'Mon–Fri, 9:30 AM–5:30 PM', location:'Nearest Mahila Shakti Kendra / Anganwadi / District Women & Child Office', contact:'1098 (Women & Child Helpline)', applyUrl:'https://wcd.gov.in/women/beti-bachao-beti-padhao', docs:['Aadhaar / ID proof', 'Address proof', 'Girl child birth/education records (for scheme benefits)'], steps:['Contact your local Anganwadi/Mahila Shakti Kendra or District Women & Child Development Office.','Enquire about active BBBP/MSK awareness, counselling, and support services.','Register for relevant women/girl-child components with required documents.','Participate in training, awareness camps, or support programmes as scheduled.','Avail benefits/schemes linked to MSK and follow up with the centre.'] },
+      { id:19, cat:'women', level:'Central', popular:false, title:'Pradhan Mantri Matna Vandana Yojana (PMMVY)', agency:'Ministry of Women & Child Development', desc:'Maternity benefit cash incentive of ₹5,000 in three installments for eligible pregnant and lactating women for their first child.', hours:'Office: Mon–Fri, 9:30 AM–5:30 PM', location:'Anganwadi / ICDS centre or nearest Anganwadi worker', contact:'1098 / Anganwadi worker', applyUrl:'https://pmmvy.wcd.gov.in/', docs:['Aadhaar card', 'Pregnancy registration / MCP card', 'Birth registration (for later installments)', 'Bank account details'], steps:['Register your pregnancy at the nearest Anganwadi/ICDS centre and obtain an MCP card.','Fill the PMMVY application form with the Anganwadi worker (AWW).','Attach Aadhaar, MCP card, and bank details; complete verification.','First installment after registration & antenatal check-up; second after child birth registration; third after vaccination & growth monitoring.','Track payment credited directly to the beneficiary bank account.'] },
+      { id:20, cat:'women', level:'Tamil Nadu', popular:true, title:'Kalaignar Kaivinai Thittam (TN Self-Help Group / Women Empowerment)', agency:'Govt. of Tamil Nadu – Rural Development & Panchayat Raj Dept.', desc:'Loan assistance, SHG support, and livelihood training for women self-help groups to promote self-employment and economic independence.', hours:'Office: Mon–Fri, 10:00 AM–5:45 PM', location:'Village / Block-level Women SHG office / e-Sevai centre', contact:'181 (Women Helpline)', applyUrl:'https://msmeonline.tn.gov.in/kkt/index.php', docs:['Aadhaar card', 'SHG membership/registration proof', 'Ration card', 'Bank passbook'], steps:['Join or form a women Self-Help Group (SHG) registered with the block/district.','Submit SHG details and member documents to the Block Development Office.','Undergo livelihood/skill training and group verification as required.','Apply for revolving fund/loan assistance linked to the SHG.','Receive loan/benefit and repay as per SHG schedule; access further schemes.'] },
+      { id:15, cat:'health', level:'Central', popular:true, title:'Ayushman Bharat – Health & Wellness Centres (AB-HWC)', agency:'Ministry of Health & Family Welfare', desc:'Free primary healthcare, preventive screening, and wellness services at 1.5 lakh+ Health & Wellness Centres across India.', hours:'Mon–Sat, 8:00 AM–4:00 PM', location:'Nearest Health & Wellness Centre / PHC', contact:'104 / 1800-11-6555', applyUrl:'https://ab-hwc.nhp.gov.in/', docs:['Aadhaar / any photo ID', 'Mobile number (for ABHA creation)', 'Existing health records (if any)'], steps:['Locate your nearest Health & Wellness Centre (HWC) or PHC.','Register at the centre and create your ABHA (Ayushman Bharat Health Account) ID.','Attend free preventive health check-ups and wellness sessions.','Receive medicines, diagnostics, and primary care free of cost.','Follow referral advice for specialist/secondary care if needed.'] },
+      { id:16, cat:'health', level:'Central', popular:false, title:'Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)', agency:'Ministry of Health & Family Welfare', desc:'Free, comprehensive antenatal check-ups and diagnostics for pregnant women on the 9th of every month at government health facilities.', hours:'PMSMA Day: 9th of every month, 9:00 AM–2:00 PM', location:'Government PHC / CHC / District Hospital', contact:'104 / local PHC', applyUrl:'https://pmsma.mohfw.gov.in/', docs:['Aadhaar / ID proof', 'Previous antenatal records / MCP card', 'Pregnancy registration details'], steps:['Register your pregnancy at the nearest PHC/ANGANWADI centre.','Visit the designated PMSMA facility on the 9th of the month.','Carry MCP card/antenatal records and ID proof.','Receive free antenatal check-up, tests, medicines, and counselling.','Follow up as advised and avail delivery/incentive benefits under Janani Suraksha Yojana.'] },
+      { id:17, cat:'health', level:'Tamil Nadu', popular:true, title:'Tamil Nadu Medical Insurance / CM Comprehensive Health Insurance', agency:'Govt. of Tamil Nadu – Health & Family Welfare Dept.', desc:'Cashless health insurance coverage for eligible families for hospitalization and critical treatments in empanelled hospitals.', hours:'Online: 24x7 | Office: Mon–Fri, 10:00 AM–5:45 PM', location:'e-Sevai centre / empanelled hospitals, Tamil Nadu', contact:'104 (Health Helpline)', applyUrl:'https://cmchistn.com/', docs:['Aadhaar card', 'Ration card (family card)', 'Income/community certificate (if applicable)', 'Bank passbook'], steps:['Check eligibility with the family ration card details at an e-Sevai centre or health office.','Fill the health insurance enrolment form with family member details.','Submit required documents and complete verification.','Receive family health insurance card / digital ID.','Avail cashless treatment at empanelled hospitals as per scheme norms.'] }
+    ];
+
+    let activeCategory = 'all';
+    let activeLevel = 'all';
+    let searchQuery = '';
+
+    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function renderServices() {
+      const list = document.getElementById('serviceList');
+      const q = searchQuery.trim().toLowerCase();
+      let items = SERVICES.filter(s => {
+        const matchCat = activeCategory === 'all' || s.cat === activeCategory;
+        const matchLevel = activeLevel === 'all' || s.level === activeLevel;
+        const matchQ = !q || s.title.toLowerCase().includes(q) || s.agency.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.level.toLowerCase().includes(q);
+        return matchCat && matchLevel && matchQ;
+      });
+      const showFiltered = activeCategory !== 'all' || activeLevel !== 'all' || q;
+      if (!showFiltered) {
+        items = items.filter(s => s.popular);
+        document.getElementById('serviceListTitle').textContent = 'Popular schemes';
+      } else if (activeCategory !== 'all') {
+        document.getElementById('serviceListTitle').textContent = CAT_LABELS[activeCategory] + ' schemes';
+      } else if (activeLevel !== 'all') {
+        document.getElementById('serviceListTitle').textContent = activeLevel + ' Government schemes';
+      } else {
+        document.getElementById('serviceListTitle').textContent = 'Search results';
+      }
+      document.getElementById('resultCount').textContent = items.length + ' scheme' + (items.length === 1 ? '' : 's') + ' shown';
+
+      if (items.length === 0) {
+        list.innerHTML = '<div class="empty-state"><strong>No schemes found.</strong><br><span style="font-size:13px;">Try a different keyword or filter.</span></div>';
+        return;
+      }
+      list.innerHTML = items.map(s => {
+        const c = CAT_COLORS[s.cat];
+        const levelClass = s.level === 'Central' ? 'central' : 'tn';
+        return `
+          <article class="service-card" data-id="${s.id}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(s.title)}">
+            <div class="service-icon" style="background:${c.bg};color:${c.fg};">${ICONS[s.cat]}</div>
+            <div class="service-body">
+              <div class="service-top">
+                <div>
+                  <h3 class="service-title">${escapeHtml(s.title)}</h3>
+                  <p class="service-agency">${escapeHtml(s.agency)}</p>
+                </div>
+                <span class="badge ${levelClass}">${s.level === 'Central' ? 'Central' : 'Tamil Nadu'}</span>
+              </div>
+              <p class="service-desc">${escapeHtml(s.desc)}</p>
+              <div class="service-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>${(s.docs ? s.docs.length : 0)} required document${(s.docs && s.docs.length === 1) ? '' : 's'}</span>
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>${escapeHtml(s.hours)}</span>
+                <a class="card-link" href="${escapeHtml(s.applyUrl)}" target="_blank" rel="noopener noreferrer" data-external="true">Official portal &#8599;</a>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      list.querySelectorAll('.service-card').forEach(card => {
+        const open = () => showDetail(Number(card.dataset.id));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+        card.querySelectorAll('a[data-external]').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-card[data-category]').forEach(btn => btn.classList.toggle('active', btn.dataset.category === cat));
+      renderServices();
+    }
+    function setLevel(level) {
+      activeLevel = level;
+      document.querySelectorAll('.chip[data-level]').forEach(btn => btn.classList.toggle('active', btn.dataset.level === level));
+      renderServices();
+    }
+
+    function showDetail(id) {
+      const s = SERVICES.find(x => x.id === id);
+      if (!s) return;
+      const c = CAT_COLORS[s.cat];
+      const icon = document.getElementById('modalIcon');
+      icon.style.background = c.bg; icon.style.color = c.fg; icon.innerHTML = ICONS[s.cat];
+      document.getElementById('modalTitle').textContent = s.title;
+      document.getElementById('modalAgency').textContent = s.agency;
+      document.getElementById('modalDesc').textContent = s.desc;
+      document.getElementById('modalLevel').textContent = s.level === 'Central' ? 'Central Government' : 'Tamil Nadu Government';
+      document.getElementById('modalHours').textContent = s.hours;
+      document.getElementById('modalLocation').textContent = s.location;
+      document.getElementById('modalContact').textContent = s.contact;
+      const docs = (s.docs && s.docs.length) ? s.docs : ['Check official portal for document list'];
+      document.getElementById('modalDocs').innerHTML = '<ul style="margin:6px 0 0; padding-left:18px;">' + docs.map(d => '<li style="margin:4px 0;">' + escapeHtml(d) + '</li>').join('') + '</ul>';
+      const steps = (s.steps && s.steps.length) ? s.steps : ['Check the official portal/office for the application procedure.'];
+      document.getElementById('modalSteps').innerHTML = '<ol style="margin:6px 0 0; padding-left:18px;">' + steps.map(st => '<li style="margin:6px 0; line-height:1.6;">' + escapeHtml(st) + '</li>').join('') + '</ol>';
+      const applyUrl = s.applyUrl || '#';
+      document.getElementById('modalApply').innerHTML = '<a class="official-link" href="' + escapeHtml(applyUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(applyUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')) + ' &#8599;</a>';
+      const applyBtn = document.getElementById('modalApplyBtn');
+      applyBtn.href = applyUrl;
+      applyBtn.style.display = applyUrl === '#' ? 'none' : 'inline-flex';
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('show'); overlay.setAttribute('aria-hidden', 'false');
+      document.getElementById('modalClose').focus();
+    }
+    function closeModal() { const o = document.getElementById('modalOverlay'); o.classList.remove('show'); o.setAttribute('aria-hidden','true'); }
+
+    document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderServices(); });
+    document.getElementById('searchBtn').addEventListener('click', () => document.getElementById('schemes').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('schemes').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    document.querySelectorAll('.cat-card[data-category]').forEach(btn => btn.addEventListener('click', () => { setCategory(btn.dataset.category); document.getElementById('schemes').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    document.querySelectorAll('.quick-card[data-filter]').forEach(btn => btn.addEventListener('click', () => { setCategory(btn.dataset.filter); document.getElementById('schemes').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    document.querySelectorAll('.chip[data-level]').forEach(btn => btn.addEventListener('click', () => setLevel(btn.dataset.level)));
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    function getVal(id) { return document.getElementById(id).value; }
+    function getChecked(id) { return document.getElementById(id).checked; }
+
+    function evaluateEligibility() {
+      const ageRaw = getVal('age').trim();
+      const age = ageRaw === '' ? null : Number(ageRaw);
+      const gender = getVal('gender');
+      const state = getVal('state');
+      const incomeRaw = getVal('income').trim();
+      const income = incomeRaw === '' ? null : Number(incomeRaw);
+      const occupation = getVal('occupation');
+      const category = getVal('category'); // currently informational
+      const isStudent = getChecked('isStudent');
+      const isGovtSchool = getChecked('isGovtSchool');
+      const isBpl = getChecked('isBpl');
+      const ownsLand = getChecked('ownsLand');
+
+      const rules = [
+        {
+          id: 1,
+          check: () => {
+            const reasons = [];
+            let ok = true;
+            if (occupation !== 'any' && occupation !== 'farmer') { ok = false; reasons.push('Intended for farmer families.'); }
+            if (!ownsLand && occupation !== 'farmer') { ok = false; reasons.push('Requires cultivable landholding (indicative).'); }
+            if (occupation === 'farmer' || ownsLand) { reasons.push('Farmer/landholding criteria indicated.'); }
+            if (reasons.length === 0) reasons.push('Select farmer/landholding details to confirm.');
+            return { ok: (occupation === 'farmer' || ownsLand) && ok, reasons };
+          }
+        },
+        {
+          id: 2,
+          check: () => {
+            const reasons = [];
+            const incomeOk = income !== null ? income <= 500000 : false;
+            if (isBpl || incomeOk) {
+              if (isBpl) reasons.push('Low-income/BPL household indicated.');
+              if (incomeOk) reasons.push('Annual income within indicative limit (≤ ₹5,00,000).');
+              return { ok: true, reasons };
+            }
+            if (income !== null && income > 500000) reasons.push('Income appears above common PM-JAY eligibility range.');
+            if (!isBpl && income === null) reasons.push('Provide income or BPL/ration-card status.');
+            return { ok: false, reasons };
+          }
+        },
+        {
+          id: 3,
+          check: () => {
+            const reasons = [];
+            const incomeOk = income !== null ? income <= 1800000 : false;
+            if (incomeOk || isBpl) {
+              if (incomeOk) reasons.push('Income within indicative PMAY range.');
+              if (isBpl) reasons.push('Low-income category indicated.');
+              return { ok: true, reasons };
+            }
+            if (income !== null && income > 1800000) reasons.push('Income may be above PMAY income limits.');
+            else reasons.push('Provide annual income to assess (EWS/LIG/MIG categories).');
+            return { ok: false, reasons };
+          }
+        },
+        {
+          id: 4,
+          check: () => {
+            const reasons = [];
+            let ok = true;
+            if (gender !== 'any' && gender !== 'female') { ok = false; reasons.push('Applicant must be a woman from an eligible household.'); }
+            if (gender === 'female') reasons.push('Female applicant.');
+            if (isBpl) reasons.push('BPL/low-income household indicated.');
+            if (!isBpl && income !== null && income > 300000) { ok = false; reasons.push('Income may be above typical Ujjwala target range.'); }
+            if (gender === 'any') { ok = false; reasons.push('Select gender (female).'); }
+            if (gender === 'female' && (isBpl || income === null || income <= 300000)) return { ok: ok, reasons };
+            return { ok: false, reasons };
+          }
+        },
+        {
+          id: 5,
+          check: () => {
+            const reasons = [];
+            let ok = true;
+            if (state !== 'tn') { ok = false; reasons.push('Resident of Tamil Nadu required.'); } else { reasons.push('Tamil Nadu resident.'); }
+            if (gender !== 'female') { ok = false; reasons.push('Woman head of family (female) required.'); } else { reasons.push('Female applicant.'); }
+            if (age !== null && age < 21) { ok = false; reasons.push('Age must be 21 years or above.'); }
+            else if (age !== null) { reasons.push('Age meets minimum (21+).'); }
+            else { ok = false; reasons.push('Enter age (21+).'); }
+            if (income !== null && income > 250000) { ok = false; reasons.push('Income may exceed scheme limit (indicative).'); }
+            if (isBpl) reasons.push('Ration card/low-income household indicated.');
+            return { ok, reasons };
+          }
+        },
+        {
+          id: 6,
+          check: () => {
+            const reasons = [];
+            if (state === 'tn') { reasons.push('Available to residents in Tamil Nadu.'); return { ok: true, reasons }; }
+            if (state === 'other') { reasons.push('This scheme is for Tamil Nadu residents.'); return { ok: false, reasons }; }
+            reasons.push('Select Tamil Nadu as state to confirm.'); return { ok: false, reasons };
+          }
+        },
+        {
+          id: 7,
+          check: () => {
+            const reasons = [];
+            let ok = true;
+            if (state !== 'tn') { ok = false; reasons.push('Tamil Nadu resident required.'); } else { reasons.push('Tamil Nadu resident.'); }
+            if (gender !== 'female') { ok = false; reasons.push('For girl students (female).'); } else { reasons.push('Female student.'); }
+            if (!(isStudent || occupation === 'student')) { ok = false; reasons.push('Must be a student pursuing higher education.'); } else { reasons.push('Student status indicated.'); }
+            if (!isGovtSchool) { ok = false; reasons.push('Must have studied in a Tamil Nadu government school (6-12).'); } else { reasons.push('Government school study indicated.'); }
+            if (age !== null && (age < 17 || age > 25)) { ok = false; reasons.push('Typical age range is ~17–25 (indicative).'); }
+            return { ok, reasons };
+          }
+        },
+        {
+          id: 8,
+          check: () => {
+            const reasons = [];
+            let ok = true;
+            if (state !== 'tn') { ok = false; reasons.push('Tamil Nadu government school students only.'); } else { reasons.push('Tamil Nadu resident.'); }
+            if (!(isStudent || occupation === 'student')) { ok = false; reasons.push('Must be a school student.'); } else { reasons.push('Student status indicated.'); }
+            if (age !== null && age > 11) { ok = false; reasons.push('Primarily for primary school children (Classes I–V).'); }
+            else if (age !== null) { reasons.push('Age fits primary school range.'); }
+            else { ok = false; reasons.push('Enter age (primary school child).'); }
+            return { ok, reasons };
+          }
+        },
+        {
+          id: 9,
+          check: () => {
+            const reasons = [];
+            let ok = true;
+            if (state !== 'tn') { ok = false; reasons.push('Tamil Nadu resident/student required.'); } else { reasons.push('Tamil Nadu resident.'); }
+            if (occupation === 'student' || isStudent) { reasons.push('Student/youth status indicated.'); }
+            else if (age !== null && age >= 18 && age <= 35) { reasons.push('Youth age group indicated.'); }
+            else { ok = false; reasons.push('Intended for students/youth (18–35).'); }
+            if (age !== null && age > 35) { ok = false; reasons.push('Age above typical target group (18–35).'); }
+            return { ok, reasons };
+          }
+        }
+  ,
+      {
+        id: 10,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (!(isStudent || occupation === 'student')) { ok = false; reasons.push('Must be a student.'); } else { reasons.push('Student status indicated.'); }
+          if (income !== null && income <= 800000) reasons.push('Income within common scholarship range (indicative).');
+          if (income !== null && income > 800000) reasons.push('Income may be above some schemes (varies by scholarship).');
+          if (income === null) reasons.push('Income/category may be needed depending on the scholarship.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 11,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (!(isStudent || occupation === 'student')) { ok = false; reasons.push('Must be a student seeking higher education admission/loan.'); } else { reasons.push('Student status indicated.'); }
+          if (age !== null && age < 17) { ok = false; reasons.push('Typically for higher-education applicants.'); }
+          if (income !== null && income <= 800000) reasons.push('Income may qualify for interest support (indicative).');
+          if (income === null) reasons.push('Income details determine interest support eligibility.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 12,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (age !== null && (age < 18 || age > 45)) { ok = false; reasons.push('Typical job-seeker age range is 18–45 (varies by post).'); }
+          else if (age !== null) { reasons.push('Age within common job-seeker range.'); }
+          else { reasons.push('Enter age for post-specific eligibility.'); }
+          if (isStudent) { reasons.push('Students may check apprentice/internship openings.'); }
+          reasons.push('Register at ncs.gov.in / District Employment Exchange to apply.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 13,
+        check: () => {
+          const reasons = [];
+          reasons.push('Open to eligible job seekers per each recruitment notification.');
+          if (age !== null && (age < 18 || age > 45)) reasons.push('Age may vary by notified post (commonly 18–45).');
+          return { ok: true, reasons };
+        }
+      },
+      {
+        id: 14,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (state !== 'tn') { ok = false; reasons.push('For Tamil Nadu state government / TNPSC jobs.'); } else { reasons.push('Tamil Nadu resident/candidate.'); }
+          if (age !== null && (age < 18 || age > 42)) { ok = false; reasons.push('Age commonly 18–42 depending on post/category.'); }
+          else if (age !== null) { reasons.push('Age within common TNPSC range.'); }
+          if (category !== 'any') reasons.push('Category (' + category.toUpperCase() + ') relaxations as per notification.');
+          reasons.push('Register at District Employment Exchange and watch official notifications.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 15,
+        check: () => {
+          const reasons = [];
+          reasons.push('Free primary healthcare available to all residents at Health & Wellness Centres.');
+          if (state === 'tn') reasons.push('Tamil Nadu PHC/HWC network available.');
+          return { ok: true, reasons };
+        }
+      },
+      {
+        id: 16,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (gender === 'male') { ok = false; reasons.push('For pregnant women only.'); }
+          else { reasons.push('Maternal health scheme for eligible pregnant women.'); }
+          if (income !== null && income <= 500000) reasons.push('Additional incentives may apply for low-income households.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 17,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (state !== 'tn') { ok = false; reasons.push('For Tamil Nadu eligible families.'); } else { reasons.push('Tamil Nadu resident.'); }
+          if (isBpl || (income !== null && income <= 500000)) reasons.push('Low-income/BPL family indicated.');
+          else reasons.push('Check income/family criteria as per scheme guidelines.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 18,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (gender !== 'female') { ok = false; reasons.push('Primarily for women and girl children (female).'); } else { reasons.push('Female applicant/girl child.'); }
+          reasons.push('Available via local Anganwadi / Mahila Shakti Kendra.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 19,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (gender !== 'female') { ok = false; reasons.push('For pregnant/lactating women (female).'); } else { reasons.push('Female applicant.'); }
+          if (age !== null && age < 18) { ok = false; reasons.push('Generally for women aged 18+.'); }
+          else if (age !== null) { reasons.push('Age meets typical minimum (18+).'); }
+          if (isBpl || (income !== null && income <= 300000)) reasons.push('Low-income/BPL household indicated.');
+          else reasons.push('Check income criteria as per PMMVY guidelines.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 20,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (gender !== 'female') { ok = false; reasons.push('For women Self-Help Groups / women applicants.'); } else { reasons.push('Female applicant.'); }
+          if (state !== 'tn') { ok = false; reasons.push('Tamil Nadu SHG scheme.'); } else { reasons.push('Tamil Nadu resident.'); }
+          if (age !== null && age < 18) { ok = false; reasons.push('Typically for adult women (18+).'); }
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 21,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (age !== null && age < 60) { ok = false; reasons.push('Must be aged 60 or above.'); }
+          else if (age !== null) { reasons.push('Age 60+ meets minimum.'); }
+          else { ok = false; reasons.push('Enter age (60+).'); }
+          if (isBpl || (income !== null && income <= 100000)) reasons.push('BPL/low-income household indicated.');
+          else reasons.push('Requires BPL/low-income status as per state guidelines.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 22,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (age !== null && age < 60) { ok = false; reasons.push('Must be aged 60 or above.'); }
+          else if (age !== null) { reasons.push('Age 60+ eligible.'); }
+          else { ok = false; reasons.push('Enter age (60+).'); }
+          reasons.push('Check current LIC subscription window and investment capacity.');
+          return { ok, reasons };
+        }
+      },
+      {
+        id: 23,
+        check: () => {
+          const reasons = [];
+          let ok = true;
+          if (state !== 'tn') { ok = false; reasons.push('Tamil Nadu senior citizen welfare scheme.'); } else { reasons.push('Tamil Nadu resident.'); }
+          if (age !== null && age < 60) { ok = false; reasons.push('Must be aged 60 or above.'); }
+          else if (age !== null) { reasons.push('Age 60+ meets minimum.'); }
+          else { ok = false; reasons.push('Enter age (60+).'); }
+          if (isBpl) reasons.push('Low-income/ration card household indicated.');
+          return { ok, reasons };
+        }
+      }    ];
+
+      const results = rules.map(r => {
+        const scheme = SERVICES.find(s => s.id === r.id);
+        const res = r.check();
+        return { scheme, ok: res.ok, reasons: res.reasons };
+      });
+
+      results.sort((a, b) => (a.ok === b.ok ? 0 : a.ok ? -1 : 1));
+      return results;
+    }
+
+    function renderEligibility(results) {
+      const list = document.getElementById('resultsList');
+      const summary = document.getElementById('resultsSummary');
+      const eligibleCount = results.filter(r => r.ok).length;
+      summary.textContent = eligibleCount + ' of ' + results.length + ' schemes may match';
+
+      list.innerHTML = results.map(r => {
+        const levelClass = r.scheme.level === 'Central' ? 'central' : 'tn';
+        const statusClass = r.ok ? 'yes' : 'no';
+        const statusText = r.ok ? 'Likely eligible' : 'Not a match';
+        const reasons = r.reasons.map(x => escapeHtml(x)).join(' ');
+        return `
+          <div class="result-item ${r.ok ? 'eligible' : 'not-eligible'}">
+            <div class="result-top">
+              <p class="result-name">${escapeHtml(r.scheme.title)}</p>
+              <span class="status-pill ${statusClass}">${statusText}</span>
+            </div>
+            <p class="result-reason">${reasons}</p>
+            <div class="result-meta">
+              <span class="badge ${levelClass}">${r.scheme.level === 'Central' ? 'Central' : 'Tamil Nadu'}</span>
+              <span>${escapeHtml(r.scheme.agency)}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('eligibilityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const results = evaluateEligibility();
+      renderEligibility(results);
+      document.getElementById('resultsSummary').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('resetChecker').addEventListener('click', function() {
+      document.getElementById('eligibilityForm').reset();
+      document.getElementById('resultsSummary').textContent = 'Fill the form to check.';
+      document.getElementById('resultsList').innerHTML = '<div class="results-empty">No results yet. Enter your details and click <strong>Check Eligibility</strong>.</div>';
+    });
+
+    renderServices();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
