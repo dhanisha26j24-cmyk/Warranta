@@ -300,6 +300,33 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; }
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cert-card summary {
+      padding: 16px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      list-style: none;
+    }
+    .cert-card summary::-webkit-details-marker { display: none; }
+    .cert-card summary::after { content: '+'; color: var(--primary); font-size: 20px; font-weight: 700; }
+    .cert-card[open] summary::after { content: '\2212'; }
+    .cert-card summary small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+    .cert-body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    .cert-body h4 { font-size: 12px; margin: 14px 0 6px; color: var(--primary); }
+    .cert-body ul, .cert-body ol { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.6; }
+    .cert-body .card-link { display: inline-block; margin-top: 12px; font-size: 12px; }
     .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .edu-card {
       background: var(--surface);
@@ -445,6 +472,7 @@
       .nav { display: none; }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
       .category-grid, .updates, .level-grid, .checker-layout, .edu-grid { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
       .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid { grid-template-columns: 1fr; }
@@ -483,6 +511,7 @@
         <a href="#jobs">Jobs</a>
         <a href="#healthcare">Health</a>
         <a href="#senior">Seniors</a>
+        <a href="#certificates-guide">Certificates</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -604,6 +633,13 @@
           <button type="button" class="link-btn" data-senior-filter="senior">Show all senior citizen schemes &#8250;</button>
         </div>
         <div class="edu-grid" id="seniorGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="certificates-guide">
+      <div class="container">
+        <div class="section-head"><h2>Important Certificates — How to Apply</h2></div>
+        <div class="cert-grid" id="certificateGrid"></div>
       </div>
     </section>
 
@@ -899,6 +935,65 @@
       }).join('');
     }
 
+    const CERTIFICATES = [
+      {
+        title: 'Income Certificate',
+        portal: 'TN e-Sevai / e-District',
+        applyUrl: 'https://esevai.tn.gov.in/',
+        docs: ['Aadhaar card', 'Ration card / address proof', 'Income proof (salary slip, land records, or self-declaration)', 'Passport-size photo'],
+        steps: ['Visit esevai.tn.gov.in or your nearest e-Sevai centre and select Income Certificate.', 'Fill in applicant, address, family members, and annual income details.', 'Upload Aadhaar and supporting income/address proofs.', 'Submit the application and pay the prescribed fee; the VAO/Revenue Inspector verifies details.', 'Track status and download the digitally signed certificate once approved.']
+      },
+      {
+        title: 'Community Certificate',
+        portal: 'TN e-Sevai / Revenue Department',
+        applyUrl: 'https://esevai.tn.gov.in/',
+        docs: ['Aadhaar card', 'Ration card / address proof', 'School records or parent/community certificate', 'Passport-size photo'],
+        steps: ['Select Community Certificate on esevai.tn.gov.in or at an e-Sevai centre.', 'Enter applicant, community, and family details in the application form.', 'Upload Aadhaar, address proof, and supporting community records.', 'Submit for verification by the VAO/Revenue Inspector and Taluk office.', 'Download the approved certificate online or collect it at the centre.']
+      },
+      {
+        title: 'Residence / Domicile Certificate',
+        portal: 'TN e-Sevai / Revenue Department',
+        applyUrl: 'https://esevai.tn.gov.in/',
+        docs: ['Aadhaar card', 'Ration card or voter ID', 'Utility bill / house tax receipt (address proof)', 'Passport-size photo'],
+        steps: ['Choose Residence Certificate on esevai.tn.gov.in or at an e-Sevai centre.', 'Fill in the period of residence and address details.', 'Upload Aadhaar and supporting address proofs.', 'Submit for local revenue verification and pay the fee if applicable.', 'Track approval and download the digitally signed residence certificate.']
+      },
+      {
+        title: 'Nativity Certificate (Tamil Nadu)',
+        portal: 'TN e-Sevai / Revenue Department',
+        applyUrl: 'https://esevai.tn.gov.in/',
+        docs: ['Aadhaar card', 'Ration card / address proof', 'Birth certificate or school study certificate', 'Passport-size photo'],
+        steps: ['Select Nativity Certificate on esevai.tn.gov.in or at an e-Sevai centre.', 'Fill in applicant details and place/family nativity information.', 'Upload Aadhaar, address proof, and birth/school records.', 'Submit for verification by the local revenue authority.', 'Download the approved nativity certificate once verification is complete.']
+      },
+      {
+        title: 'Birth Certificate',
+        portal: 'Civil Registration System (CRS) / Local Municipality',
+        applyUrl: 'https://crsorgi.gov.in/',
+        docs: ['Hospital birth report / midwife certificate', 'Parents’ Aadhaar and address proof', 'Marriage certificate (if available)'],
+        steps: ['Register the birth within 21 days at the hospital, municipality, panchayat, or crsorgi.gov.in.', 'Fill in child, parent, date/place of birth, and address details.', 'Upload or submit the hospital birth report and parents’ ID/address proofs.', 'Pay the prescribed fee (late registration may require additional approval).', 'Verify the record and download/sign the birth certificate once issued.']
+      },
+      {
+        title: 'Marriage Registration Certificate',
+        portal: 'Civil Registration System (CRS) / Sub-Registrar',
+        applyUrl: 'https://crsorgi.gov.in/',
+        docs: ['Aadhaar and age proof of both parties', 'Address proof of both parties', 'Wedding invitation / photographs', 'ID proofs of two witnesses', 'Divorce decree (if applicable)'],
+        steps: ['Apply at crsorgi.gov.in or the local Marriage Registrar/Sub-Registrar office.', 'Enter both spouses’ details and book an appointment for registration.', 'Appear together with two witnesses on the scheduled date.', 'Submit originals and copies for document and identity verification.', 'Sign the register and collect the marriage registration certificate after approval.']
+      }
+    ];
+
+    function renderCertificates() {
+      document.getElementById('certificateGrid').innerHTML = CERTIFICATES.map((c) => `
+        <details class="cert-card">
+          <summary><span>${c.title}<small>${c.portal}</small></span></summary>
+          <div class="cert-body">
+            <h4>Required documents</h4>
+            <ul>${c.docs.map((d) => `<li>${d}</li>`).join('')}</ul>
+            <h4>How to apply (step by step)</h4>
+            <ol>${c.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+            <a class="card-link" href="${c.applyUrl}" target="_blank" rel="noopener noreferrer" data-external="true">Open Official Portal &#8599;</a>
+          </div>
+        </details>`).join('');
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -915,6 +1010,7 @@
       renderJobs();
       renderHealthcare();
       renderSenior();
+      renderCertificates();
       renderUpdates();
     }
 
