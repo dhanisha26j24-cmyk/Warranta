@@ -336,6 +336,21 @@
     .proc-card h4 { font-size: 12px; margin: 14px 0 6px; color: var(--primary); }
     .proc-card ul, .proc-card ol { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.65; }
     .proc-card .card-link { display: inline-block; margin-top: 14px; font-size: 12px; }
+    .rights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+    .rights-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+    .rights-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 4px; }
+    .rights-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+    .rights-item { padding: 10px 0; border-top: 1px solid var(--line); }
+    .rights-item:first-child { border-top: none; padding-top: 0; }
+    .rights-item strong { display: block; font-size: 13px; margin-bottom: 3px; }
+    .rights-item span { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .rights-actions { margin-top: 16px; background: var(--primary-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .rights-actions h3 { font-size: 15px; color: var(--primary); margin-bottom: 10px; }
+    .rights-channels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .rights-channel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12px; }
+    .rights-channel strong { display: block; color: var(--text); margin-bottom: 3px; }
+    .rights-channel span { color: var(--muted); }
+    .rights-channel a { display: inline-block; margin-top: 6px; color: var(--primary); font-weight: 700; font-size: 12px; }
     .benefit-panel { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
     .benefit-panel h3 { font-size: 15px; margin-bottom: 12px; color: var(--primary); }
     .benefit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -498,9 +513,10 @@
       .cert-grid { grid-template-columns: 1fr; }
       .proc-grid { grid-template-columns: 1fr; }
       .aid-layout { grid-template-columns: 1fr; }
+      .rights-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout, .rights-grid, .rights-channels { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -542,6 +558,7 @@
         <a href="#cert-procedures">Income &amp; Community</a>
         <a href="#aadhaar-pan">Aadhaar &amp; PAN</a>
         <a href="#ration">Ration Card</a>
+        <a href="#rights">Rights &amp; Duties</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -764,6 +781,22 @@
             <div class="benefit-item"><strong>Portability Across India</strong><span>One Nation One Ration Card lets you collect entitled rations at any e-PoS-enabled Fair Price Shop nationwide.</span></div>
             <div class="benefit-item"><strong>Family Identity &amp; Address Proof</strong><span>Accepted as proof of identity, address, and family composition for many government and financial services.</span></div>
             <div class="benefit-item"><strong>Gateway to Welfare Schemes</strong><span>Supports verification for BPL/low-income schemes, LPG subsidy linkage, scholarships, and state assistance programmes.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rights">
+      <div class="container">
+        <div class="section-head"><h2>Citizen Rights &amp; Responsibilities</h2></div>
+        <div class="rights-grid" id="rightsGrid"></div>
+        <div class="rights-actions">
+          <h3>How to exercise your rights &amp; raise a grievance</h3>
+          <div class="rights-channels">
+            <div class="rights-channel"><strong>Right to Information (RTI)</strong><span>Ask for public records, copies of documents, or reasons for administrative decisions; reply is due within 30 days (15 for life/liberty matters).</span><a href="https://rtionline.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">rtionline.gov.in &#8599;</a></div>
+            <div class="rights-channel"><strong>Centralised Public Grievance Redressal (CPGRAMS)</strong><span>Register complaints against Central government departments and track escalation online.</span><a href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">pgportal.gov.in &#8599;</a></div>
+            <div class="rights-channel"><strong>Tamil Nadu e-Sevai &amp; Grievance</strong><span>Apply for notified public services, track applications, and escalate delays at the state helpdesk.</span><a href="https://esevai.tn.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">esevai.tn.gov.in &#8599;</a></div>
+            <div class="rights-channel"><strong>Helplines</strong><span>Emergency 112 · Consumer 1915 · Women 181 · Childline 1098 · Cyber Crime 1930 · Kisan 14599</span></div>
           </div>
         </div>
       </div>
@@ -1278,6 +1311,46 @@
       }).join('');
     }
 
+    const CITIZEN_INFO = [
+      {
+        title: 'Fundamental Rights',
+        sub: 'Constitution of India · Articles 12–35',
+        items: [
+          ['Right to Equality (Arts. 14–18)', 'Equality before the law, no discrimination on grounds of religion, race, caste, sex, or place of birth, equal opportunity in public employment, and abolition of untouchability.'],
+          ['Right to Freedom (Arts. 19–22)', 'Freedom of speech and expression, peaceful assembly, association, movement, residence, and profession; protection of life and personal liberty (Art. 21) and safeguards against arbitrary arrest.'],
+          ['Right against Exploitation (Arts. 23–24)', 'Prohibition of human trafficking, begar and forced labour, and employment of children below 14 in hazardous factories or mines.'],
+          ['Right to Freedom of Religion (Arts. 25–28)', 'Freedom of conscience and the right to profess, practise, and propagate religion, subject to public order, morality, and health.'],
+          ['Cultural & Educational Rights (Arts. 29–30)', 'Right of minorities to preserve their language, script, and culture and to establish and administer educational institutions.'],
+          ['Right to Constitutional Remedies (Art. 32)', 'Right to move the Supreme Court or High Courts for writs such as Habeas Corpus, Mandamus, Prohibition, Certiorari, and Quo Warranto to enforce Fundamental Rights.'],
+          ['Right to Information (RTI Act, 2005)', 'Right to seek information from public authorities, inspect/obtain copies of records, and question administrative action within prescribed time limits.'],
+          ['Right to Public Services', 'Timely delivery of notified citizen services (certificates, licences, welfare benefits) with accountability and a defined appeal/escalation mechanism.']
+        ]
+      },
+      {
+        title: 'Fundamental Duties & Responsibilities',
+        sub: 'Constitution of India · Article 51A',
+        items: [
+          ['Abide by the Constitution', 'Respect its ideals and institutions, the National Flag, and the National Anthem.'],
+          ['Uphold Unity & Integrity', 'Defend the country and render national service when called upon; promote harmony and the spirit of brotherhood beyond religious, linguistic, or regional differences.'],
+          ['Renounce Harmful Practices', 'Abstain from untouchability and practices derogatory to the dignity of women; refrain from violence and seek peaceful resolution of disputes.'],
+          ['Protect Heritage & Environment', 'Value and preserve the rich heritage of our composite culture; protect and improve the natural environment including forests, lakes, rivers, and wildlife, and have compassion for living creatures.'],
+          ['Develop Scientific Temper', 'Foster humanism, the spirit of inquiry and reform, and strive towards excellence in all spheres of individual and collective activity.'],
+          ['Pay Taxes & Safeguard Public Property', 'Pay legally due taxes and avoid vandalism or misuse of public assets and landmarks.'],
+          ['Serve the Community', 'Help the destitute, disabled, and needy, and extend service to the community.'],
+          ['Duty of Parents / Guardians', 'Provide opportunities for education to children between the ages of six and fourteen years (Art. 51A(k)).']
+        ]
+      }
+    ];
+
+    function renderCitizenInfo() {
+      document.getElementById('rightsGrid').innerHTML = CITIZEN_INFO.map((r) => `
+        <article class="rights-card">
+          <h3>${r.title}</h3>
+          <div class="proc-sub">${r.sub}</div>
+          ${r.items.map(([name, desc]) => `<div class="rights-item"><strong>${name}</strong><span>${desc}</span></div>`).join('')}
+        </article>`).join('');
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -1300,6 +1373,7 @@
       renderStudentAid();
       renderIdentity();
       renderRation();
+      renderCitizenInfo();
       renderUpdates();
     }
 
