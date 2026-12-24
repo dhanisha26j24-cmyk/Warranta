@@ -351,6 +351,17 @@
     .rights-channel strong { display: block; color: var(--text); margin-bottom: 3px; }
     .rights-channel span { color: var(--muted); }
     .rights-channel a { display: inline-block; margin-top: 6px; color: var(--primary); font-weight: 700; font-size: 12px; }
+    .announce-note { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; border-radius: 12px; padding: 12px 16px; font-size: 12px; line-height: 1.6; margin-bottom: 16px; }
+    .announce-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .announce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .announce-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .announce-tag { align-self: flex-start; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); background: var(--primary-soft); padding: 4px 9px; border-radius: 999px; }
+    .announce-card h3 { font-size: 14px; line-height: 1.4; }
+    .announce-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .announce-card .card-link { margin-top: auto; font-size: 12px; }
+    .announce-sources { margin-top: 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: 12px; }
+    .announce-sources strong { color: var(--primary); }
+    .announce-sources a { color: var(--primary); font-weight: 700; margin-right: 14px; display: inline-block; margin-top: 6px; }
     .quiz-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
     .quiz-progress { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
     .quiz-bar { flex: 1; height: 8px; background: var(--primary-soft); border-radius: 999px; overflow: hidden; }
@@ -542,9 +553,10 @@
       .proc-grid { grid-template-columns: 1fr; }
       .aid-layout { grid-template-columns: 1fr; }
       .rights-grid { grid-template-columns: 1fr; }
+      .announce-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout, .rights-grid, .rights-channels, .quiz-options { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout, .rights-grid, .rights-channels, .quiz-options, .announce-grid { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -589,6 +601,7 @@
         <a href="#rights">Rights &amp; Duties</a>
         <a href="#faq">FAQ</a>
         <a href="#quiz">Awareness Quiz</a>
+        <a href="#announcements">Announcements</a>
         <a href="#updates">Updates</a>
         <a href="#help">Help</a>
       </nav>
@@ -847,6 +860,23 @@
       </div>
     </section>
 
+    <section class="section" id="announcements">
+      <div class="container">
+        <div class="section-head"><h2>Important Government Announcements</h2></div>
+        <div class="announce-note"><strong>Verify before acting:</strong> These are indicative summaries of recurring official notices and advisories. Application dates, eligibility, and amounts change — always confirm on the linked official portal or your local government office before applying or paying any fee.</div>
+        <div class="announce-filters" id="announceFilters"></div>
+        <div class="announce-grid" id="announceGrid"></div>
+        <div class="announce-sources">
+          <strong>Official information sources:</strong><br>
+          <a href="https://pib.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">Press Information Bureau (PIB) &#8599;</a>
+          <a href="https://www.mygov.in/" target="_blank" rel="noopener noreferrer" data-external="true">MyGov &#8599;</a>
+          <a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">National Portal of India &#8599;</a>
+          <a href="https://www.tn.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">Tamil Nadu Government &#8599;</a>
+          <a href="https://esevai.tn.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">TN e-Sevai &#8599;</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="updates">
       <div class="container">
         <div class="section-head"><h2>Latest Updates</h2></div>
@@ -1080,7 +1110,7 @@
       { label: 'Social', categoryId: 'social', icon: '&#129309;' }
     ];
 
-    const state = { query: '', categoryId: null, level: 'All', faqTopic: 'All' };
+    const state = { query: '', categoryId: null, level: 'All', faqTopic: 'All', announceTopic: 'All' };
     const catById = (id) => categories.find((c) => c.id === id);
     const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -1486,6 +1516,32 @@
         <div class="quiz-actions"><button type="button" class="btn" data-quiz="next">${quizState.index === QUIZ.length - 1 ? 'See Results' : 'Next Question'} &#8250;</button></div>` : ''}`;
     }
 
+    const ANNOUNCE_TOPICS = ['All', 'Deadlines', 'Advisories', 'Welfare', 'Digital Services'];
+    const ANNOUNCEMENTS = [
+      { topic: 'Deadlines', title: 'Scholarship Application Windows on NSP', text: 'Central scholarship schemes (pre/matric, AICTE Pragati & Saksham, Central Sector, INSPIRE) open for limited windows each academic year. Complete One-Time Registration early and track institute/district verification before the notified cut-off.', url: 'https://scholarships.gov.in/', source: 'scholarships.gov.in' },
+      { topic: 'Deadlines', title: 'PMFBY Crop Insurance Enrolment Cut-off', text: 'Crop insurance enrolment under Pradhan Mantri Fasal Bima Yojana is tied to sowing and state-notified deadlines. Opt in through your bank, CSC, or the PMFBY portal before the seasonal cut-off.', url: 'https://pmfby.gov.in/', source: 'pmfby.gov.in' },
+      { topic: 'Welfare', title: 'Keep PM-KISAN & Bank/Aadhaar Details Updated', text: 'Eligible landholding farmer families should verify Aadhaar seeding, land records, and bank account details on pmkisan.gov.in to avoid installment holds. Use only the official portal or a registered CSC.', url: 'https://pmkisan.gov.in/', source: 'pmkisan.gov.in' },
+      { topic: 'Welfare', title: 'Aadhaar Seeding for Ration Card & ONORC', text: 'Seed Aadhaar for all family members on your ration card at the Fair Price Shop or e-Sevai centre to ensure monthly PDS entitlements and portability under One Nation One Ration Card.', url: 'https://nfsa.gov.in/', source: 'nfsa.gov.in' },
+      { topic: 'Advisories', title: 'Beware of Fake Scheme Calls, Messages & Agents', text: 'Government schemes never require payment to private agents for application or DBT release. Never share OTPs, Aadhaar biometrics, or bank PIN with callers. Report suspicious activity to the Cyber Crime Helpline 1930 or the scheme helpline.', url: 'https://cybercrime.gov.in/', source: 'cybercrime.gov.in' },
+      { topic: 'Advisories', title: 'Certificate Verification & Field Enquiry', text: 'Income and community certificate applications filed via e-Sevai may require VAO/Revenue Inspector verification. Keep original Aadhaar, address, income, and community records ready to avoid rejection or delay.', url: 'https://esevai.tn.gov.in/', source: 'esevai.tn.gov.in' },
+      { topic: 'Digital Services', title: 'Aadhaar–PAN Linking & Digital Document Updates', text: 'Link Aadhaar with PAN on incometax.gov.in or the NSDL portal, update address/mobile on myaadhaar.uidai.gov.in, and use DigiLocker to access authentic digital copies of official documents.', url: 'https://www.incometax.gov.in/iec/foportal/', source: 'incometax.gov.in' },
+      { topic: 'Advisories', title: 'Use Official Helplines & Grievance Portals', text: 'For scheme status and complaints use official channels: Kisan Call Centre 14599, Consumer Helpline 1915 / 196, TN e-Sevai 1800-425-0333, CPGRAMS (pgportal.gov.in), and RTI (rtionline.gov.in).', url: 'https://pgportal.gov.in/', source: 'pgportal.gov.in' }
+    ];
+
+    function renderAnnouncements() {
+      const active = state.announceTopic || 'All';
+      document.getElementById('announceFilters').innerHTML = ANNOUNCE_TOPICS.map((t) =>
+        `<button type="button" class="chip${active === t ? ' active' : ''}" data-announce-topic="${t}">${t}</button>`).join('');
+      const list = active === 'All' ? ANNOUNCEMENTS : ANNOUNCEMENTS.filter((a) => a.topic === active);
+      document.getElementById('announceGrid').innerHTML = list.map((a) => `
+        <article class="announce-card">
+          <span class="announce-tag">${a.topic}</span>
+          <h3>${a.title}</h3>
+          <p>${a.text}</p>
+          <a class="card-link" href="${a.url}" target="_blank" rel="noopener noreferrer" data-external="true">Official source: ${a.source} &#8599;</a>
+        </article>`).join('');
+    }
+
     function renderUpdates() {
       document.getElementById('updateGrid').innerHTML = announcements.map((a) =>
         `<article class="update"><div class="date">${a.date}</div><strong>${a.title}</strong><p>${a.body}</p></article>`
@@ -1511,6 +1567,7 @@
       renderCitizenInfo();
       renderFaqFilters();
       renderFaqs();
+      renderAnnouncements();
       renderQuiz();
       renderUpdates();
     }
@@ -1580,6 +1637,12 @@
           }
         }
         renderQuiz();
+        return;
+      }
+      const announceBtn = e.target.closest('[data-announce-topic]');
+      if (announceBtn) {
+        state.announceTopic = announceBtn.dataset.announceTopic;
+        renderAnnouncements();
         return;
       }
       const faqBtn = e.target.closest('[data-faq-topic]');
