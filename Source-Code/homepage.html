@@ -530,6 +530,7 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#eligibility">Eligibility</a>
         <a href="#categories">Categories</a>
+        <a href="#farmer">Farmers</a>
         <a href="#schemes">Schemes</a>
         <a href="#levels">By Government</a>
         <a href="#education">Education</a>
@@ -622,6 +623,36 @@
       <div class="container">
         <div class="section-head"><h2>Central &amp; Tamil Nadu Schemes</h2></div>
         <div class="level-grid" id="levelGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="farmer">
+      <div class="container">
+        <div class="section-head">
+          <h2>Farmer Welfare Schemes</h2>
+          <button type="button" class="link-btn" data-farmer-filter="agriculture">Show all farmer schemes &#8250;</button>
+        </div>
+        <div class="aid-layout">
+          <div class="edu-grid" id="farmerGrid"></div>
+          <aside class="aid-panel">
+            <h3>Farmer support at a glance</h3>
+            <ul>
+              <li><strong>Income support</strong> — ₹6,000/year direct benefit under PM-KISAN.</li>
+              <li><strong>Crop insurance</strong> — low-premium protection against natural calamities (PMFBY).</li>
+              <li><strong>Credit &amp; irrigation</strong> — Kisan Credit Card loans and micro-irrigation subsidy (PMKSY).</li>
+              <li><strong>Inputs &amp; marketing</strong> — state input/machinery subsidy and e-NAM/ MSP selling support.</li>
+            </ul>
+            <h4>Where to apply</h4>
+            <ol>
+              <li>Register on <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">pmkisan.gov.in</a> or at your nearest CSC/bank.</li>
+              <li>Keep Aadhaar, land records (patta/adangal), and bank passbook ready.</li>
+              <li>Apply for crop insurance, KCC, and subsidies before notified deadlines.</li>
+              <li>Track DBT credits and claim status through the respective portals or Kisan Call Centre <strong>14599</strong>.</li>
+            </ol>
+            <a class="card-link" href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">PM-KISAN Portal &#8599;</a>
+            <a class="card-link" href="https://pmfby.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">PMFBY Crop Insurance &#8599;</a>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -839,7 +870,12 @@
       { title: 'AICTE Pragati Scholarship for Girl Students', agency: 'All India Council for Technical Education (AICTE) / NSP', description: 'Financial assistance of ₹50,000 per year for girl students admitted to AICTE-approved technical degree/diploma programmes.', hours: 'Online: 24x7 (as per NSP timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Admission / fee receipt from AICTE-approved institution', 'Annual family income certificate', 'Previous marksheet', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
       { title: 'AICTE Saksham Scholarship for Differently-Abled Students', agency: 'All India Council for Technical Education (AICTE) / NSP', description: 'Financial support of ₹50,000 per year for differently-abled students admitted to AICTE-approved technical programmes.', hours: 'Online: 24x7 (as per NSP timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Disability certificate (40% or more)', 'Admission / fee receipt', 'Income certificate', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: false },
       { title: 'Central Sector Scheme of Scholarships for College Students', agency: 'Department of Higher Education, Government of India / NSP', description: 'Merit-based scholarship for top Class XII students pursuing higher education, with annual maintenance allowance.', hours: 'Online: 24x7 (as per NSP timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Class XII marksheet (top 20 percentile / 75%+)', 'College admission / bonafide certificate', 'Income certificate (family income up to ₹8 lakh)', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
-      { title: 'DST INSPIRE Scholarship for Higher Education (SHE)', agency: 'Department of Science & Technology, Government of India', description: 'Scholarship of ₹80,000 per year for meritorious Class XII students pursuing natural/basic sciences at recognised institutions.', hours: 'Online: 24x7 (as per INSPIRE timeline)', location: 'Apply at online-inspire.gov.in', contact: 'Helpdesk on online-inspire.gov.in', docs: ['Aadhaar card', 'Class XII marksheet (top 1% in Boards)', 'Admission proof in natural/basic science course', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: false }
+      { title: 'DST INSPIRE Scholarship for Higher Education (SHE)', agency: 'Department of Science & Technology, Government of India', description: 'Scholarship of ₹80,000 per year for meritorious Class XII students pursuing natural/basic sciences at recognised institutions.', hours: 'Online: 24x7 (as per INSPIRE timeline)', location: 'Apply at online-inspire.gov.in', contact: 'Helpdesk on online-inspire.gov.in', docs: ['Aadhaar card', 'Class XII marksheet (top 1% in Boards)', 'Admission proof in natural/basic science course', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: false },
+      { title: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', agency: 'Ministry of Agriculture & Farmers Welfare', description: 'Crop insurance protecting farmers against natural calamities, pests, and diseases with subsidised premiums.', hours: 'Online: 24x7 (as per crop season deadlines)', location: 'Apply at pmfby.gov.in, CSC, or nearest bank branch', contact: '14599 (Kisan Call Centre)', docs: ['Aadhaar card', 'Land records / khatauni', 'Sowing certificate / crop details', 'Bank account details', 'Mobile number'], categoryId: 'agriculture', level: 'Central', popular: true },
+      { title: 'Kisan Credit Card (KCC) & Short-Term Crop Loan', agency: 'Ministry of Agriculture & Farmers Welfare / NABARD', description: 'Collateral-free short-term credit for seeds, fertilisers, pesticides, and farm operations with interest support.', hours: 'Bank: Mon–Fri, 10:00 AM–4:00 PM', location: 'Nearest bank branch / Jan Samarth portal', contact: '14599 (Kisan Call Centre)', docs: ['Aadhaar / photo ID', 'Land ownership / tenancy records', 'Crop pattern details', 'Bank passbook', 'Passport-size photo'], categoryId: 'agriculture', level: 'Central', popular: true },
+      { title: 'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)', agency: 'Ministry of Agriculture & Farmers Welfare', description: 'Irrigation development, micro-irrigation (drip/sprinkler), and water-use efficiency support for farms.', hours: 'Online: 24x7 | Office: Mon–Fri', location: 'pmksy.gov.in / District Agriculture Office', contact: '14599 (Kisan Call Centre)', docs: ['Aadhaar card', 'Land ownership records', 'Existing irrigation/well details', 'Bank passbook'], categoryId: 'agriculture', level: 'Central', popular: false },
+      { title: 'Tamil Nadu Farm Input Subsidy & Machinery Support', agency: 'Govt. of Tamil Nadu – Agriculture & Farmers Welfare Dept.', description: 'State subsidy on seeds, fertilisers, micro-nutrients, farm machinery, and custom hiring services for Tamil Nadu farmers.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / Agriculture Extension Office / CSC', contact: '1800-425-0333 / 044-2859-2424', docs: ['Aadhaar card', 'Land records (patta / adangal)', 'Ration card / address proof', 'Purchase bills / quotation (for machinery)', 'Bank passbook'], categoryId: 'agriculture', level: 'Tamil Nadu', popular: true },
+      { title: 'e-NAM (National Agriculture Market) & MSP Procurement', agency: 'SFAC / Ministry of Agriculture & Farmers Welfare', description: 'Online mandi trading platform for transparent crop sales and access to Minimum Support Price (MSP) procurement.', hours: 'Online: 24x7 | Mandi: as per local schedule', location: 'enam.gov.in / nearest e-NAM-linked mandi', contact: '1800-115-555 (e-NAM Helpline)', docs: ['Aadhaar card', 'Land / farmer registration details', 'Bank account details', 'Crop and quality/lot details'], categoryId: 'agriculture', level: 'Central', popular: false }
     ];
 
     const APPLICATION_STEPS = {
@@ -885,7 +921,12 @@
       'AICTE Pragati Scholarship for Girl Students': ['Visit scholarships.gov.in and complete One-Time Registration (OTR) if not already done.', 'Select AICTE Pragati Scholarship and fill in student, institution, and course details.', 'Upload Aadhaar, admission/fee proof, income certificate, marksheet, and bank passbook.', 'Submit before the deadline and have the institution verify your admission.', 'Track institute/district verification and DBT disbursement on the NSP portal.'],
       'AICTE Saksham Scholarship for Differently-Abled Students': ['Register or log in on scholarships.gov.in and select AICTE Saksham Scholarship.', 'Enter student, disability, institution, and course details.', 'Upload Aadhaar, disability certificate, admission proof, income proof, and bank passbook.', 'Submit and complete verification by the AICTE-approved institution.', 'Track approval and scholarship credit via DBT on the NSP portal.'],
       'Central Sector Scheme of Scholarships for College Students': ['Complete OTR on scholarships.gov.in and select the Central Sector Scheme of Scholarships.', 'Enter Class XII marks, college admission, category, and family income details.', 'Upload Class XII marksheet, bonafide certificate, income certificate, Aadhaar, and bank passbook.', 'Submit for institute and state/national verification before the deadline.', 'Track selection and annual maintenance allowance disbursement on NSP.'],
-      'DST INSPIRE Scholarship for Higher Education (SHE)': ['Visit online-inspire.gov.in during the application window and register.', 'Fill in Class XII board marks, chosen natural/basic science course, and institution details.', 'Upload Class XII marksheet, admission proof, Aadhaar, and bank passbook.', 'Submit the application and keep the acknowledgement for status tracking.', 'After DST verification, receive the annual scholarship directly into your bank account.']
+      'DST INSPIRE Scholarship for Higher Education (SHE)': ['Visit online-inspire.gov.in during the application window and register.', 'Fill in Class XII board marks, chosen natural/basic science course, and institution details.', 'Upload Class XII marksheet, admission proof, Aadhaar, and bank passbook.', 'Submit the application and keep the acknowledgement for status tracking.', 'After DST verification, receive the annual scholarship directly into your bank account.'],
+      'Pradhan Mantri Fasal Bima Yojana (PMFBY)': ['Check the notified crop, season, and enrolment deadline at pmfby.gov.in or your bank/CSC.', 'Register with Aadhaar, land records, sowing details, and bank account at the bank branch, CSC, or online.', 'Pay the subsidised farmer premium (2% for Kharif, 1.5% for Rabi, 5% for commercial/horticultural crops).', 'Receive the policy document and verify crop/plot details in the insurance database.', 'In case of a covered loss, report it to the patwari/insurer within 72 hours and track the claim settlement.'],
+      'Kisan Credit Card (KCC) & Short-Term Crop Loan': ['Visit your bank branch or apply through the Jan Samarth portal with Aadhaar and land documents.', 'Fill the KCC/crop loan form with crop pattern, landholding, and credit requirement details.', 'Submit land records, ID/address proof, crop details, and bank passbook.', 'Complete bank verification and credit appraisal; enjoy interest subvention on timely repayment.', 'Receive the KCC card/sanction letter and draw crop-input credit as needed.'],
+      'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)': ['Visit pmksy.gov.in or your District Agriculture Office to check eligible irrigation components.', 'Apply online or at the office with Aadhaar, land records, and existing irrigation details.', 'Attach technical estimates/quotations for drip, sprinkler, or other approved irrigation works.', 'Submit for departmental verification and sanction of subsidy.', 'Install the approved system, get it inspected, and claim the subsidy via DBT.'],
+      'Tamil Nadu Farm Input Subsidy & Machinery Support': ['Visit your Agriculture Extension Office, e-Sevai centre, or CSC and select the input/machinery subsidy scheme.', 'Fill the application with landholding (patta/adangal), crop, and input or machinery details.', 'Attach Aadhaar, address proof, land records, and purchase bills/quotations.', 'Submit for verification by the Agriculture Department officer.', 'After approval, receive the subsidy directly into your Aadhaar-seeded bank account.'],
+      'e-NAM (National Agriculture Market) & MSP Procurement': ['Register as a farmer on enam.gov.in or at your nearest e-NAM-linked mandi.', 'Complete Aadhaar/KYC and add bank account details for online payment.', 'List your produce/lot with crop, quantity, and grade details for e-auction.', 'Participate in the e-auction or sell at MSP when a procurement centre is notified.', 'Complete weighment and quality verification, then receive payment directly into your bank account.']
     };
 
     const OFFICIAL_LINKS = {
@@ -931,7 +972,12 @@
       'AICTE Pragati Scholarship for Girl Students': 'https://scholarships.gov.in/',
       'AICTE Saksham Scholarship for Differently-Abled Students': 'https://scholarships.gov.in/',
       'Central Sector Scheme of Scholarships for College Students': 'https://scholarships.gov.in/',
-      'DST INSPIRE Scholarship for Higher Education (SHE)': 'https://online-inspire.gov.in/'
+      'DST INSPIRE Scholarship for Higher Education (SHE)': 'https://online-inspire.gov.in/',
+      'Pradhan Mantri Fasal Bima Yojana (PMFBY)': 'https://pmfby.gov.in/',
+      'Kisan Credit Card (KCC) & Short-Term Crop Loan': 'https://www.nabard.org/',
+      'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)': 'https://pmksy.gov.in/',
+      'Tamil Nadu Farm Input Subsidy & Machinery Support': 'https://esevai.tn.gov.in/',
+      'e-NAM (National Agriculture Market) & MSP Procurement': 'https://enam.gov.in/'
     };
 
     const applyLink = (s) => {
@@ -1191,6 +1237,20 @@
       }).join('');
     }
 
+    function renderFarmer() {
+      const list = services.filter((s) => s.categoryId === 'agriculture');
+      document.getElementById('farmerGrid').innerHTML = list.map((s) => {
+        const title = s.title.toLowerCase();
+        const tag = title.includes('bima') ? 'Crop Insurance'
+          : title.includes('credit') ? 'Farm Credit'
+          : title.includes('sinchayee') ? 'Irrigation'
+          : title.includes('e-nam') ? 'Marketing / MSP'
+          : title.includes('subsidy') ? 'Input & Machinery' : 'Income Support';
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+      }).join('');
+    }
+
     function renderStudentAid() {
       const titles = new Set(['Pre-Matric Scholarship for SC/ST Students', 'Maulana Azad National Scholarship']);
       const list = services.filter((s) => s.categoryId === 'education' || titles.has(s.title));
@@ -1234,6 +1294,7 @@
       renderJobs();
       renderHealthcare();
       renderSenior();
+      renderFarmer();
       renderCertificates();
       renderCertProcedures();
       renderStudentAid();
@@ -1279,9 +1340,9 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('a[data-external]')) return;
-      const sectionFilter = e.target.closest('[data-edu-filter], [data-aid-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter], [data-ration-filter]');
+      const sectionFilter = e.target.closest('[data-edu-filter], [data-aid-filter], [data-farmer-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter], [data-ration-filter]');
       if (sectionFilter) {
-        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.aidFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter || sectionFilter.dataset.rationFilter;
+        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.aidFilter || sectionFilter.dataset.farmerFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter || sectionFilter.dataset.rationFilter;
         state.level = 'All';
         state.query = '';
         document.getElementById('search').value = '';
@@ -1353,7 +1414,12 @@
       'AICTE Pragati Scholarship for Girl Students': (p) => p.gender === 'female' && p.isStudent && (p.income === null || p.income <= 800000),
       'AICTE Saksham Scholarship for Differently-Abled Students': (p) => p.isStudent && (p.income === null || p.income <= 800000),
       'Central Sector Scheme of Scholarships for College Students': (p) => p.isStudent && (p.income === null || p.income <= 800000),
-      'DST INSPIRE Scholarship for Higher Education (SHE)': (p) => p.isStudent
+      'DST INSPIRE Scholarship for Higher Education (SHE)': (p) => p.isStudent,
+      'Pradhan Mantri Fasal Bima Yojana (PMFBY)': (p) => p.occupation === 'farmer' || p.ownsLand,
+      'Kisan Credit Card (KCC) & Short-Term Crop Loan': (p) => p.occupation === 'farmer' || p.ownsLand,
+      'Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)': (p) => p.occupation === 'farmer' || p.ownsLand,
+      'Tamil Nadu Farm Input Subsidy & Machinery Support': (p) => p.state === 'Tamil Nadu' && (p.occupation === 'farmer' || p.ownsLand),
+      'e-NAM (National Agriculture Market) & MSP Procurement': (p) => p.occupation === 'farmer' || p.ownsLand
     };
 
     function readProfile() {
