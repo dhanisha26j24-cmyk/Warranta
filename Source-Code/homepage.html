@@ -246,6 +246,60 @@
     .level-item:hover strong { color: var(--primary); }
     .level-item strong { display: block; font-size: 13px; }
     .level-item small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .checker-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 { margin: 0 0 14px; font-size: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      outline: 0;
+    }
+    .field input:focus, .field select:focus { border-color: var(--primary); }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 10px; cursor: pointer; }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+    .checker-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+    .btn-secondary:hover { background: var(--primary-soft); color: var(--primary); }
+    .results-summary { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+    .results-empty { padding: 24px; text-align: center; font-size: 13px; color: var(--muted); background: var(--bg); border-radius: 12px; }
+    .result-list { display: grid; gap: 10px; max-height: 440px; overflow-y: auto; }
+    .result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+    .result-item strong { display: block; font-size: 13px; }
+    .result-item small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .result-item button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .service-list { display: grid; gap: 12px; }
     .card {
       background: var(--surface);
@@ -361,10 +415,10 @@
     @media (max-width: 760px) {
       .nav { display: none; }
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
-      .category-grid, .updates, .level-grid { grid-template-columns: repeat(2, 1fr); }
+      .category-grid, .updates, .level-grid, .checker-layout { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -392,6 +446,7 @@
         </span>
       </a>
       <nav class="nav" aria-label="Main navigation">
+        <a href="#eligibility">Eligibility</a>
         <a href="#categories">Categories</a>
         <a href="#schemes">Schemes</a>
         <a href="#levels">By Government</a>
@@ -412,6 +467,39 @@
           <button class="btn" id="searchBtn" type="button">Search</button>
         </div>
         <div class="chips" id="levelChips" role="group" aria-label="Filter by government level"></div>
+      </div>
+    </section>
+
+    <section class="section" id="eligibility">
+      <div class="container">
+        <div class="section-head"><h2>Check Your Eligibility</h2></div>
+        <div class="checker-layout">
+          <div class="panel">
+            <h3>Your details</h3>
+            <div class="form-grid">
+              <div class="field"><label for="elAge">Age</label><input id="elAge" type="number" min="0" max="120" placeholder="e.g. 28" /></div>
+              <div class="field"><label for="elGender">Gender</label><select id="elGender"><option value="any">Select</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+              <div class="field"><label for="elState">State</label><select id="elState"><option value="Tamil Nadu">Tamil Nadu</option><option value="Other">Other State</option></select></div>
+              <div class="field"><label for="elIncome">Annual family income (₹)</label><input id="elIncome" type="number" min="0" step="1000" placeholder="e.g. 180000" /></div>
+              <div class="field"><label for="elOccupation">Occupation</label><select id="elOccupation"><option value="any">Select</option><option value="farmer">Farmer</option><option value="student">Student</option><option value="business">Business / Self-employed</option><option value="salaried">Salaried</option><option value="homemaker">Homemaker</option><option value="other">Other</option></select></div>
+              <div class="field"><label for="elCategory">Category</label><select id="elCategory"><option value="General">General</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="Minority">Minority</option></select></div>
+            </div>
+            <label class="check-row"><input id="elStudent" type="checkbox" />Currently a student</label>
+            <label class="check-row"><input id="elGovtSchool" type="checkbox" />Studied in a Tamil Nadu government school (Class 6–12)</label>
+            <label class="check-row"><input id="elBpl" type="checkbox" />Holds ration card / BPL or low-income household</label>
+            <label class="check-row"><input id="elOwnsLand" type="checkbox" />Owns cultivable land (farmer family)</label>
+            <label class="check-row"><input id="elWomanHead" type="checkbox" />Woman head of household</label>
+            <div class="checker-actions">
+              <button class="btn" id="checkEligibility" type="button">Check Eligibility</button>
+              <button class="btn btn-secondary" id="resetEligibility" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Schemes you may qualify for</h3>
+            <div class="results-summary" id="eligibilitySummary">Fill in your details and click Check Eligibility.</div>
+            <div class="result-list" id="eligibilityResults"><div class="results-empty">Your matching schemes will appear here.</div></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -660,8 +748,73 @@
         document.getElementById('schemes').scrollIntoView({ behavior: 'smooth' });
         return;
       }
-      const card = e.target.closest('.card[data-title], .level-item[data-title]');
+      const card = e.target.closest('.card[data-title], .level-item[data-title], .result-item button[data-title]');
       if (card) openDetail(card.dataset.title);
+    });
+
+    const ELIGIBILITY_RULES = {
+      'PM-KISAN Samman Nidhi': (p) => p.occupation === 'farmer' || p.ownsLand,
+      'Ayushman Bharat (PM-JAY)': (p) => p.isBpl || (p.income !== null && p.income <= 250000),
+      'Pradhan Mantri Awas Yojana (PMAY)': (p) => p.isBpl || (p.income !== null && p.income <= 300000),
+      'Pradhan Mantri Ujjwala Yojana (PMUY)': (p) => p.gender === 'female' && (p.isBpl || (p.income !== null && p.income <= 250000)),
+      'Kalaignar Magalir Urimai Thittam': (p) => p.gender === 'female' && p.state === 'Tamil Nadu' && (p.isBpl || p.womanHead || (p.income !== null && p.income <= 250000)),
+      'Makkalai Thedi Maruthuvam': (p) => p.state === 'Tamil Nadu',
+      'Pudhumai Penn Scheme': (p) => p.gender === 'female' && p.state === 'Tamil Nadu' && p.isStudent && p.isGovtSchool,
+      "Chief Minister's Breakfast Scheme": (p) => p.state === 'Tamil Nadu' && p.age !== null && p.age >= 5 && p.age <= 11,
+      'Naan Mudhalvan Scheme': (p) => p.isStudent && (p.age === null || p.age <= 28),
+      'Indira Gandhi National Old Age Pension Scheme': (p) => p.age !== null && p.age >= 60 && (p.isBpl || (p.income !== null && p.income <= 100000)),
+      'Tamil Nadu Old Age Pension': (p) => p.state === 'Tamil Nadu' && p.age !== null && p.age >= 60 && (p.isBpl || (p.income !== null && p.income <= 100000)),
+      'DigiLocker': () => true,
+      'TN e-Sevai / e-District Services': (p) => p.state === 'Tamil Nadu',
+      'Pradhan Mantri MUDRA Yojana (PMMY)': (p) => p.occupation === 'business' || (p.age !== null && p.age >= 18),
+      'Kalaignar Kaivinai Thittam': (p) => p.gender === 'female' && p.state === 'Tamil Nadu',
+      'Pre-Matric Scholarship for SC/ST Students': (p) => p.isStudent && (p.category === 'SC' || p.category === 'ST') && (p.age === null || (p.age >= 13 && p.age <= 16)),
+      'Maulana Azad National Scholarship': (p) => p.gender === 'female' && p.isStudent && p.category === 'Minority'
+    };
+
+    function readProfile() {
+      const num = (id) => {
+        const v = document.getElementById(id).value.trim();
+        return v === '' ? null : Number(v);
+      };
+      return {
+        age: num('elAge'),
+        gender: document.getElementById('elGender').value,
+        state: document.getElementById('elState').value,
+        income: num('elIncome'),
+        occupation: document.getElementById('elOccupation').value,
+        category: document.getElementById('elCategory').value,
+        isStudent: document.getElementById('elStudent').checked,
+        isGovtSchool: document.getElementById('elGovtSchool').checked,
+        isBpl: document.getElementById('elBpl').checked,
+        ownsLand: document.getElementById('elOwnsLand').checked,
+        womanHead: document.getElementById('elWomanHead').checked
+      };
+    }
+
+    function evaluateEligibility() {
+      const profile = readProfile();
+      const matched = services.filter((s) => {
+        const rule = ELIGIBILITY_RULES[s.title];
+        return rule ? rule(profile) : false;
+      });
+      document.getElementById('eligibilitySummary').textContent = matched.length
+        ? matched.length + ' scheme' + (matched.length === 1 ? '' : 's') + ' match your profile (indicative only).'
+        : 'No schemes matched. Try updating your details.';
+      document.getElementById('eligibilityResults').innerHTML = matched.length
+        ? matched.map((s) => `<div class="result-item"><span><strong>${s.title}</strong><small>${s.agency}</small></span><button type="button" data-title="${escapeAttr(s.title)}">Details &#8250;</button></div>`).join('')
+        : '<div class="results-empty">No matching schemes yet. Review official eligibility criteria before applying.</div>';
+    }
+
+    document.getElementById('checkEligibility').addEventListener('click', evaluateEligibility);
+
+    document.getElementById('resetEligibility').addEventListener('click', () => {
+      document.querySelectorAll('#eligibility input, #eligibility select').forEach((el) => {
+        if (el.type === 'checkbox') el.checked = false;
+        else el.value = el.tagName === 'SELECT' ? el.options[0].value : '';
+      });
+      document.getElementById('eligibilitySummary').textContent = 'Fill in your details and click Check Eligibility.';
+      document.getElementById('eligibilityResults').innerHTML = '<div class="results-empty">Your matching schemes will appear here.</div>';
     });
 
     document.getElementById('search').addEventListener('input', (e) => {
