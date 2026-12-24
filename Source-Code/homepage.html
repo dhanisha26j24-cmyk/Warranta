@@ -342,6 +342,14 @@
     .benefit-item { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--primary-soft); }
     .benefit-item strong { font-size: 13px; }
     .benefit-item span { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .aid-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+    .aid-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+    .aid-panel h3 { font-size: 15px; color: var(--primary); margin-bottom: 10px; }
+    .aid-panel h4 { font-size: 13px; margin: 14px 0 6px; color: var(--primary); }
+    .aid-panel ul, .aid-panel ol { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.6; }
+    .aid-panel li + li { margin-top: 6px; }
+    .aid-panel .card-link { display: block; margin-top: 10px; font-size: 12px; }
+    .aid-panel a[data-external] { color: var(--primary); }
     .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .edu-card {
       background: var(--surface);
@@ -489,9 +497,10 @@
       .category-grid, .updates, .level-grid, .checker-layout, .edu-grid { grid-template-columns: repeat(2, 1fr); }
       .cert-grid { grid-template-columns: 1fr; }
       .proc-grid { grid-template-columns: 1fr; }
+      .aid-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
-      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid { grid-template-columns: 1fr; }
+      .category-grid, .updates, .level-grid, .checker-layout, .form-grid, .edu-grid, .benefit-grid, .proc-grid, .aid-layout { grid-template-columns: 1fr; }
       .search-box { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
@@ -524,6 +533,7 @@
         <a href="#schemes">Schemes</a>
         <a href="#levels">By Government</a>
         <a href="#education">Education</a>
+        <a href="#student-aid">Student Aid</a>
         <a href="#jobs">Jobs</a>
         <a href="#healthcare">Health</a>
         <a href="#senior">Seniors</a>
@@ -622,6 +632,36 @@
           <button type="button" class="link-btn" data-edu-filter="education">Show all education schemes &#8250;</button>
         </div>
         <div class="edu-grid" id="educationGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="student-aid">
+      <div class="container">
+        <div class="section-head">
+          <h2>Student Financial Assistance Schemes</h2>
+          <button type="button" class="link-btn" data-aid-filter="education">Show all education schemes &#8250;</button>
+        </div>
+        <div class="aid-layout">
+          <div class="edu-grid" id="studentAidGrid"></div>
+          <aside class="aid-panel">
+            <h3>What financial help is available?</h3>
+            <ul>
+              <li><strong>Scholarships</strong> — tuition, maintenance allowance, and book grants via NSP and state portals.</li>
+              <li><strong>Education loans</strong> — collateral-free loans and interest support through PM Vidyalaxmi.</li>
+              <li><strong>Merit awards</strong> — rewards for top Class XII performers and science students (CSSS, INSPIRE SHE).</li>
+              <li><strong>Need &amp; category based aid</strong> — support for SC/ST/OBC/minority, girl students, and differently-abled students.</li>
+            </ul>
+            <h4>How to apply (common steps)</h4>
+            <ol>
+              <li>Complete One-Time Registration (OTR) on <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">scholarships.gov.in</a>.</li>
+              <li>Keep Aadhaar, income/community certificate, marksheet, admission proof, and bank passbook ready.</li>
+              <li>Select your scheme, upload documents, and submit before the deadline.</li>
+              <li>Track institute/district verification and DBT payment status online.</li>
+            </ol>
+            <a class="card-link" href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" data-external="true">National Scholarship Portal &#8599;</a>
+            <a class="card-link" href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener noreferrer" data-external="true">PM Vidyalaxmi Portal &#8599;</a>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -795,7 +835,11 @@
       { title: 'Ration Card — New Application & Member Inclusion', agency: 'Govt. of Tamil Nadu – Food & Civil Supplies Dept.', description: 'Apply for a new ration card or add/remove family members, with Aadhaar seeding for PDS entitlements.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / Taluk Supply Office, Tamil Nadu', contact: '1800-425-0333 / 196 (Food & Civil Supplies)', docs: ['Aadhaar cards of all family members', 'Address proof (voter ID / utility bill / rent agreement)', 'Passport-size photo of head of family', 'Existing ration card (for inclusion/exclusion)', 'Income / BPL certificate (if applicable)'], categoryId: 'ration', level: 'Tamil Nadu', popular: true },
       { title: 'Ration Card Correction, Replacement & Transfer', agency: 'Govt. of Tamil Nadu – Food & Civil Supplies Dept.', description: 'Correct name, address, or photograph, replace a lost/damaged card, or transfer a ration card to a new address.', hours: 'Office: Mon–Fri, 10:00 AM–5:45 PM', location: 'e-Sevai centre / Taluk Supply Office, Tamil Nadu', contact: '1800-425-0333 / 196', docs: ['Existing ration card (or loss acknowledgment)', 'Aadhaar card', 'New address proof (for transfer)', 'Passport-size photo'], categoryId: 'ration', level: 'Tamil Nadu', popular: false },
       { title: 'Public Distribution System (PDS) & NFSA Subsidised Rations', agency: 'Ministry of Consumer Affairs, Food & Public Distribution', description: 'Monthly subsidised rice, wheat, and essential commodities for eligible households through Fair Price Shops under NFSA.', hours: 'Fair Price Shop: Mon–Sat, as per local schedule', location: 'Nearest Fair Price Shop / DFSO office', contact: '196 (National Consumer Helpline)', docs: ['Ration card', 'Aadhaar card', 'Aadhaar-linked bank passbook (for direct benefit transfer)'], categoryId: 'ration', level: 'Central', popular: true },
-      { title: 'One Nation One Ration Card (ONORC) Portability', agency: 'Ministry of Consumer Affairs, Food & Public Distribution', description: 'Draw subsidised rations from any Fair Price Shop across India using your existing ration card and Aadhaar authentication.', hours: 'Fair Price Shop: Mon–Sat, as per local schedule', location: 'Any e-PoS-enabled Fair Price Shop in India', contact: '196 / 1800-270-0655', docs: ['Ration card', 'Aadhaar number for e-KYC / biometric authentication', 'Mobile number for OTP (if used)'], categoryId: 'ration', level: 'Central', popular: true }
+      { title: 'One Nation One Ration Card (ONORC) Portability', agency: 'Ministry of Consumer Affairs, Food & Public Distribution', description: 'Draw subsidised rations from any Fair Price Shop across India using your existing ration card and Aadhaar authentication.', hours: 'Fair Price Shop: Mon–Sat, as per local schedule', location: 'Any e-PoS-enabled Fair Price Shop in India', contact: '196 / 1800-270-0655', docs: ['Ration card', 'Aadhaar number for e-KYC / biometric authentication', 'Mobile number for OTP (if used)'], categoryId: 'ration', level: 'Central', popular: true },
+      { title: 'AICTE Pragati Scholarship for Girl Students', agency: 'All India Council for Technical Education (AICTE) / NSP', description: 'Financial assistance of ₹50,000 per year for girl students admitted to AICTE-approved technical degree/diploma programmes.', hours: 'Online: 24x7 (as per NSP timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Admission / fee receipt from AICTE-approved institution', 'Annual family income certificate', 'Previous marksheet', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
+      { title: 'AICTE Saksham Scholarship for Differently-Abled Students', agency: 'All India Council for Technical Education (AICTE) / NSP', description: 'Financial support of ₹50,000 per year for differently-abled students admitted to AICTE-approved technical programmes.', hours: 'Online: 24x7 (as per NSP timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Disability certificate (40% or more)', 'Admission / fee receipt', 'Income certificate', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: false },
+      { title: 'Central Sector Scheme of Scholarships for College Students', agency: 'Department of Higher Education, Government of India / NSP', description: 'Merit-based scholarship for top Class XII students pursuing higher education, with annual maintenance allowance.', hours: 'Online: 24x7 (as per NSP timelines)', location: 'Apply at scholarships.gov.in', contact: '0120-6619540 (NSP Helpdesk)', docs: ['Aadhaar card', 'Class XII marksheet (top 20 percentile / 75%+)', 'College admission / bonafide certificate', 'Income certificate (family income up to ₹8 lakh)', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: true },
+      { title: 'DST INSPIRE Scholarship for Higher Education (SHE)', agency: 'Department of Science & Technology, Government of India', description: 'Scholarship of ₹80,000 per year for meritorious Class XII students pursuing natural/basic sciences at recognised institutions.', hours: 'Online: 24x7 (as per INSPIRE timeline)', location: 'Apply at online-inspire.gov.in', contact: 'Helpdesk on online-inspire.gov.in', docs: ['Aadhaar card', 'Class XII marksheet (top 1% in Boards)', 'Admission proof in natural/basic science course', 'Bank passbook'], categoryId: 'education', level: 'Central', popular: false }
     ];
 
     const APPLICATION_STEPS = {
@@ -837,7 +881,11 @@
       'Ration Card — New Application & Member Inclusion': ['Visit your nearest e-Sevai centre or Taluk Supply Office with family documents.', 'Fill the new ration card / member inclusion-exclusion application form.', 'Attach Aadhaar of all members, address proof, photo, and existing card if applicable.', 'Submit to the Food & Civil Supplies office for verification and Aadhaar seeding.', 'Track approval and collect the updated ration card or download the digital copy.'],
       'Ration Card Correction, Replacement & Transfer': ['Visit an e-Sevai centre or Taluk Supply Office and select the correction/replacement/transfer service.', 'Fill the application specifying the fields to correct or the new address.', 'Attach the existing ration card, Aadhaar, address proof, and photo (plus FIR/loss ack. if lost).', 'Submit for official verification by the supply inspector.', 'Collect the corrected/replaced/transferred ration card after approval.'],
       'Public Distribution System (PDS) & NFSA Subsidised Rations': ['Check that your family is listed under NFSA/state PDS and your ration card is Aadhaar-seeded.', 'Verify entitlements (rice, wheat, kerosene, etc.) at your Fair Price Shop or portals.', 'Visit your allotted Fair Price Shop with your ration card and Aadhaar.', 'Complete biometric/OTP authentication at the e-PoS device.', 'Collect your monthly subsidised commodities and verify the transaction receipt.'],
-      'One Nation One Ration Card (ONORC) Portability': ['Confirm your ration card and Aadhaar are seeded and your state is ONORC-enabled.', 'Travel to any e-PoS-enabled Fair Price Shop in India.', 'Present your ration card and authenticate with Aadhaar biometric or OTP.', 'Collect your entitled subsidised rations from that shop.', 'Check your transaction and remaining entitlement via the PDS portal/helpline.']
+      'One Nation One Ration Card (ONORC) Portability': ['Confirm your ration card and Aadhaar are seeded and your state is ONORC-enabled.', 'Travel to any e-PoS-enabled Fair Price Shop in India.', 'Present your ration card and authenticate with Aadhaar biometric or OTP.', 'Collect your entitled subsidised rations from that shop.', 'Check your transaction and remaining entitlement via the PDS portal/helpline.'],
+      'AICTE Pragati Scholarship for Girl Students': ['Visit scholarships.gov.in and complete One-Time Registration (OTR) if not already done.', 'Select AICTE Pragati Scholarship and fill in student, institution, and course details.', 'Upload Aadhaar, admission/fee proof, income certificate, marksheet, and bank passbook.', 'Submit before the deadline and have the institution verify your admission.', 'Track institute/district verification and DBT disbursement on the NSP portal.'],
+      'AICTE Saksham Scholarship for Differently-Abled Students': ['Register or log in on scholarships.gov.in and select AICTE Saksham Scholarship.', 'Enter student, disability, institution, and course details.', 'Upload Aadhaar, disability certificate, admission proof, income proof, and bank passbook.', 'Submit and complete verification by the AICTE-approved institution.', 'Track approval and scholarship credit via DBT on the NSP portal.'],
+      'Central Sector Scheme of Scholarships for College Students': ['Complete OTR on scholarships.gov.in and select the Central Sector Scheme of Scholarships.', 'Enter Class XII marks, college admission, category, and family income details.', 'Upload Class XII marksheet, bonafide certificate, income certificate, Aadhaar, and bank passbook.', 'Submit for institute and state/national verification before the deadline.', 'Track selection and annual maintenance allowance disbursement on NSP.'],
+      'DST INSPIRE Scholarship for Higher Education (SHE)': ['Visit online-inspire.gov.in during the application window and register.', 'Fill in Class XII board marks, chosen natural/basic science course, and institution details.', 'Upload Class XII marksheet, admission proof, Aadhaar, and bank passbook.', 'Submit the application and keep the acknowledgement for status tracking.', 'After DST verification, receive the annual scholarship directly into your bank account.']
     };
 
     const OFFICIAL_LINKS = {
@@ -879,7 +927,11 @@
       'Ration Card — New Application & Member Inclusion': 'https://esevai.tn.gov.in/',
       'Ration Card Correction, Replacement & Transfer': 'https://esevai.tn.gov.in/',
       'Public Distribution System (PDS) & NFSA Subsidised Rations': 'https://nfsa.gov.in/',
-      'One Nation One Ration Card (ONORC) Portability': 'https://nfsa.gov.in/'
+      'One Nation One Ration Card (ONORC) Portability': 'https://nfsa.gov.in/',
+      'AICTE Pragati Scholarship for Girl Students': 'https://scholarships.gov.in/',
+      'AICTE Saksham Scholarship for Differently-Abled Students': 'https://scholarships.gov.in/',
+      'Central Sector Scheme of Scholarships for College Students': 'https://scholarships.gov.in/',
+      'DST INSPIRE Scholarship for Higher Education (SHE)': 'https://online-inspire.gov.in/'
     };
 
     const applyLink = (s) => {
@@ -1139,6 +1191,21 @@
       }).join('');
     }
 
+    function renderStudentAid() {
+      const titles = new Set(['Pre-Matric Scholarship for SC/ST Students', 'Maulana Azad National Scholarship']);
+      const list = services.filter((s) => s.categoryId === 'education' || titles.has(s.title));
+      document.getElementById('studentAidGrid').innerHTML = list.map((s) => {
+        const title = s.title.toLowerCase();
+        const tag = title.includes('loan') ? 'Education Loan'
+          : title.includes('inspire') ? 'Science Merit'
+          : title.includes('pragati') ? 'Girl Student Aid'
+          : title.includes('saksham') ? 'Accessibility Aid'
+          : title.includes('central sector') ? 'Merit Scholarship' : 'Scholarship';
+        const badge = s.level === 'Central' ? '<span class="badge central">Central</span>' : '<span class="badge tn">TN</span>';
+        return `<button type="button" class="edu-card" data-title="${escapeAttr(s.title)}"><span class="edu-top"><span class="tag">${tag}</span>${badge}</span><strong>${s.title}</strong><small>${s.agency}</small><small>${s.description}</small>${applyLink(s)}</button>`;
+      }).join('');
+    }
+
     function renderRation() {
       const list = services.filter((s) => s.categoryId === 'ration');
       document.getElementById('rationGrid').innerHTML = list.map((s) => {
@@ -1169,6 +1236,7 @@
       renderSenior();
       renderCertificates();
       renderCertProcedures();
+      renderStudentAid();
       renderIdentity();
       renderRation();
       renderUpdates();
@@ -1211,9 +1279,9 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('a[data-external]')) return;
-      const sectionFilter = e.target.closest('[data-edu-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter], [data-ration-filter]');
+      const sectionFilter = e.target.closest('[data-edu-filter], [data-aid-filter], [data-jobs-filter], [data-health-filter], [data-senior-filter], [data-id-filter], [data-ration-filter]');
       if (sectionFilter) {
-        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter || sectionFilter.dataset.rationFilter;
+        state.categoryId = sectionFilter.dataset.eduFilter || sectionFilter.dataset.aidFilter || sectionFilter.dataset.jobsFilter || sectionFilter.dataset.healthFilter || sectionFilter.dataset.seniorFilter || sectionFilter.dataset.idFilter || sectionFilter.dataset.rationFilter;
         state.level = 'All';
         state.query = '';
         document.getElementById('search').value = '';
@@ -1281,7 +1349,11 @@
       'Ration Card — New Application & Member Inclusion': (p) => p.isBpl || p.income === null || p.income <= 500000,
       'Ration Card Correction, Replacement & Transfer': () => true,
       'Public Distribution System (PDS) & NFSA Subsidised Rations': (p) => p.isBpl || p.income === null || p.income <= 500000,
-      'One Nation One Ration Card (ONORC) Portability': (p) => p.isBpl || p.income === null || p.income <= 500000
+      'One Nation One Ration Card (ONORC) Portability': (p) => p.isBpl || p.income === null || p.income <= 500000,
+      'AICTE Pragati Scholarship for Girl Students': (p) => p.gender === 'female' && p.isStudent && (p.income === null || p.income <= 800000),
+      'AICTE Saksham Scholarship for Differently-Abled Students': (p) => p.isStudent && (p.income === null || p.income <= 800000),
+      'Central Sector Scheme of Scholarships for College Students': (p) => p.isStudent && (p.income === null || p.income <= 800000),
+      'DST INSPIRE Scholarship for Higher Education (SHE)': (p) => p.isStudent
     };
 
     function readProfile() {
